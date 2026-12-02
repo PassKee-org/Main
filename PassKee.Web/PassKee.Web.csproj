@@ -84,5 +84,10 @@
         <Exec Command="npx @tailwindcss/cli -i $(TailwindInputCss) -o $(TailwindOutputCss)" />
     </Target>
 
+    <Target Name="FingerprintPublishedIndexAssets" AfterTargets="Publish"
+            Condition="Exists('$(PublishDir)wwwroot/index.html') And Exists('$(IntermediateOutputPath)staticwebassets.publish.endpoints.json')">
+        <Exec Command="node &quot;$(ProjectDir)Scripts/fingerprint-published-index.js&quot; &quot;$(IntermediateOutputPath)staticwebassets.publish.endpoints.json&quot; &quot;$(PublishDir)wwwroot/index.html&quot; &quot;$(IntermediateOutputPath)staticwebassets/htmlassetplaceholders/publish&quot; &quot;$(Configuration)&quot;" />
+    </Target>
+
 </Project>
 

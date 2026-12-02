@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Hosting;
 
 namespace PassKee.Web.Server.Components;
 
@@ -14,6 +15,9 @@ public partial class App
         "/not-found",
         "/Error"
     };
+
+    [Inject]
+    private IHostEnvironment HostEnvironment { get; set; } = default!;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
@@ -32,5 +36,28 @@ public partial class App
         => IsStaticServerPage
             ? null
             : new InteractiveWebAssemblyRenderMode(prerender: false);
+
+    private bool IsGtmEnabled
+    {
+        get
+        {
+#if DEBUG
+            return false;
+#else
+            if (!HostEnvironment.IsProduction())
+            {
+                return false;
+            }
+
+            var host = HttpContext.Request.Host.Host;
+            var isNonProductionHost =
+                host.StartsWith("dev.", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(host, "127.0.0.1", StringComparison.OrdinalIgnoreCase);
+
+            return !isNonProductionHost;
+#endif
+        }
+    }
 }
 

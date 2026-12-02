@@ -22,6 +22,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@fortawesome/fontawesome-free@6.6.0/css/all.min.css" integrity="sha384-h/hnnw1Bi4nbpD6kE7nYfCXzovi622sY5WBxww8ARKwpdLj5kUWjRuyiXaD1U2JT" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/app.min.css" />
     <link href="PassKee.Web.styles.css" rel="stylesheet" />
+    @if (IsGtmEnabled)
+    {
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMDHLWP7"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    }
     <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 
