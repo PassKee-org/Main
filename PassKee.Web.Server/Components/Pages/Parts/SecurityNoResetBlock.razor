@@ -4,15 +4,15 @@
             <div class="max-w-3xl">
                 <p class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-amber-700">
                     <i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i>
-                    <span>03 • No Remote Reset &amp; Risk Management</span>
+                    <span>03 • No remote reset</span>
                 </p>
 
                 <h2 id="no-reset-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
-                    Why PassKee Has No "Forgot Password" Button
+                    Why PassKee has no "Forgot password" button
                 </h2>
 
                 <p class="mt-4 text-base leading-relaxed text-stone-700">
-                    If a service can reset your password by sending an email link, it holds the ability to access your account without your keys. Because PassKee is zero-knowledge and never stores your Master Password or Emergency Secret Key, <strong class="text-stone-900">we cannot reset your credentials or recover a locked vault remotely.</strong>
+                    If a service can reset your password over email, it can access your account without your keys. Because PassKee never stores your Master Password or Emergency Secret Key, <strong class="text-stone-900">we cannot reset your credentials or recover a locked vault.</strong>
                 </p>
             </div>
 
@@ -22,7 +22,7 @@
                         <span class="font-mono text-xs font-medium uppercase tracking-wider text-stone-500">Scenario A</span>
                         <span class="bg-stone-100 text-stone-700 border border-stone-200/80 rounded-full px-2.5 py-0.5 font-mono text-[11px]">Full Access</span>
                     </div>
-                    <h3 class="mt-2 text-base font-bold text-stone-900">Signing In on a New Device</h3>
+                    <h3 class="mt-2 text-base font-bold text-stone-900">Signing in on a new device</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
                         Enter your Email, Master Password, and the <code class="font-mono text-stone-800">PK-XXXX-...</code> Emergency Secret Key you copied during registration to decrypt your vault immediately.
                     </p>
@@ -33,7 +33,7 @@
                         <span class="font-mono text-xs font-medium uppercase tracking-wider text-amber-600">Scenario B</span>
                         <span class="bg-amber-50 text-amber-700 border border-amber-200 rounded-full px-2.5 py-0.5 font-mono text-[11px]">Backup via KDBX</span>
                     </div>
-                    <h3 class="mt-2 text-base font-bold text-stone-900">Lost Secret Key, Active Session Open</h3>
+                    <h3 class="mt-2 text-base font-bold text-stone-900">Lost Secret Key with an active session</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
                         If you still have an unlocked session on an authorized device, open Vault Actions (<code class="font-mono text-stone-800">⋮</code>) &rarr; <strong class="text-stone-900">Backup (Export to KeePass <span class="font-mono">.kdbx</span>)</strong>, then register a new account and import that <code class="font-mono text-stone-800">.kdbx</code> file.
                     </p>
@@ -44,7 +44,7 @@
                         <span class="font-mono text-xs font-medium uppercase tracking-wider text-red-600">Scenario C</span>
                         <span class="bg-red-50 text-red-700 border border-red-200 rounded-full px-2.5 py-0.5 font-mono text-[11px]">Unrecoverable</span>
                     </div>
-                    <h3 class="mt-2 text-base font-bold text-stone-900">Lost Password or Key With No Active Session</h3>
+                    <h3 class="mt-2 text-base font-bold text-stone-900">Lost password or key with no active session</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
                         If you lose your Master Password or your Emergency Secret Key and have no signed-in device to export a backup, your encrypted vault remains permanently unreadable.
                     </p>
@@ -53,20 +53,20 @@
 
             <div class="mt-8 rounded-lg border border-stone-200/90 bg-white p-5 sm:p-6 shadow-xs">
                 <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-stone-900">
-                    3 Practical Ways to Safeguard Your Emergency Secret Key &amp; Vault
+                    How to back up your Emergency Secret Key and vault
                 </h3>
                 <ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3 text-xs sm:text-sm text-stone-700">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-print text-stone-400 mt-1 shrink-0" aria-hidden="true"></i>
-                        <span><strong class="text-stone-900">Store offline right after sign-up:</strong> Write down or print your <code class="font-mono text-xs text-stone-800">PK-XXXX-...</code> Secret Key and keep it in a physical safe or locked drawer.</span>
+                        <span>Write down or print your <code class="font-mono text-xs text-stone-800">PK-XXXX-...</code> Secret Key right after sign-up and store it in a safe or locked drawer.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-file-export text-stone-400 mt-1 shrink-0" aria-hidden="true"></i>
-                        <span><strong class="text-stone-900">Keep periodic <span class="font-mono">.kdbx</span> backups:</strong> Use <strong class="text-stone-900">Backup &rarr; Export to KeePass (<span class="font-mono">.kdbx</span>)</strong> to save an encrypted <span class="font-mono text-stone-800">KDBX 4</span> snapshot on an offline USB drive.</span>
+                        <span>Save periodic encrypted <span class="font-mono text-stone-800">KDBX 4</span> backups on an offline USB drive using <strong class="text-stone-900">Backup (Export to KeePass <span class="font-mono">.kdbx</span>)</strong>.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-ban text-stone-400 mt-1 shrink-0" aria-hidden="true"></i>
-                        <span><strong class="text-stone-900">Keep both factors separate:</strong> Never store your Master Password and Emergency Secret Key together in an unencrypted note or email.</span>
+                        <span>Keep your Master Password and Emergency Secret Key separate; never store both in the same unencrypted note or email.</span>
                     </li>
                 </ul>
             </div>

@@ -4,20 +4,20 @@
             <div class="lg:col-span-6 space-y-4">
                 <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">02 • Two-Key Protection Model</p>
                 <h2 id="emergency-kit-heading" class="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
-                    How Your Emergency Secret Key Protects New Devices
+                    How the Emergency Secret Key protects sign-ins on new devices
                 </h2>
                 <p class="text-base leading-relaxed text-stone-600">
-                    When you create a PassKee account, your browser generates a high-entropy <span class="font-mono text-stone-800">128-bit</span> <strong class="text-stone-900">Emergency Secret Key</strong> alongside your Master Password. Together, they form a mathematical dual lock:
+                    When you create a PassKee account, your browser generates a <span class="font-mono text-stone-800">128-bit</span> Emergency Secret Key to pair with your Master Password:
                 </p>
 
                 <ul class="space-y-3.5 pt-2 text-sm text-stone-700">
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-stone-400">01</span>
-                        <span><strong class="text-stone-900">Sign In on a New Device (<code class="font-mono text-xs text-stone-800">Sign In to PassKee</code>):</strong> Requires your Email Address, Master Password, and your <span class="font-mono text-stone-800">128-bit</span> Emergency Secret Key (<code class="font-mono text-xs text-stone-800">PK-XXXX-...</code>). Even if someone steals your password via phishing, they cannot sign in from their device without your Secret Key.</span>
+                        <span>Signing in on a new device (<code class="font-mono text-xs text-stone-800">Sign In to PassKee</code>) requires your email address, Master Password, and <span class="font-mono text-stone-800">128-bit</span> Emergency Secret Key (<code class="font-mono text-xs text-stone-800">PK-XXXX-...</code>). Even if someone steals your password through phishing, they cannot sign in from another device without your Secret Key.</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-stone-400">02</span>
-                        <span><strong class="text-stone-900">Quick Unlock in Active Session (<code class="font-mono text-xs text-stone-800">Unlock Session</code>):</strong> When signing in, check <em>"Remember Secret Key for quick unlock in this session"</em>. PassKee encrypts your Secret Key in isolated <code class="font-mono text-xs text-stone-800">sessionStorage</code> using <span class="font-mono text-stone-800">Argon2id</span>, so unlocking after a <span class="font-mono text-stone-800">15-minute</span> inactivity lock requires only your Master Password.</span>
+                        <span>For quick unlock in an active session (<code class="font-mono text-xs text-stone-800">Unlock Session</code>), check <em>"Remember Secret Key for quick unlock in this session"</em> when signing in. PassKee encrypts your Secret Key in isolated <code class="font-mono text-xs text-stone-800">sessionStorage</code> with <span class="font-mono text-stone-800">Argon2id</span>, so unlocking after a <span class="font-mono text-stone-800">15-minute</span> inactivity lock only requires your Master Password.</span>
                     </li>
                 </ul>
             </div>

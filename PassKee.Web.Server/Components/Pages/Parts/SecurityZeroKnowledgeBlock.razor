@@ -1,12 +1,12 @@
 <section id="zero-knowledge" aria-labelledby="zk-architecture-heading" class="border-b border-stone-200/90 bg-white py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">01 • Principle of Complete Privacy</p>
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">01 • Zero-knowledge encryption</p>
             <h2 id="zk-architecture-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
-                We Cannot Read Your Passwords. And That Is by Design.
+                Our servers never hold the keys to your vault
             </h2>
             <p class="mt-4 text-base leading-relaxed text-stone-600">
-                PassKee is built on strict <strong class="text-stone-900">Zero-Knowledge</strong> end-to-end encryption. Your logins, cards, SSH keys, database credentials, and notes are encrypted and decrypted exclusively inside your browser. Data arrives on our servers as raw binary ciphertext (<code class="rounded bg-stone-100 border border-stone-200/80 px-1.5 py-0.5 font-mono text-xs text-stone-800">bytea</code>) for which we never hold the key.
+                PassKee uses end-to-end zero-knowledge encryption. Your browser encrypts and decrypts your logins, cards, SSH keys, database credentials, and notes locally. Our servers only receive raw binary ciphertext (<code class="rounded bg-stone-100 border border-stone-200/80 px-1.5 py-0.5 font-mono text-xs text-stone-800">bytea</code>) and never hold the key.
             </p>
         </div>
 
@@ -15,9 +15,9 @@
                 <div class="font-mono text-xs tabular-nums text-stone-400">
                     01
                 </div>
-                <h3 class="mt-3 text-base font-bold text-stone-900"><span class="font-mono">Argon2id</span> Client KDF</h3>
+                <h3 class="mt-3 text-base font-bold text-stone-900"><span class="font-mono">Argon2id</span> client KDF</h3>
                 <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600">
-                    Your browser combines your <strong class="text-stone-900">Master Password</strong> and <strong class="text-stone-900"><span class="font-mono">128-bit</span> Emergency Secret Key</strong> with your <span class="font-mono text-stone-800">32-byte</span> salt using <strong class="font-mono text-stone-900">Argon2id</strong> to derive a <span class="font-mono text-stone-800">256-bit</span> Master Key in RAM.
+                    Your browser combines your Master Password and <span class="font-mono text-stone-800">128-bit</span> Emergency Secret Key with your <span class="font-mono text-stone-800">32-byte</span> salt using <span class="font-mono text-stone-800">Argon2id</span> to derive a <span class="font-mono text-stone-800">256-bit</span> Master Key in RAM.
                 </p>
             </article>
 
@@ -25,7 +25,7 @@
                 <div class="font-mono text-xs tabular-nums text-stone-400">
                     02
                 </div>
-                <h3 class="mt-3 text-base font-bold text-stone-900">Zero-Leak Authentication</h3>
+                <h3 class="mt-3 text-base font-bold text-stone-900">Zero-leak authentication</h3>
                 <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600">
                     Your Master Key never leaves your device. To authenticate, the client computes <code class="rounded bg-stone-100 border border-stone-200/80 px-1 py-0.5 font-mono text-xs text-stone-800">HMAC-SHA256(MasterKey, "auth_login")</code>, which the server hashes a second time with <span class="font-mono text-stone-800">Argon2id</span>.
                 </p>
@@ -37,7 +37,7 @@
                 </div>
                 <h3 class="mt-3 text-base font-bold text-stone-900"><span class="font-mono">X25519 + AES-256-GCM</span></h3>
                 <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600">
-                    Each user has a <strong class="font-mono text-stone-900">Curve25519 (X25519)</strong> keypair and a <span class="font-mono text-stone-800">256-bit</span> Vault Key encrypted with <span class="font-mono text-stone-800">AES-256-GCM</span>. Every vault key is wrapped via ephemeral <span class="font-mono text-stone-800">ECDH</span> + <span class="font-mono text-stone-800">AES-256-GCM</span> with <span class="font-mono text-stone-800">12-byte</span> random nonces.
+                    Each user has a <span class="font-mono text-stone-800">Curve25519 (X25519)</span> keypair and a <span class="font-mono text-stone-800">256-bit</span> Vault Key encrypted with <span class="font-mono text-stone-800">AES-256-GCM</span>. Every vault key is wrapped via ephemeral <span class="font-mono text-stone-800">ECDH</span> + <span class="font-mono text-stone-800">AES-256-GCM</span> with <span class="font-mono text-stone-800">12-byte</span> random nonces.
                 </p>
             </article>
 
@@ -45,9 +45,9 @@
                 <div class="font-mono text-xs tabular-nums text-stone-400">
                     04
                 </div>
-                <h3 class="mt-3 text-base font-bold text-stone-900"><span class="font-mono">15-Minute</span> RAM Zeroing</h3>
+                <h3 class="mt-3 text-base font-bold text-stone-900"><span class="font-mono">15-minute</span> RAM zeroing</h3>
                 <p class="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600">
-                    After <span class="font-mono text-stone-800">15 minutes</span> of inactivity—or when you click <strong class="text-stone-900">Lock</strong>—PassKee executes <code class="rounded bg-stone-100 border border-stone-200/80 px-1 py-0.5 font-mono text-xs text-stone-800">CryptographicOperations.ZeroMemory</code> on your Private Key and Vault Key in RAM.
+                    After <span class="font-mono text-stone-800">15 minutes</span> of inactivity, or when you click Lock, PassKee calls <code class="rounded bg-stone-100 border border-stone-200/80 px-1 py-0.5 font-mono text-xs text-stone-800">CryptographicOperations.ZeroMemory</code> on your Private Key and Vault Key in RAM.
                 </p>
             </article>
         </div>

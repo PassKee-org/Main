@@ -118,7 +118,7 @@
             if (outputEl) outputEl.textContent = password;
 
             var entropy = Math.round(length * Math.log2(pool.length));
-            var label = "Bulletproof";
+            var label = "Very strong";
             var widthPct = "100%";
             var colorClass = "bg-emerald-500";
 
@@ -239,7 +239,7 @@
             }
 
             if (countStatus) {
-                countStatus.textContent = "Showing " + visibleCount + " of " + items.length + " practical answers";
+                countStatus.textContent = "Showing " + visibleCount + " of " + items.length + " questions";
             }
         }
 

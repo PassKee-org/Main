@@ -1,7 +1,7 @@
 {
-  "name": "PassKee — Zero-Knowledge Password Vault",
+  "name": "PassKee: Zero-knowledge password vault",
   "short_name": "PassKee",
-  "description": "Secure Cloud-native Password & Secrets Manager",
+  "description": "Cloud password and secrets manager with client-side encryption.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020617",

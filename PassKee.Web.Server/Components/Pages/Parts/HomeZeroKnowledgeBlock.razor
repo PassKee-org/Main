@@ -3,10 +3,10 @@
         <div class="mx-auto max-w-3xl text-center">
             <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">Zero-Knowledge Architecture</p>
             <h2 id="zk-preview-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
-                Complete Privacy: What You See vs. What Our Server Stores
+                What you see vs. what our server stores
             </h2>
             <p class="mt-3 text-base text-stone-600">
-                Your directory names, usernames, passwords, notes, and attachments are encrypted before they leave your browser. Our cloud servers act strictly as blind ciphertext storage.
+                Your browser encrypts directory names, usernames, passwords, notes, and attachments before sending them. Our servers only store ciphertext.
             </p>
         </div>
 
@@ -20,8 +20,8 @@
                                 <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
                             </span>
                             <div>
-                                <h3 class="text-lg font-bold text-stone-900">What You See (On Your Device)</h3>
-                                <p class="text-xs text-stone-500">Decrypted locally in volatile browser memory (RAM)</p>
+                                <h3 class="text-lg font-bold text-stone-900">What you see on your device</h3>
+                                <p class="text-xs text-stone-500">Decrypted in browser memory (RAM)</p>
                             </div>
                         </div>
                         <span class="rounded-full bg-stone-100 border border-stone-200/80 px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone-600">Human-Readable UI</span>
@@ -58,7 +58,7 @@
 
                 <p class="mt-5 text-xs text-stone-500 flex items-center gap-2">
                     <i class="fa-solid fa-circle-check text-stone-400" aria-hidden="true"></i>
-                    <span>Instant search, directory tree, tags, and one-click copy—available only while your session is unlocked.</span>
+                    <span>Search, directory tree, tags, and one-click copy work only while your session is unlocked.</span>
                 </p>
             </article>
 
@@ -71,7 +71,7 @@
                                 <i class="fa-solid fa-server" aria-hidden="true"></i>
                             </span>
                             <div>
-                                <h3 class="text-lg font-bold text-white">What Our Server Stores</h3>
+                                <h3 class="text-lg font-bold text-white">What our server stores</h3>
                                 <p class="text-xs text-stone-400">PostgreSQL blind storage (<span class="font-mono">AES-256-GCM + X25519 bytea</span> blobs)</p>
                             </div>
                         </div>
@@ -90,7 +90,7 @@
 
                 <p class="mt-5 text-xs text-stone-400 flex items-center gap-2">
                     <i class="fa-solid fa-lock text-stone-400" aria-hidden="true"></i>
-                    <span>Even Website URLs, directory names, and notes are encrypted—we cannot see which services you use.</span>
+                    <span>Website URLs, directory names, and notes are encrypted too, so we cannot see which services you use.</span>
                 </p>
             </article>
         </div>

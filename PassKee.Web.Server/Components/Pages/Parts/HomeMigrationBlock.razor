@@ -8,24 +8,24 @@
                         KeePass (.kdbx) Import &amp; Backup
                     </p>
                     <h2 id="migration-heading" class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-                        Import or Back Up Your KeePass Database in Browser
+                        Import or back up a KeePass database in your browser
                     </h2>
                     <p class="mt-3 text-sm sm:text-base leading-relaxed text-stone-600">
-                        Already using KeePass or KeePassXC? Open the <code class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-xs text-stone-800">⋮</code> menu next to <strong>Current Vault</strong> and choose <strong>Import — From KeePass (<span class="font-mono">.kdbx</span>)</strong>. PassKee supports <span class="font-mono">KDBX 3</span> and <span class="font-mono">KDBX 4</span> files up to <span class="font-mono">100 MB</span> while preserving your nested directories, credentials, tags, and file attachments.
+                        If you already use KeePass or KeePassXC, open the <code class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-xs text-stone-800">⋮</code> menu next to <strong>Current Vault</strong> and choose <strong>Import (From KeePass <span class="font-mono">.kdbx</span>)</strong>. PassKee imports <span class="font-mono">KDBX 3</span> and <span class="font-mono">KDBX 4</span> files up to <span class="font-mono">100 MB</span> and preserves nested directories, credentials, tags, and file attachments.
                     </p>
 
                     <ol class="mt-6 space-y-3 text-xs sm:text-sm text-stone-700">
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 font-mono text-xs tabular-nums text-stone-400 shrink-0">01</span>
-                            <span><strong>Select your <span class="font-mono">.kdbx</span> file &amp; password:</strong> Decrypted locally via WebAssembly—your <span class="font-mono">KDBX</span> database password is only used to unlock the file during import.</span>
+                            <span>Select your <span class="font-mono">.kdbx</span> file and enter its password. Your browser decrypts the file locally via WebAssembly and only uses that password to unlock the import.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 font-mono text-xs tabular-nums text-stone-400 shrink-0">02</span>
-                            <span><strong>Re-encrypt with your Vault Key:</strong> Every directory, entry, and attachment is sealed with your PassKee <code class="font-mono text-xs">AES-256-GCM</code> key.</span>
+                            <span>PassKee re-encrypts every directory, entry, and attachment with your <code class="font-mono text-xs">AES-256-GCM</code> Vault Key before uploading.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 font-mono text-xs tabular-nums text-stone-400 shrink-0">03</span>
-                            <span><strong>Backup to <span class="font-mono">KDBX 4</span> anytime:</strong> Use <strong>Backup — Export to KeePass (<span class="font-mono">.kdbx</span>)</strong> to download an encrypted <span class="font-mono">KDBX 4</span> backup (archived items are exported into an <code class="font-mono text-xs">Archive</code> folder).</span>
+                            <span>Use <strong>Backup (Export to KeePass <span class="font-mono">.kdbx</span>)</strong> at any time to download an encrypted <span class="font-mono">KDBX 4</span> backup. Archived items go into an <code class="font-mono text-xs">Archive</code> folder.</span>
                         </li>
                     </ol>
                 </div>
@@ -45,10 +45,10 @@
                         Share a Link to This Item
                     </p>
                     <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-                        Share Credentials Safely Without Plaintext Chats
+                        Share credentials with encrypted links
                     </h2>
                     <p class="mt-3 text-sm sm:text-base leading-relaxed text-stone-600">
-                        Need to send a login, database credential, or secure note to a colleague or family member? Click <strong>Share</strong> on any item to generate an end-to-end encrypted link instead of pasting plaintext secrets into Slack, Telegram, or email.
+                        Click <strong>Share</strong> on any login, database credential, or secure note to send an end-to-end encrypted link. You do not need to paste plaintext secrets into Slack, Telegram, or email.
                     </p>
 
                     <div class="mt-6 rounded-lg border border-stone-200/90 bg-stone-50 p-4 space-y-3">
