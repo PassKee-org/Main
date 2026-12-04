@@ -14,7 +14,7 @@
         <div class="max-w-md mx-auto w-full p-8 bg-white rounded-lg shadow-xs border border-stone-200/90 text-center flex flex-col items-center justify-center">
             <AppSpinner Color="@ComponentColor.Primary" Size="@ComponentSize.Large" />
             <h3 class="text-base font-semibold text-stone-900 mt-4">Decrypting item...</h3>
-            <p class="text-xs text-stone-500 mt-1">Decryption key is being extracted from the link</p>
+            <p class="text-xs text-stone-500 mt-1">Reading the decryption key from the link</p>
         </div>
     }
     else if (HasError || DecryptedPayload == null)
@@ -86,9 +86,9 @@
             <div class="p-4 rounded-lg bg-stone-50 border border-stone-200/90 flex items-start gap-3 text-xs text-stone-700">
                 <i class="fa-solid fa-shield-halved text-stone-500 text-base mt-0.5 shrink-0"></i>
                 <div class="space-y-1">
-                    <p class="font-semibold text-stone-900">End-to-End Encryption (Zero-Knowledge)</p>
+                    <p class="font-semibold text-stone-900">End-to-end encrypted</p>
                     <p class="text-stone-600 leading-relaxed">
-                        This item was decrypted directly in your browser. The decryption key was included in the link fragment after <code class="bg-stone-200/70 px-1 py-0.5 rounded text-stone-900 font-mono font-bold">#</code> and was never sent to the server.
+                        Your browser decrypted this item locally using the key after <code class="bg-stone-200/70 px-1 py-0.5 rounded text-stone-900 font-mono font-bold">#</code> in the link. That key was never sent to the server.
                     </p>
                 </div>
             </div>

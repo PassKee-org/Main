@@ -45,7 +45,7 @@ public static class LandingContentData
             CategoryId: "secret-key",
             CategoryLabel: "Emergency Secret Key",
             Question: "What should I do if I forgot my Master Password or lost my Secret Key?",
-            Answer: "Because PassKee is built on strict zero-knowledge encryption, our servers never store your Master Password or Secret Key and cannot reset or recover them. If you lost your Secret Key but still have an unlocked session on an authorized device, immediately open Vault Actions (⋮) -> Backup -> Export to KeePass (.kdbx) to save your data, then create a new account. If both your Master Password and Secret Key are lost with no active session, your encrypted vault cannot be decrypted by anyone.",
+            Answer: "PassKee never stores your Master Password or Secret Key, so our servers cannot reset or recover them. If you lose your Secret Key while you still have an unlocked session on an authorized device, open Vault Actions (⋮) -> Backup (Export to KeePass .kdbx) to save your data, then create a new account. If you lose your Master Password or Secret Key with no active session, no one can decrypt the vault.",
             Keywords: ["forgot password", "lost secret key", "recovery", "reset password", "no remote reset", "backup", "kdbx"],
             ShowOnHome: true),
 
@@ -63,7 +63,7 @@ public static class LandingContentData
             CategoryId: "session-security",
             CategoryLabel: "Auto-Lock & Zero-Knowledge",
             Question: "What happens after 15 minutes of inactivity or when I click Lock?",
-            Answer: "After 15 minutes of inactivity—or immediately when you click the Lock button in the header—PassKee closes all open modals, zeroes out your decrypted Private Key and active Vault AES Key in memory (RAM), and navigates to the Unlock Session screen. If you close the browser tab or click Logout, sessionStorage is completely cleared.",
+            Answer: "After 15 minutes of inactivity, or when you click Lock in the header, PassKee closes open modals, zeroes out your decrypted Private Key and active Vault AES Key in memory (RAM), and opens the Unlock Session screen. Closing the browser tab or clicking Logout clears sessionStorage.",
             Keywords: ["auto-lock", "15 minutes", "inactivity", "close tab", "lock", "logout", "ram", "timeout"],
             ShowOnHome: false),
 
@@ -81,7 +81,7 @@ public static class LandingContentData
             CategoryId: "keepass-import",
             CategoryLabel: "KeePass (.kdbx) Import & Backup",
             Question: "Which formats are supported for KeePass (.kdbx) Import and Backup?",
-            Answer: "From the Vault Actions (⋮) menu in the sidebar, you can import KeePass KDBX 3 and KDBX 4 databases (up to 100 MB) unlocked with a database password. All decrypting happens locally in your browser via WebAssembly, preserving directories, entries, tags, and file attachments. You can also choose Backup -> Export to KeePass (.kdbx) at any time to download an encrypted KDBX 4 archive (with archived items placed in a dedicated Archive directory).",
+            Answer: "From the Vault Actions (⋮) menu in the sidebar, you can import KeePass KDBX 3 and KDBX 4 databases (up to 100 MB) unlocked with a database password. Your browser decrypts the file locally via WebAssembly and preserves directories, entries, tags, and file attachments. You can also choose Backup (Export to KeePass .kdbx) at any time to download an encrypted KDBX 4 archive, with archived items placed in an Archive directory.",
             Keywords: ["keepass", "kdbx", "kdbx 3", "kdbx 4", "import", "backup", "export", "100 mb", "archive"],
             ShowOnHome: false),
 
@@ -99,7 +99,7 @@ public static class LandingContentData
             CategoryId: "device-login",
             CategoryLabel: "Sign-In & Quick Unlock",
             Question: "What credential types and generators are built into PassKee?",
-            Answer: "PassKee supports 8 credential types: Login, Secure Note, Card, Password, File, Database, SSH Key, and Server—complete with custom icons, custom fields, sections, tags, file attachments, and an Archive folder. The top header also provides instant generators for random Passwords, PIN codes, and developer GUID/UUID v4/v7, Hex, and Base64 tokens.",
+            Answer: "PassKee supports 8 credential types: Login, Secure Note, Card, Password, File, Database, SSH Key, and Server. Entries support custom icons, custom fields, sections, tags, file attachments, and an Archive folder. The top header also includes generators for passwords, PIN codes, and GUID/UUID v4/v7, Hex, and Base64 values.",
             Keywords: ["types", "login", "secure note", "card", "password", "file", "database", "ssh key", "server", "guid", "uuid"],
             ShowOnHome: false)
     ];
@@ -171,7 +171,7 @@ public static class LandingContentData
             {
                 @context = "https://schema.org",
                 @type = "TechArticle",
-                headline = "PassKee Security Architecture — Zero-Knowledge & Two-Key Protection",
+                headline = "PassKee security architecture: zero-knowledge and two-key protection",
                 description = "Detailed explanation of PassKee's Zero-Knowledge architecture, Two-Key protection (Master Password + 128-bit Emergency Secret Key), Curve25519 + AES-256-GCM encryption, and URL fragment encrypted sharing.",
                 url = $"{baseUrl}/security",
                 author = new
@@ -224,7 +224,7 @@ public static class LandingContentData
             {
                 @context = "https://schema.org",
                 @type = "HowTo",
-                name = "How to Create and Set Up Your Encrypted PassKee Vault in 3 Steps",
+                name = "How to set up an encrypted PassKee vault in 3 steps",
                 description = "Step-by-step quick start guide from creating your account and saving your Emergency Secret Key to storing or importing your first encrypted credentials.",
                 step = new[]
                 {

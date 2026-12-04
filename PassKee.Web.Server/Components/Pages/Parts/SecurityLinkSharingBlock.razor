@@ -3,7 +3,7 @@
         <div class="mx-auto max-w-3xl text-center">
             <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-400">04 • Share a Link to an Item</p>
             <h2 id="sharing-mechanics-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                How URL Fragment (<span class="font-mono">#</span>) Sharing Keeps Decryption Keys Off the Server
+                How URL fragment (<span class="font-mono">#</span>) sharing keeps keys off the server
             </h2>
             <p class="mt-4 text-base leading-relaxed text-stone-300">
                 When you click <strong class="text-white">Share</strong> on any item, PassKee clones the credential, strips any file attachments on your device, encrypts the payload with a fresh <span class="font-mono text-stone-100">256-bit AES-GCM</span> key, and appends the <span class="font-mono text-stone-100">64-character</span> hex key after <code class="rounded bg-stone-900 border border-stone-800 px-1.5 py-0.5 font-mono text-indigo-300">#</code>.
@@ -26,18 +26,18 @@
                 <div class="rounded-lg border border-stone-800 bg-stone-900/80 p-5">
                     <div class="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-stone-400">
                         <i class="fa-solid fa-server text-stone-500" aria-hidden="true"></i>
-                        <span>Sent to PassKee Server (Before <span class="text-stone-200">#</span>)</span>
+                        <span>Sent to PassKee server (before <span class="text-stone-200">#</span>)</span>
                     </div>
                     <p class="mt-2 font-mono text-xs text-stone-200">/share/0195f8a27c4b7d3e9a10</p>
                     <p class="mt-2 text-xs leading-relaxed text-stone-400">
-                        Fetches the <span class="font-mono text-stone-200">AES-256-GCM</span> ciphertext blob and enforces your chosen expiration (<strong class="text-white">1 hour, 1 day, 7 days, or 30 days</strong>) and view limit (<strong class="text-white">Can be viewed only once</strong>).
+                        Fetches the <span class="font-mono text-stone-200">AES-256-GCM</span> ciphertext blob and enforces your chosen expiration (1 hour, 1 day, 7 days, or 30 days) and view limit (<strong class="text-white">Can be viewed only once</strong>).
                     </p>
                 </div>
 
                 <div class="rounded-lg border border-stone-800 bg-stone-900/80 p-5">
                     <div class="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-indigo-400">
                         <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                        <span>Stays Strictly in Recipient's Browser (After #)</span>
+                        <span>Stays in recipient's browser (after #)</span>
                     </div>
                     <p class="mt-2 font-mono text-xs text-indigo-300">#8f9d2a7e4c1b09f3... (256-bit Hex Key)</p>
                     <p class="mt-2 text-xs leading-relaxed text-stone-400">
@@ -51,11 +51,11 @@
             <div class="inline-flex flex-wrap items-center justify-center gap-4">
                 <a href="/registration" class="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-stone-900 hover:bg-stone-100 transition-colors">
                     <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                    <span>Create Your Zero-Knowledge Vault</span>
+                    <span>Create a free vault</span>
                 </a>
                 <a href="/help" class="inline-flex items-center gap-2 rounded-md border border-stone-700 bg-stone-900 px-6 py-3.5 text-sm font-semibold text-stone-200 hover:bg-stone-800 transition-colors">
                     <i class="fa-regular fa-circle-question text-stone-400" aria-hidden="true"></i>
-                    <span>Read Practical FAQ &amp; Guides</span>
+                    <span>Read FAQ &amp; guides</span>
                 </a>
             </div>
         </div>
