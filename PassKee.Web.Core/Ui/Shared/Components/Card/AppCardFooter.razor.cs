@@ -27,7 +27,7 @@ public partial class AppCardFooter : ComponentBase
             var hasItems = !string.IsNullOrWhiteSpace(Class) && Class.Contains("items-");
             var defaultItems = hasItems ? "" : "items-center";
 
-            return $"flex w-full {defaultItems} {defaultJustify} shrink-0 text-slate-600 dark:text-slate-300 {defaultPadding} {Class}".Trim();
+            return $"flex w-full {defaultItems} {defaultJustify} shrink-0 text-stone-600 dark:text-stone-300 {defaultPadding} {Class}".Trim();
         }
     }
 }

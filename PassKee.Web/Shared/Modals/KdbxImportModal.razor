@@ -4,7 +4,7 @@
 @using PassKee.Web.Core.Ui.Shared.Components.Progress
 
 <div class="p-5 sm:p-6">
-    <h3 class="mb-5 break-words text-lg font-bold text-slate-900">Import into @VaultName</h3>
+    <h3 class="mb-5 break-words text-lg font-bold text-stone-900">Import into @VaultName</h3>
     @if (IsRunning)
     {
         <div class="space-y-4" aria-live="polite">
@@ -13,7 +13,7 @@
                             Label="@ImportState.Value.Progress.Phase" />
             @if (ImportState.Value.Progress.Total > 0)
             {
-                <p class="text-sm text-slate-500">@ImportState.Value.Progress.Completed / @ImportState.Value.Progress.Total operations processed</p>
+                <p class="font-mono tabular-nums text-sm text-stone-500">@ImportState.Value.Progress.Completed / @ImportState.Value.Progress.Total operations processed</p>
             }
             @if (_cancelling)
             {
@@ -24,14 +24,14 @@
     else if (Result != null)
     {
         <div class="space-y-4">
-            <p class="font-medium text-slate-900">@(Result.Cancelled ? "Import stopped" : Result.Issues.Count > 0 ? "Import completed with issues" : "Import completed")</p>
-            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                <dt>Complete entries</dt><dd class="text-right tabular-nums">@Result.Entries</dd>
-                <dt>Partial entries</dt><dd class="text-right tabular-nums">@Result.PartialEntries</dd>
-                <dt>Skipped entries</dt><dd class="text-right tabular-nums">@Result.SkippedEntries</dd>
-                <dt>Directories</dt><dd class="text-right tabular-nums">@Result.Directories</dd>
-                <dt>Attachments</dt><dd class="text-right tabular-nums">@Result.Files</dd>
-                <dt>New tags</dt><dd class="text-right tabular-nums">@Result.Tags</dd>
+            <p class="font-medium text-stone-900">@(Result.Cancelled ? "Import stopped" : Result.Issues.Count > 0 ? "Import completed with issues" : "Import completed")</p>
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-stone-700">
+                <dt>Complete entries</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.Entries</dd>
+                <dt>Partial entries</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.PartialEntries</dd>
+                <dt>Skipped entries</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.SkippedEntries</dd>
+                <dt>Directories</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.Directories</dd>
+                <dt>Attachments</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.Files</dd>
+                <dt>New tags</dt><dd class="text-right font-mono tabular-nums text-stone-900">@Result.Tags</dd>
             </dl>
             @if (Result.Cancelled)
             {
@@ -39,10 +39,10 @@
             }
             @if (Result.Issues.Count > 0)
             {
-                <ul class="max-h-56 space-y-3 overflow-y-auto border-t border-slate-200 pt-3 text-sm">
+                <ul class="max-h-56 space-y-3 overflow-y-auto border-t border-stone-200 pt-3 text-sm">
                     @foreach (var issue in Result.Issues)
                     {
-                        <li class="break-words"><span class="font-medium text-slate-800">@issue.Item</span><p class="text-amber-700">@issue.Message</p></li>
+                        <li class="break-words"><span class="font-medium text-stone-900">@issue.Item</span><p class="text-amber-700">@issue.Message</p></li>
                     }
                 </ul>
             }
@@ -60,16 +60,16 @@
                        IsFullWidth="true" />
             @if (_provider == "KeePass")
             {
-                <div class="space-y-2 text-sm leading-6 text-slate-600">
-                    <p>Use your KeePass .kdbx database, or open KeePass and choose File &gt; Export &gt; KeePass KDBX (2.x).</p>
-                    <p>KDBX 3 and 4 are supported. CSV and XML exports are not supported. You will need the database password; key-file authentication is not supported.</p>
+                <div class="space-y-2 text-sm leading-6 text-stone-600">
+                    <p>Use your KeePass <span class="font-mono">.kdbx</span> database, or open KeePass and choose File &gt; Export &gt; KeePass <span class="font-mono">KDBX (2.x)</span>.</p>
+                    <p><span class="font-mono">KDBX 3</span> and <span class="font-mono">4</span> are supported. <span class="font-mono">CSV</span> and <span class="font-mono">XML</span> exports are not supported. You will need the database password; key-file authentication is not supported.</p>
                 </div>
             }
         </div>
     }
     <div class="@(!IsRunning && Result == null && _step == 2 ? "space-y-4" : "hidden")">
             <div>
-                <label class="mb-2 block text-sm font-medium text-slate-700">Destination directory (optional)</label>
+                <label class="mb-2 block text-sm font-medium text-stone-700">Destination directory (optional)</label>
                 <AppSelect TValue="Guid?"
                            @bind-Value="_parentId"
                            Items="@DirectoryIds"
@@ -94,7 +94,7 @@
     </div>
     @if (_error != null)
     {
-        <p role="alert" class="mt-4 break-words text-sm text-rose-600">@_error</p>
+        <p role="alert" class="mt-4 break-words text-sm text-red-600">@_error</p>
     }
     <div class="mt-6 flex flex-wrap justify-end gap-3">
         @if (IsRunning)

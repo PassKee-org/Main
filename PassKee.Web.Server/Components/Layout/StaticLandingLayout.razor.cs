@@ -31,8 +31,8 @@ public partial class StaticLandingLayout : LayoutComponentBase
 
     private string GetNavLinkClass(string targetPath)
         => IsActive(targetPath)
-            ? "inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-700 transition-colors"
-            : "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors";
+            ? "inline-flex items-center gap-1.5 rounded-md bg-indigo-50/80 px-3 py-1.5 text-sm font-semibold text-indigo-700 transition-colors"
+            : "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors";
 
     private string? GetAriaCurrent(string targetPath)
         => IsActive(targetPath) ? "page" : null;

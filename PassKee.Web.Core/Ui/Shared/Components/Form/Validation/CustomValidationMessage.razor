@@ -6,7 +6,7 @@
 {
     @foreach (var message in CurrentEditContext.GetValidationMessages(_fieldIdentifier))
     {
-        <p class="mt-1.5 flex items-start gap-1.5 text-xs text-rose-500">
+        <p class="mt-1.5 flex items-start gap-1.5 text-xs text-red-600">
             <i class="fa-solid fa-circle-exclamation mt-0.5 text-[11px]"></i>
             <span>@message</span>
         </p>

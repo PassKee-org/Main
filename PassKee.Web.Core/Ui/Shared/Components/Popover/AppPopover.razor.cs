@@ -52,11 +52,11 @@ public partial class AppPopover : ComponentBase
 
     protected string ColorClasses => Color switch
     {
-        ComponentColor.Primary => "border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-100",
-        ComponentColor.Danger => "border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100",
+        ComponentColor.Primary => "border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-100",
+        ComponentColor.Danger => "border-red-200 dark:border-red-800 text-red-900 dark:text-red-100",
         ComponentColor.Warning => "border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-100",
         ComponentColor.Success => "border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100",
-        _ => "text-slate-800 dark:text-slate-100"
+        _ => "text-stone-800 dark:text-stone-100"
     };
 
     protected async Task HandleTriggerClick(MouseEventArgs e)

@@ -15,11 +15,11 @@
                     var active = t.getAttribute("data-preview-tab") === target;
                     t.setAttribute("aria-selected", active ? "true" : "false");
                     if (active) {
-                        t.classList.add("border-blue-200", "bg-blue-50/70");
-                        t.classList.remove("border-slate-200/80", "bg-white");
+                        t.classList.add("border-indigo-200", "bg-indigo-50/70");
+                        t.classList.remove("border-stone-200/90", "bg-white");
                     } else {
-                        t.classList.remove("border-blue-200", "bg-blue-50/70");
-                        t.classList.add("border-slate-200/80", "bg-white");
+                        t.classList.remove("border-indigo-200", "bg-indigo-50/70");
+                        t.classList.add("border-stone-200/90", "bg-white");
                     }
                 });
 
@@ -129,7 +129,7 @@
             } else if (entropy < 90) {
                 label = "Strong";
                 widthPct = "78%";
-                colorClass = "bg-blue-600";
+                colorClass = "bg-indigo-600";
             }
 
             if (strengthText) {
@@ -204,9 +204,9 @@
                 var cat = link.getAttribute("data-help-category");
                 var isActive = cat === activeCategory;
                 if (isActive) {
-                    link.className = "inline-flex items-center gap-2 rounded-xl border border-blue-600 bg-blue-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer";
+                    link.className = "inline-flex items-center gap-2 rounded-md border border-stone-900 bg-stone-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors cursor-pointer";
                 } else {
-                    link.className = "inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50/50 transition-colors cursor-pointer";
+                    link.className = "inline-flex items-center gap-2 rounded-md border border-stone-200/90 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-stone-700 hover:border-stone-300 hover:bg-stone-50 transition-colors cursor-pointer";
                 }
             });
         }

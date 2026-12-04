@@ -87,13 +87,13 @@ public class AppInputTextTest
 
         if (hasError)
         {
-            Assert.Contains("border-rose-500", markup);
-            Assert.DoesNotContain("bg-rose-50", markup);
+            Assert.Contains("border-red-500", markup);
+            Assert.DoesNotContain("bg-red-50", markup);
         }
         else
         {
-            Assert.Contains("border-slate-200", markup);
-            Assert.DoesNotContain("border-rose-500", markup);
+            Assert.Contains("border-stone-200/90", markup);
+            Assert.DoesNotContain("border-red-500", markup);
         }
 
         if (hasError && showErrorMessage)

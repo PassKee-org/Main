@@ -11,18 +11,18 @@
     @if (!string.IsNullOrWhiteSpace(Label))
     {
         <label
-            class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
             @Label
             @if (IsRequired)
             {
-                <span class="text-rose-500 ms-0.5">*</span>
+                <span class="text-red-600 ms-0.5">*</span>
             }
         </label>
     }
 
     @if (!string.IsNullOrWhiteSpace(Description))
     {
-        <p class="mb-1.5 text-xs text-slate-500 dark:text-slate-400">@Description</p>
+        <p class="mb-1.5 text-xs text-stone-500 dark:text-stone-400">@Description</p>
     }
 
     @* Transparent Backdrop to catch outside clicks *@
@@ -40,7 +40,7 @@
         @onclick="OpenPopover">
 
         <div
-            class="flex items-center pl-3 pr-1 text-slate-400 shrink-0">
+            class="flex items-center pl-3 pr-1 text-stone-400 shrink-0">
             @if (StartContent != null)
             {
                 @StartContent
@@ -50,7 +50,7 @@
                 <button
                     type="button"
                     tabindex="-1"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                    class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
                     @onclick="TogglePopover"
                     @onclick:stopPropagation="true"
                     aria-label="Calendar">
@@ -71,7 +71,7 @@
             disabled="@IsDisabled"
             readonly="@IsReadOnly"
             maxlength="10"
-            class="w-full h-full bg-transparent border-0 px-2 py-1.5 text-inherit placeholder:text-slate-400 focus:outline-hidden focus:ring-0 disabled:cursor-not-allowed cursor-text"
+            class="w-full h-full bg-transparent border-0 px-2 py-1.5 text-inherit placeholder:text-stone-400 focus:outline-hidden focus:ring-0 disabled:cursor-not-allowed cursor-text"
             @attributes="AdditionalAttributes" />
 
         @if (HasEndElements)
@@ -83,7 +83,7 @@
                     <button
                         type="button"
                         tabindex="-1"
-                        class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                        class="p-1 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
                         @onclick="HandleClearAsync"
                         @onclick:stopPropagation="true"
                         aria-label="Clear">
@@ -114,7 +114,7 @@
     @if (HasError && !string.IsNullOrWhiteSpace(FirstError))
     {
         <p
-            class="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
+            class="mt-1.5 text-xs text-red-600 flex items-center gap-1">
             <i
                 class="fa-solid fa-circle-exclamation text-[11px]">
             </i>

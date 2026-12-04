@@ -36,8 +36,8 @@ public partial class AppConfirmationModal : ComponentBase
     private string _iconBoxClass => Type switch
     {
         AppConfirmationType.Alert => "bg-amber-50 text-amber-600",
-        AppConfirmationType.Info => "bg-sky-50 text-sky-600",
-        AppConfirmationType.Danger => "bg-rose-50 text-rose-600",
+        AppConfirmationType.Info => "bg-stone-100 text-stone-700",
+        AppConfirmationType.Danger => "bg-red-50 text-red-600",
         AppConfirmationType.Success => "bg-emerald-50 text-emerald-600",
         _ => "bg-amber-50 text-amber-600"
     };

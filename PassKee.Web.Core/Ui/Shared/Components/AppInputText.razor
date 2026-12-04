@@ -3,11 +3,11 @@
 <div class="@($"w-full {Class}".Trim())">
     @if (!string.IsNullOrWhiteSpace(Label))
     {
-        <label for="@_inputId" class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700">
+        <label for="@_inputId" class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700">
             @Label
             @if (Required)
             {
-                <span class="text-rose-500 ms-0.5">*</span>
+                <span class="text-red-600 ms-0.5">*</span>
             }
         </label>
     }
@@ -15,7 +15,7 @@
     <div class="@ContainerClasses">
         @if (!string.IsNullOrWhiteSpace(Icon))
         {
-            <div class="flex items-center pl-3.5 pr-1 text-slate-400 shrink-0">
+            <div class="flex items-center pl-3.5 pr-1 text-stone-400 shrink-0">
                 <i class="@Icon text-sm"></i>
             </div>
         }
@@ -70,7 +70,7 @@
                        Variant="@ButtonVariant.Light"
                        Size="@ComponentSize.Small"
                        IconOnly="true"
-                       Class="mr-1.5 !text-slate-400 hover:!text-slate-600"
+                       Class="mr-1.5 !text-stone-400 hover:!text-stone-700"
                        aria-label="@(EffectivePasswordVisible ? "Hide password" : "Show password")"
                        aria-controls="@_inputId"
                        aria-pressed="@(EffectivePasswordVisible ? "true" : "false")"
@@ -83,13 +83,13 @@
 
     @if (HasVisibleError)
     {
-        <p id="@_errorId" role="alert" class="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
+        <p id="@_errorId" role="alert" class="mt-1.5 text-xs text-red-600 flex items-center gap-1">
             <i class="fa-solid fa-circle-exclamation text-[11px] shrink-0" aria-hidden="true"></i>
             <span>@ErrorMessage</span>
         </p>
     }
     else if (!string.IsNullOrWhiteSpace(HelpText))
     {
-        <p class="mt-1 text-xs text-slate-500">@HelpText</p>
+        <p class="mt-1 text-xs text-stone-500">@HelpText</p>
     }
 </div>

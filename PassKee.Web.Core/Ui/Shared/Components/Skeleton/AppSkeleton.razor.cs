@@ -26,7 +26,7 @@ public partial class AppSkeleton : ComponentBase
     {
         get
         {
-            const string baseClasses = "relative overflow-hidden bg-slate-200/80 dark:bg-slate-700/60 pointer-events-none select-none";
+            const string baseClasses = "relative overflow-hidden bg-stone-200/80 dark:bg-stone-700/60 pointer-events-none select-none";
 
             var shimmerClasses = DisableAnimation
                 ? string.Empty

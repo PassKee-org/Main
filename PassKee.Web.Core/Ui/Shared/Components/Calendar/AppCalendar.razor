@@ -1,24 +1,24 @@
 @namespace PassKee.Web.Core.Ui.Shared.Components.Calendar
 
-<div class="select-none p-3 w-[280px] bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 @Class">
+<div class="select-none p-3 w-[280px] bg-white dark:bg-stone-800 rounded-lg shadow-md border border-stone-200/90 dark:border-stone-700 @Class">
     <!-- Header: Prev, Month Year, Next -->
     <div class="flex items-center justify-between mb-3 px-1">
         <button
             type="button"
-            class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
+            class="w-7 h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
             @onclick="PreviousMonth"
             @onclick:stopPropagation="true"
             aria-label="Previous Month">
             <i class="fa-solid fa-chevron-left text-xs"></i>
         </button>
 
-        <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 capitalize">
+        <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 capitalize">
             @_displayMonth.ToString("MMMM yyyy", System.Globalization.CultureInfo.CurrentUICulture)
         </div>
 
         <button
             type="button"
-            class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
+            class="w-7 h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
             @onclick="NextMonth"
             @onclick:stopPropagation="true"
             aria-label="Next Month">
@@ -28,13 +28,13 @@
 
     <!-- Weekday Labels -->
     <div class="grid grid-cols-7 mb-1 text-center text-xs font-medium">
-        <span class="py-1 text-slate-400 dark:text-slate-500">@GetDayName(DayOfWeek.Monday)</span>
-        <span class="py-1 text-slate-400 dark:text-slate-500">@GetDayName(DayOfWeek.Tuesday)</span>
-        <span class="py-1 text-slate-400 dark:text-slate-500">@GetDayName(DayOfWeek.Wednesday)</span>
-        <span class="py-1 text-slate-400 dark:text-slate-500">@GetDayName(DayOfWeek.Thursday)</span>
-        <span class="py-1 text-slate-400 dark:text-slate-500">@GetDayName(DayOfWeek.Friday)</span>
-        <span class="py-1 text-rose-500 dark:text-rose-400">@GetDayName(DayOfWeek.Saturday)</span>
-        <span class="py-1 text-rose-500 dark:text-rose-400">@GetDayName(DayOfWeek.Sunday)</span>
+        <span class="py-1 text-stone-400 dark:text-stone-500">@GetDayName(DayOfWeek.Monday)</span>
+        <span class="py-1 text-stone-400 dark:text-stone-500">@GetDayName(DayOfWeek.Tuesday)</span>
+        <span class="py-1 text-stone-400 dark:text-stone-500">@GetDayName(DayOfWeek.Wednesday)</span>
+        <span class="py-1 text-stone-400 dark:text-stone-500">@GetDayName(DayOfWeek.Thursday)</span>
+        <span class="py-1 text-stone-400 dark:text-stone-500">@GetDayName(DayOfWeek.Friday)</span>
+        <span class="py-1 text-red-500 dark:text-red-400">@GetDayName(DayOfWeek.Saturday)</span>
+        <span class="py-1 text-red-500 dark:text-red-400">@GetDayName(DayOfWeek.Sunday)</span>
     </div>
 
     <!-- 42 Days Grid (6 weeks x 7 days) -->
@@ -52,16 +52,16 @@
                 disabled="@isDisabled"
                 @onclick="() => SelectDate(day)"
                 @onclick:stopPropagation="true"
-                class="w-8 h-8 mx-auto flex items-center justify-center rounded-lg transition-all text-xs cursor-pointer
+                class="w-8 h-8 mx-auto flex items-center justify-center rounded-md transition-all font-mono tabular-nums text-xs cursor-pointer
                     @(isSelected 
-                        ? "bg-sky-600 text-white font-semibold shadow-xs hover:bg-sky-700" 
+                        ? "bg-stone-900 text-white font-semibold shadow-xs hover:bg-stone-800" 
                         : isToday 
-                            ? "border border-sky-500 font-semibold " + (isCurrentMonth ? (isWeekend ? "text-rose-500 dark:text-rose-400" : "text-slate-800 dark:text-slate-100") : "text-slate-400 dark:text-slate-500")
+                            ? "border border-indigo-500 font-semibold " + (isCurrentMonth ? (isWeekend ? "text-red-500 dark:text-red-400" : "text-stone-900 dark:text-stone-100") : "text-stone-400 dark:text-stone-500")
                             : !isCurrentMonth 
-                                ? "text-slate-300 dark:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700/40" 
+                                ? "text-stone-300 dark:text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-700/40" 
                                 : isWeekend 
-                                    ? "text-rose-500 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30" 
-                                    : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60")
+                                    ? "text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30" 
+                                    : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700/60")
                     @(isDisabled ? "opacity-25 cursor-not-allowed pointer-events-none" : "")">
                 @day.Day
             </button>

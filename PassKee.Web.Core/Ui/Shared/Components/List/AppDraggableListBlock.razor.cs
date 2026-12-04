@@ -37,16 +37,16 @@ public partial class AppDraggableListBlock<TItem> : ComponentBase
     public int OverscanCount { get; set; } = 12;
 
     [Parameter]
-    public string Class { get; set; } = "divide-y divide-slate-100";
+    public string Class { get; set; } = "divide-y divide-stone-200/80";
 
     [Parameter]
     public string ItemClass { get; set; } = string.Empty;
 
     [Parameter]
-    public string DraggingItemClass { get; set; } = "opacity-60 outline outline-2 outline-sky-400 outline-offset-[-2px] bg-sky-50/40";
+    public string DraggingItemClass { get; set; } = "opacity-60 outline outline-2 outline-indigo-500 outline-offset-[-2px] bg-indigo-50/40";
 
     [Parameter]
-    public string DropTargetItemClass { get; set; } = "!border-t-2 !border-sky-500";
+    public string DropTargetItemClass { get; set; } = "!border-t-2 !border-indigo-500";
 
     private readonly List<TItem> _workingItems = [];
     private TItem? _draggingItem;

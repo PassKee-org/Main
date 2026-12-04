@@ -100,13 +100,13 @@ public abstract class AppBaseSelect : ComponentBase, IDisposable
 
             return Color switch
             {
-                ComponentColor.Primary => "bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800",
+                ComponentColor.Primary => "bg-indigo-50/80 text-indigo-700 border-indigo-200 hover:bg-indigo-100/80 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800",
                 ComponentColor.Success => "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
                 ComponentColor.Warning => "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
-                ComponentColor.Danger => "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800",
-                ComponentColor.Secondary => "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
-                ComponentColor.Info => "bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100 dark:bg-cyan-950/40 dark:text-cyan-300 dark:border-cyan-800",
-                _ => "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+                ComponentColor.Danger => "bg-red-50 text-red-700 border-red-200 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800",
+                ComponentColor.Secondary => "bg-stone-100 text-stone-700 border-stone-200/90 hover:bg-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700",
+                ComponentColor.Info => "bg-indigo-50/80 text-indigo-700 border-indigo-200 hover:bg-indigo-100/80 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800",
+                _ => "bg-stone-100 text-stone-700 border-stone-200/90 hover:bg-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700"
             };
         }
     }

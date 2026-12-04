@@ -21,7 +21,7 @@
     @if (ChildContent != null)
     {
         <span
-            class="@LabelClasses cursor-pointer select-none text-slate-700 dark:text-slate-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
+            class="@LabelClasses cursor-pointer select-none text-stone-700 dark:text-stone-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
             @onclick="HandleToggle">
             @ChildContent
         </span>
@@ -29,7 +29,7 @@
     else if (!string.IsNullOrWhiteSpace(Label))
     {
         <span
-            class="@LabelClasses cursor-pointer select-none text-slate-700 dark:text-slate-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
+            class="@LabelClasses cursor-pointer select-none text-stone-700 dark:text-stone-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
             @onclick="HandleToggle">
             @Label
         </span>

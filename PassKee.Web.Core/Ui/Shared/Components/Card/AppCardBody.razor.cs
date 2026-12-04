@@ -21,7 +21,7 @@ public partial class AppCardBody : ComponentBase
                 (Class.Contains("p-") || Class.Contains("px-") || Class.Contains("py-") || Class.Contains("pb-") || Class.Contains("pt-"));
             var defaultPadding = hasPadding ? "" : "p-6";
 
-            return $"flex flex-col flex-1 w-full text-slate-700 dark:text-slate-200 {defaultPadding} {Class}".Trim();
+            return $"flex flex-col flex-1 w-full text-stone-700 dark:text-stone-200 {defaultPadding} {Class}".Trim();
         }
     }
 }

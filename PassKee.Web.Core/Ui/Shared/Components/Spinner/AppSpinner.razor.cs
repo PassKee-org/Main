@@ -70,13 +70,13 @@ public partial class AppSpinner : ComponentBase
 
             var colorClass = LabelColor switch
             {
-                ComponentColor.Primary => "text-sky-600 dark:text-sky-400",
-                ComponentColor.Secondary => "text-slate-600 dark:text-slate-300",
+                ComponentColor.Primary => "text-indigo-600 dark:text-indigo-400",
+                ComponentColor.Secondary => "text-stone-600 dark:text-stone-300",
                 ComponentColor.Success => "text-emerald-600 dark:text-emerald-400",
-                ComponentColor.Warning => "text-amber-500 dark:text-amber-400",
-                ComponentColor.Danger => "text-rose-600 dark:text-rose-400",
-                ComponentColor.Info => "text-cyan-600 dark:text-cyan-400",
-                _ => "text-slate-600 dark:text-slate-300"
+                ComponentColor.Warning => "text-amber-600 dark:text-amber-400",
+                ComponentColor.Danger => "text-red-600 dark:text-red-400",
+                ComponentColor.Info => "text-indigo-600 dark:text-indigo-400",
+                _ => "text-stone-600 dark:text-stone-300"
             };
 
             return $"{sizeClass} {colorClass} font-medium".Trim();
@@ -85,13 +85,13 @@ public partial class AppSpinner : ComponentBase
 
     private static string GetColorClass(ComponentColor color) => color switch
     {
-        ComponentColor.Primary => "text-sky-600 dark:text-sky-400",
-        ComponentColor.Secondary => "text-slate-600 dark:text-slate-300",
+        ComponentColor.Primary => "text-indigo-600 dark:text-indigo-400",
+        ComponentColor.Secondary => "text-stone-600 dark:text-stone-300",
         ComponentColor.Success => "text-emerald-600 dark:text-emerald-400",
-        ComponentColor.Warning => "text-amber-500 dark:text-amber-400",
-        ComponentColor.Danger => "text-rose-600 dark:text-rose-400",
-        ComponentColor.Info => "text-cyan-600 dark:text-cyan-400",
+        ComponentColor.Warning => "text-amber-600 dark:text-amber-400",
+        ComponentColor.Danger => "text-red-600 dark:text-red-400",
+        ComponentColor.Info => "text-indigo-600 dark:text-indigo-400",
         ComponentColor.Default => "text-current",
-        _ => "text-sky-600 dark:text-sky-400"
+        _ => "text-indigo-600 dark:text-indigo-400"
     };
 }
