@@ -4,13 +4,21 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
+using PassKee.Web.Core.Services.UI.Viewport;
 using PassKee.Web.Core.Ui.Shared.Components.Dropdown;
 using PassKee.Web.Core.Utils;
 
 namespace PassKee.Web.Core.Ui.Shared.Components.Emoji;
 
-public partial class SelectEmojiButton : ComponentBase
+public partial class SelectEmojiButton : ComponentBase, IDisposable
 {
+    [Inject]
+    private IViewportService? ViewportService { get; set; }
+
+    [Inject]
+    private IJSRuntime? Js { get; set; }
+
     [Parameter]
     public string? Value { get; set; }
 
@@ -48,6 +56,17 @@ public partial class SelectEmojiButton : ComponentBase
     private string _searchQuery = string.Empty;
     private string _selectedCategory = "All";
     private readonly List<string> _categories = ["All"];
+    private ElementReference _triggerElement;
+    private ElementReference _popoverElement;
+    private string _panelStyle = string.Empty;
+
+    private bool IsMobile => ViewportService?.IsMobile ?? false;
+
+    private string AlignmentJsValue => Alignment switch
+    {
+        DropdownAlignment.Right => "right",
+        _ => "left"
+    };
 
     protected string AlignmentClass => Alignment switch
     {
@@ -58,11 +77,42 @@ public partial class SelectEmojiButton : ComponentBase
 
     protected override void OnInitialized()
     {
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged += HandleViewportChanged;
+        }
+
         var distinctCategories = EmojiList.List
             .Select(e => e.Category)
             .Distinct(StringComparer.OrdinalIgnoreCase);
 
         _categories.AddRange(distinctCategories);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (_isOpen && !IsMobile && Js != null)
+        {
+            if (string.IsNullOrEmpty(_panelStyle))
+            {
+                await UpdatePanelStyleAsync();
+                if (!string.IsNullOrEmpty(_panelStyle))
+                {
+                    StateHasChanged();
+                }
+            }
+
+            try
+            {
+                await Js.InvokeVoidAsync("popupPortal.showPopover", _popoverElement);
+            }
+            catch
+            {
+                // Ignore JS errors during prerender, unit tests, or teardown
+            }
+        }
     }
 
     private IEnumerable<IGrouping<string, EmojiList.EmojiOptionModel>> GroupedEmojis
@@ -127,6 +177,19 @@ public partial class SelectEmojiButton : ComponentBase
                string.Equals(Value, emoji.HtmlCode, StringComparison.OrdinalIgnoreCase);
     }
 
+    private void HandleViewportChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void OnBottomSheetOpenChanged(bool isOpen)
+    {
+        if (!isOpen)
+        {
+            ClosePicker();
+        }
+    }
+
     public void TogglePicker()
     {
         if (Disabled) return;
@@ -134,6 +197,48 @@ public partial class SelectEmojiButton : ComponentBase
         if (!_isOpen)
         {
             _searchQuery = string.Empty;
+            _panelStyle = string.Empty;
+        }
+    }
+
+    private async Task TogglePickerAsync()
+    {
+        if (Disabled) return;
+        if (_isOpen)
+        {
+            ClosePicker();
+            return;
+        }
+
+        if (!IsMobile)
+        {
+            await UpdatePanelStyleAsync();
+        }
+
+        _isOpen = true;
+    }
+
+    private async Task UpdatePanelStyleAsync()
+    {
+        if (Js == null)
+        {
+            return;
+        }
+
+        try
+        {
+            _panelStyle = await Js.InvokeAsync<string>(
+                "popupPortal.getPanelStyle",
+                _triggerElement,
+                320,
+                420,
+                8,
+                12,
+                AlignmentJsValue);
+        }
+        catch
+        {
+            _panelStyle = string.Empty;
         }
     }
 
@@ -147,6 +252,7 @@ public partial class SelectEmojiButton : ComponentBase
     {
         _isOpen = false;
         _searchQuery = string.Empty;
+        _panelStyle = string.Empty;
     }
 
     private async Task SelectEmoji(EmojiList.EmojiOptionModel emoji)
@@ -216,5 +322,14 @@ public partial class SelectEmojiButton : ComponentBase
             ClosePicker();
         }
     }
-}
 
+    public void Dispose()
+    {
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged -= HandleViewportChanged;
+        }
+
+        ClosePicker();
+    }
+}

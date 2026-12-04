@@ -47,6 +47,15 @@ public partial class EnumSelect<TItem> : AppBaseSelect where TItem : struct, ICo
     [Parameter]
     public Func<TItem, string>? ItemIcon { get; set; }
 
+    [Parameter]
+    public bool HasSearch { get; set; }
+
+    [Parameter]
+    public string? SearchPlaceholder { get; set; }
+
+    [Parameter]
+    public string? MobileSheetTitle { get; set; }
+
     protected string? GetItemIcon(TItem? item)
     {
         if (item.HasValue && ItemIcon != null)

@@ -47,6 +47,25 @@
         width: 100% !important;
         min-width: 0 !important;
     }
+
+    .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @keyframes pkSlideUpSheet {
+        from {
+            transform: translateY(100%);
+            opacity: 0.7;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .pk-bottom-sheet-panel {
+        animation: pkSlideUpSheet 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 }
 
 @utility scrollbar-thin {
@@ -70,4 +89,43 @@
 @utility content-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 520px;
+}
+
+html:has(.app-modal-root, .pk-bottom-sheet-root),
+body:has(.app-modal-root, .pk-bottom-sheet-root) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+.pk-app-shell,
+.pk-app-shell body {
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+}
+
+.pk-app-shell input,
+.pk-app-shell textarea,
+.pk-app-shell select {
+    touch-action: manipulation;
+}
+
+/* Prevent mobile Safari/WebView auto-zoom on input focus even when maximum-scale is overridden */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+    .pk-app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+    .pk-app-shell textarea,
+    .pk-app-shell select {
+        font-size: max(16px, 1rem);
+    }
+}
+
+.pk-top-layer-popover {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
 }

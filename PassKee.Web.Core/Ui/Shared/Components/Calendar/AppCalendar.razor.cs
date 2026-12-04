@@ -17,14 +17,29 @@ public partial class AppCalendar : ComponentBase
     public string Class { get; set; } = string.Empty;
 
     protected DateTime _displayMonth = DateTime.Today;
+    private DateTime? _lastSyncedValue;
 
     protected override void OnParametersSet()
     {
         base.OnParametersSet();
-        if (Value.HasValue && Value.Value != default)
+        if (Value != _lastSyncedValue)
         {
-            _displayMonth = new DateTime(Value.Value.Year, Value.Value.Month, 1);
+            _lastSyncedValue = Value;
+            if (Value.HasValue && Value.Value != default)
+            {
+                _displayMonth = new DateTime(Value.Value.Year, Value.Value.Month, 1);
+            }
         }
+    }
+
+    protected void PreviousYear()
+    {
+        _displayMonth = _displayMonth.AddYears(-1);
+    }
+
+    protected void NextYear()
+    {
+        _displayMonth = _displayMonth.AddYears(1);
     }
 
     protected void PreviousMonth()

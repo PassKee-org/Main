@@ -1,6 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
+using PassKee.Web.Core.Services.UI.Viewport;
 using PassKee.Web.Core.Ui.Shared.Components.Enums;
 using PassKee.Web.Core.Ui.Shared.Components.Form.Select.Core;
 
@@ -8,6 +15,12 @@ namespace PassKee.Web.Core.Ui.Shared.Components.Form.Select;
 
 public partial class AppSelect<TValue> : AppBaseSelect
 {
+    [Inject]
+    private IViewportService? ViewportService { get; set; }
+
+    [Inject]
+    private IJSRuntime? Js { get; set; }
+
     [Parameter]
     public TValue? Value { get; set; }
 
@@ -69,9 +82,83 @@ public partial class AppSelect<TValue> : AppBaseSelect
     public bool HasSearch { get; set; }
 
     [Parameter]
+    public Func<TValue, string>? SearchText { get; set; }
+
+    [Parameter]
     public string? SearchPlaceholder { get; set; }
 
+    [Parameter]
+    public string? EmptyText { get; set; }
+
+    [Parameter]
+    public string? MobileSheetTitle { get; set; }
+
     protected string _searchText = string.Empty;
+    private ElementReference _containerRef;
+    private ElementReference _triggerRef;
+    private ElementReference _popoverRef;
+    private ElementReference _searchInputRef;
+    private bool _hasPendingSearchFocus;
+    private string _panelStyle = string.Empty;
+
+    private bool IsMobile => ViewportService?.IsMobile ?? false;
+
+    public bool IsMobileView => IsMobile;
+
+    private string SheetTitle => !string.IsNullOrWhiteSpace(MobileSheetTitle)
+        ? MobileSheetTitle
+        : !string.IsNullOrWhiteSpace(Label)
+            ? Label
+            : !string.IsNullOrWhiteSpace(Placeholder) && Placeholder != "Select..."
+                ? Placeholder
+                : "Select";
+
+    private RenderFragment MobileSearchHeaderFragment => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "relative flex items-center");
+
+        builder.OpenElement(2, "i");
+        builder.AddAttribute(3, "class", "fa-solid fa-magnifying-glass text-xs text-stone-400 absolute left-3 pointer-events-none");
+        builder.AddAttribute(4, "aria-hidden", "true");
+        builder.CloseElement();
+
+        builder.OpenElement(5, "input");
+        builder.AddAttribute(6, "type", "text");
+        builder.AddAttribute(7, "class", "w-full h-10 rounded-xl border border-stone-200/90 bg-white pl-9 pr-9 text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15");
+        builder.AddAttribute(8, "placeholder", SearchPlaceholder ?? "Search...");
+        builder.AddAttribute(9, "value", _searchText);
+        builder.AddAttribute(10, "oninput", EventCallback.Factory.Create<ChangeEventArgs>(this, OnSearchInput));
+        builder.CloseElement();
+
+        if (!string.IsNullOrEmpty(_searchText))
+        {
+            builder.OpenElement(11, "button");
+            builder.AddAttribute(12, "type", "button");
+            builder.AddAttribute(13, "class", "absolute right-2 h-7 w-7 rounded-full text-stone-400 hover:text-stone-700 flex items-center justify-center cursor-pointer");
+            builder.AddAttribute(14, "aria-label", "Clear search");
+            builder.AddAttribute(15, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, ClearSearch));
+
+            builder.OpenElement(16, "i");
+            builder.AddAttribute(17, "class", "fa-solid fa-xmark text-xs");
+            builder.AddAttribute(18, "aria-hidden", "true");
+            builder.CloseElement();
+
+            builder.CloseElement();
+        }
+
+        builder.CloseElement();
+    };
+
+    private RenderFragment MobileMultiSelectFooterFragment => builder =>
+    {
+        builder.OpenElement(0, "button");
+        builder.AddAttribute(1, "type", "button");
+        builder.AddAttribute(2, "class", "w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer");
+        builder.AddAttribute(3, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, Close));
+        builder.AddContent(4, "Done");
+        builder.CloseElement();
+    };
 
     public bool HasValue => IsMultiple
         ? Values != null && Values.Count > 0
@@ -158,7 +245,7 @@ public partial class AppSelect<TValue> : AppBaseSelect
         }
     }
 
-    protected IEnumerable<TValue> FilteredItems
+    public IEnumerable<TValue> FilteredItems
     {
         get
         {
@@ -167,12 +254,26 @@ public partial class AppSelect<TValue> : AppBaseSelect
                 return Enumerable.Empty<TValue>();
             }
 
-            if (string.IsNullOrWhiteSpace(_searchText))
+            var query = _searchText.Trim();
+            if (string.IsNullOrWhiteSpace(query))
             {
                 return Items;
             }
 
-            return Items.Where(i => GetItemDisplay(i).Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+            return Items.Where(i =>
+            {
+                var text = SearchText != null ? SearchText(i) : GetItemDisplay(i);
+                return text.Contains(query, StringComparison.OrdinalIgnoreCase);
+            });
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged += HandleViewportChanged;
         }
     }
 
@@ -185,11 +286,13 @@ public partial class AppSelect<TValue> : AppBaseSelect
             if (IsMultiple && ValuesExpression != null)
             {
                 FieldIdentifier = FieldIdentifier.Create(ValuesExpression);
+                CurrentEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
                 CurrentEditContext.OnValidationStateChanged += HandleValidationStateChanged;
             }
             else if (!IsMultiple && ValueExpression != null)
             {
                 FieldIdentifier = FieldIdentifier.Create(ValueExpression);
+                CurrentEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
                 CurrentEditContext.OnValidationStateChanged += HandleValidationStateChanged;
             }
         }
@@ -303,9 +406,147 @@ public partial class AppSelect<TValue> : AppBaseSelect
         _searchText = e.Value?.ToString() ?? string.Empty;
     }
 
+    private void ClearSearch()
+    {
+        _searchText = string.Empty;
+    }
+
+    private void HandleViewportChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void OnBottomSheetOpenChanged(bool isOpen)
+    {
+        if (!isOpen)
+        {
+            Close();
+        }
+    }
+
+    private async Task ToggleOpenAsync()
+    {
+        if (IsDisabled)
+        {
+            return;
+        }
+
+        if (IsOpen)
+        {
+            Close();
+            return;
+        }
+
+        if (!IsMobile)
+        {
+            await UpdatePanelStyleAsync();
+        }
+
+        Open();
+    }
+
+    private async Task UpdatePanelStyleAsync()
+    {
+        if (Js == null)
+        {
+            return;
+        }
+
+        try
+        {
+            _panelStyle = await Js.InvokeAsync<string>(
+                "popupPortal.getAnchoredPanelStyle",
+                _triggerRef,
+                new
+                {
+                    alignment = "left",
+                    offset = 6,
+                    viewportPadding = 12,
+                    estimatedHeight = 290,
+                    maxWidth = 448,
+                    matchTriggerWidth = true
+                });
+        }
+        catch
+        {
+            _panelStyle = string.Empty;
+        }
+    }
+
+    public override void ToggleOpen()
+    {
+        var wasOpen = IsOpen;
+        base.ToggleOpen();
+        if (!wasOpen && IsOpen && HasSearch && !IsMobile)
+        {
+            _hasPendingSearchFocus = true;
+        }
+    }
+
+    public override void Open()
+    {
+        var wasOpen = IsOpen;
+        base.Open();
+        if (!wasOpen && IsOpen && HasSearch && !IsMobile)
+        {
+            _hasPendingSearchFocus = true;
+        }
+    }
+
     public override void Close()
     {
         _searchText = string.Empty;
+        _panelStyle = string.Empty;
+        _hasPendingSearchFocus = false;
         base.Close();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (IsOpen && !IsMobile && Js != null)
+        {
+            if (string.IsNullOrEmpty(_panelStyle))
+            {
+                await UpdatePanelStyleAsync();
+                if (!string.IsNullOrEmpty(_panelStyle))
+                {
+                    StateHasChanged();
+                }
+            }
+
+            try
+            {
+                await Js.InvokeVoidAsync("popupPortal.showPopover", _popoverRef);
+            }
+            catch
+            {
+                // Ignore JS errors during prerender, unit tests, or teardown
+            }
+
+            if (_hasPendingSearchFocus && HasSearch)
+            {
+                _hasPendingSearchFocus = false;
+                try
+                {
+                    await _searchInputRef.FocusAsync();
+                }
+                catch
+                {
+                    // Ignore focus failures when the input is not yet mounted
+                }
+            }
+        }
+    }
+
+    public override void Dispose()
+    {
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged -= HandleViewportChanged;
+        }
+
+        base.Dispose();
     }
 }

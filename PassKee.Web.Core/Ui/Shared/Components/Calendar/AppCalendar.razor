@@ -1,29 +1,53 @@
 @namespace PassKee.Web.Core.Ui.Shared.Components.Calendar
 
 <div class="select-none p-3 w-[280px] bg-white dark:bg-stone-800 rounded-lg shadow-md border border-stone-200/90 dark:border-stone-700 @Class">
-    <!-- Header: Prev, Month Year, Next -->
-    <div class="flex items-center justify-between mb-3 px-1">
-        <button
-            type="button"
-            class="w-7 h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
-            @onclick="PreviousMonth"
-            @onclick:stopPropagation="true"
-            aria-label="Previous Month">
-            <i class="fa-solid fa-chevron-left text-xs"></i>
-        </button>
+    <!-- Header: Prev Year, Prev Month, Month Year, Next Month, Next Year -->
+    <div class="flex items-center justify-between mb-3 px-1 gap-1">
+        <div class="flex items-center gap-0.5">
+            <button
+                type="button"
+                class="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center rounded-md text-stone-400 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-500 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
+                @onclick="PreviousYear"
+                @onclick:stopPropagation="true"
+                aria-label="Previous Year"
+                title="Previous Year">
+                <i class="fa-solid fa-angles-left text-[11px]" aria-hidden="true"></i>
+            </button>
+            <button
+                type="button"
+                class="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
+                @onclick="PreviousMonth"
+                @onclick:stopPropagation="true"
+                aria-label="Previous Month"
+                title="Previous Month">
+                <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+            </button>
+        </div>
 
-        <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 capitalize">
+        <div class="text-sm font-semibold text-stone-900 dark:text-stone-100 capitalize text-center truncate">
             @_displayMonth.ToString("MMMM yyyy", System.Globalization.CultureInfo.CurrentUICulture)
         </div>
 
-        <button
-            type="button"
-            class="w-7 h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
-            @onclick="NextMonth"
-            @onclick:stopPropagation="true"
-            aria-label="Next Month">
-            <i class="fa-solid fa-chevron-right text-xs"></i>
-        </button>
+        <div class="flex items-center gap-0.5">
+            <button
+                type="button"
+                class="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
+                @onclick="NextMonth"
+                @onclick:stopPropagation="true"
+                aria-label="Next Month"
+                title="Next Month">
+                <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+            </button>
+            <button
+                type="button"
+                class="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center rounded-md text-stone-400 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-500 dark:hover:text-stone-200 dark:hover:bg-stone-700/60 transition-colors cursor-pointer"
+                @onclick="NextYear"
+                @onclick:stopPropagation="true"
+                aria-label="Next Year"
+                title="Next Year">
+                <i class="fa-solid fa-angles-right text-[11px]" aria-hidden="true"></i>
+            </button>
+        </div>
     </div>
 
     <!-- Weekday Labels -->
@@ -52,7 +76,7 @@
                 disabled="@isDisabled"
                 @onclick="() => SelectDate(day)"
                 @onclick:stopPropagation="true"
-                class="w-8 h-8 mx-auto flex items-center justify-center rounded-md transition-all font-mono tabular-nums text-xs cursor-pointer
+                class="w-10 h-10 sm:w-8 sm:h-8 mx-auto flex items-center justify-center rounded-md transition-all font-mono tabular-nums text-sm sm:text-xs cursor-pointer
                     @(isSelected 
                         ? "bg-stone-900 text-white font-semibold shadow-xs hover:bg-stone-800" 
                         : isToday 

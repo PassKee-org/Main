@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Fluxor;
 using Microsoft.AspNetCore.Components;
 using PassKee.Web.Services.Auth;
-using PassKee.Web.Services.UI.Viewport;
+using PassKee.Web.Core.Services.UI.Viewport;
 using PassKee.Web.Store.Vaults;
 
 namespace PassKee.Web.Pages.App;

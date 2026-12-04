@@ -7,6 +7,7 @@
     @if (Trigger != null)
     {
         <div
+            @ref="_triggerRef"
             class="inline-flex items-center cursor-pointer"
             @onclick="ToggleOpen"
             @onclick:stopPropagation="true">
@@ -16,28 +17,58 @@
 
     @if (IsOpen)
     {
-        @* Transparent backdrop for outside clicks *@
-        <div
-            class="fixed inset-0 z-40 bg-transparent"
-            @onclick="Close"
-            @onclick:stopPropagation="true">
-        </div>
+        if (IsInline)
+        {
+            <div
+                class="fixed inset-0 z-40 bg-transparent"
+                @onclick="Close"
+                @onclick:stopPropagation="true">
+            </div>
 
-        <div
-            class="@PositionClass z-50 @WidthClass rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-1.5 shadow-md overflow-hidden @MenuClass"
-            @onclick:stopPropagation="true">
-            <CascadingValue
-                Value="this"
-                IsFixed="true">
-                @if (Menu != null)
-                {
-                    @Menu
-                }
-                else if (ChildContent != null)
-                {
-                    @ChildContent
-                }
-            </CascadingValue>
-        </div>
+            <div
+                class="@PositionClass z-50 @WidthClass rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-1.5 shadow-md overflow-hidden @MenuClass"
+                @onclick:stopPropagation="true">
+                <CascadingValue
+                    Value="this"
+                    IsFixed="true">
+                    @if (Menu != null)
+                    {
+                        @Menu
+                    }
+                    else if (ChildContent != null)
+                    {
+                        @ChildContent
+                    }
+                </CascadingValue>
+            </div>
+        }
+        else
+        {
+            <div
+                @ref="_popoverRef"
+                popover="manual"
+                class="pk-top-layer-popover fixed inset-0 z-[2147483647]"
+                @onclick="Close"
+                @onkeydown="HandleKeyDown">
+                <div
+                    class="fixed z-[2147483647] @WidthClass rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-1.5 shadow-md overflow-hidden @MenuClass"
+                    style="@_panelStyle"
+                    @onmousedown:stopPropagation="true"
+                    @onclick:stopPropagation="true">
+                    <CascadingValue
+                        Value="this"
+                        IsFixed="true">
+                        @if (Menu != null)
+                        {
+                            @Menu
+                        }
+                        else if (ChildContent != null)
+                        {
+                            @ChildContent
+                        }
+                    </CascadingValue>
+                </div>
+            </div>
+        }
     }
 </div>

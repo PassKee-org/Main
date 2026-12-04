@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using PassKee.Api.Shared.Models.Storage;
@@ -65,6 +67,37 @@ public partial class CredentialEditableFieldBlock : ComponentBase
             await OnFieldChanged.InvokeAsync();
             await InvokeAsync(StateHasChanged);
         }
+    }
+
+    private string ResolvedDateSheetTitle => string.IsNullOrWhiteSpace(Field.Label) ? "Date" : Field.Label;
+
+    private DateTime? ParsedDateValue
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Field.Value))
+            {
+                return null;
+            }
+
+            if (DateTime.TryParseExact(Field.Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var exact))
+            {
+                return exact;
+            }
+
+            if (DateTime.TryParse(Field.Value, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed))
+            {
+                return parsed;
+            }
+
+            return null;
+        }
+    }
+
+    private async Task OnDateValueChangedAsync(DateTime? value)
+    {
+        Field.Value = value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty;
+        await OnFieldChanged.InvokeAsync();
     }
 
     private async Task OnFileChangedAsync(StoredFileDto? file)

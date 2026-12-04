@@ -115,3 +115,118 @@ window.PassKeeInterop = {
         this.viewportTracker.dispose();
     }
 };
+
+window.popupPortal = {
+    showPopover: function (element) {
+        if (!element || typeof element.showPopover !== "function" || element.matches(":popover-open")) {
+            return;
+        }
+
+        element.showPopover();
+    },
+
+    hidePopover: function (element) {
+        if (!element || typeof element.hidePopover !== "function" || !element.matches(":popover-open")) {
+            return;
+        }
+
+        element.hidePopover();
+    },
+
+    getPanelStyle: function (anchor, panelWidth, estimatedPanelHeight, offset, viewportPadding, alignment) {
+        if (!anchor) {
+            return "";
+        }
+
+        const rect = anchor.getBoundingClientRect();
+        const width = Math.min(panelWidth, window.innerWidth - viewportPadding * 2);
+        const preferredLeft = alignment === "left" ? rect.left : rect.right - width;
+        const left = Math.min(
+            Math.max(preferredLeft, viewportPadding),
+            window.innerWidth - width - viewportPadding
+        );
+
+        const spaceBelow = window.innerHeight - rect.bottom - viewportPadding;
+        const isOpenAbove = spaceBelow < estimatedPanelHeight && rect.top > spaceBelow;
+        const top = isOpenAbove
+            ? Math.max(rect.top - estimatedPanelHeight - offset, viewportPadding)
+            : Math.min(rect.bottom + offset, window.innerHeight - viewportPadding);
+
+        return `left:${left}px;top:${top}px;width:${width}px;max-width:calc(100vw - ${viewportPadding * 2}px);`;
+    },
+
+    getAnchoredPanelStyle: function (anchor, options) {
+        if (!anchor) {
+            return "";
+        }
+
+        const opts = options || {};
+        const alignment = opts.alignment || "left";
+        const offset = typeof opts.offset === "number" ? opts.offset : 6;
+        const viewportPadding = typeof opts.viewportPadding === "number" ? opts.viewportPadding : 12;
+        const estimatedHeight = typeof opts.estimatedHeight === "number" ? opts.estimatedHeight : 280;
+        const maxWidth = typeof opts.maxWidth === "number" ? opts.maxWidth : 448;
+        const matchTriggerWidth = opts.matchTriggerWidth !== false;
+        const preferDropUp = opts.preferDropUp === true;
+
+        const rect = anchor.getBoundingClientRect();
+        const viewportMaxWidth = Math.max(160, window.innerWidth - viewportPadding * 2);
+        const resolvedMaxWidth = Math.min(maxWidth, viewportMaxWidth);
+        const minWidth = matchTriggerWidth ? Math.min(rect.width, viewportMaxWidth) : 0;
+
+        const spaceBelow = window.innerHeight - rect.bottom - viewportPadding - offset;
+        const spaceAbove = rect.top - viewportPadding - offset;
+        const isOpenAbove = preferDropUp
+            ? (spaceAbove >= estimatedHeight || spaceAbove >= spaceBelow)
+            : (spaceBelow < estimatedHeight && spaceAbove > spaceBelow);
+        const verticalStyle = isOpenAbove
+            ? `bottom:${Math.max(window.innerHeight - rect.top + offset, viewportPadding)}px;`
+            : `top:${Math.min(rect.bottom + offset, window.innerHeight - viewportPadding)}px;`;
+
+        let horizontalStyle;
+        if (alignment === "right") {
+            const right = Math.max(viewportPadding, window.innerWidth - rect.right);
+            horizontalStyle = `right:${right}px;`;
+        } else {
+            const minExpectedWidth = Math.max(minWidth, 200);
+            const left = Math.max(
+                viewportPadding,
+                Math.min(rect.left, window.innerWidth - Math.min(minExpectedWidth, viewportMaxWidth) - viewportPadding)
+            );
+            horizontalStyle = `left:${left}px;`;
+        }
+
+        const minWidthStyle = minWidth > 0 ? `min-width:${minWidth}px;` : "";
+        return `${horizontalStyle}${verticalStyle}${minWidthStyle}max-width:${resolvedMaxWidth}px;`;
+    }
+};
+
+window.passKeeZoomLock = (function () {
+    let isInitialized = false;
+
+    const preventGesture = (event) => {
+        event.preventDefault();
+    };
+
+    const preventMultiTouchMove = (event) => {
+        if (event.touches && event.touches.length > 1) {
+            event.preventDefault();
+        }
+    };
+
+    const init = () => {
+        if (isInitialized || !document.documentElement.classList.contains("pk-app-shell")) {
+            return;
+        }
+
+        isInitialized = true;
+        document.addEventListener("gesturestart", preventGesture, { passive: false });
+        document.addEventListener("gesturechange", preventGesture, { passive: false });
+        document.addEventListener("gestureend", preventGesture, { passive: false });
+        document.addEventListener("touchmove", preventMultiTouchMove, { passive: false });
+    };
+
+    init();
+
+    return { init };
+})();

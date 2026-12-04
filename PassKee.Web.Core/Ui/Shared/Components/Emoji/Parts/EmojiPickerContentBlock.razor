@@ -1,0 +1,102 @@
+@namespace PassKee.Web.Core.Ui.Shared.Components.Emoji.Parts
+@using PassKee.Web.Core.Utils
+
+<div class="relative mb-2">
+    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 pointer-events-none" aria-hidden="true"></i>
+    <input
+        type="text"
+        class="w-full rounded-md border border-stone-200/90 bg-stone-50/70 pl-8 pr-8 @(IsMobile ? "h-10 text-base sm:text-sm rounded-xl bg-white" : "py-1.5 text-xs") text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+        placeholder="Search emoji or paste HTML code..."
+        value="@SearchQuery"
+        @oninput="OnSearchInput" />
+    @if (!string.IsNullOrWhiteSpace(SearchQuery))
+    {
+        <button
+            type="button"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs cursor-pointer p-1"
+            aria-label="Clear search"
+            @onclick="OnClearSearch">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    }
+</div>
+
+@if (!string.IsNullOrWhiteSpace(CustomSymbolPreview))
+{
+    <div class="mb-2 flex items-center justify-between rounded-md bg-indigo-50/70 border border-indigo-200/70 px-2.5 py-1.5 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg leading-none">@CustomSymbolPreview</span>
+            <span class="text-stone-600 truncate">Use custom symbol</span>
+        </div>
+        <button
+            type="button"
+            class="rounded px-2.5 py-1 text-xs font-medium text-indigo-600 bg-white border border-indigo-200 hover:bg-indigo-50 shadow-xs cursor-pointer transition-colors"
+            @onclick="() => OnSelectCustomSymbol.InvokeAsync(CustomSymbolPreview)">
+            Apply
+        </button>
+    </div>
+}
+
+@if (ShowResetButton && !string.IsNullOrWhiteSpace(Value))
+{
+    <div class="mb-2">
+        <button
+            type="button"
+            class="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 @(IsMobile ? "py-2 text-sm rounded-xl" : "py-1 text-xs") text-stone-600 hover:border-red-300 hover:bg-red-50 hover:text-red-600 cursor-pointer transition"
+            @onclick="OnReset">
+            <i class="fa-solid fa-arrow-rotate-left text-[10px]" aria-hidden="true"></i>
+            Reset to default icon
+        </button>
+    </div>
+}
+
+<div class="mb-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none @(IsMobile ? "text-xs" : "text-[11px]")">
+    @foreach (var cat in Categories)
+    {
+        <button
+            type="button"
+            class="shrink-0 rounded-full @(IsMobile ? "px-3 py-1.5" : "px-2 py-0.5") font-medium transition cursor-pointer @(SelectedCategory == cat ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200")"
+            @onclick="() => OnSelectCategory.InvokeAsync(cat)">
+            @cat
+        </button>
+    }
+</div>
+
+<div class="@(IsMobile ? "space-y-3" : "max-h-64 overflow-y-auto overscroll-contain pr-1 scrollbar-thin space-y-3")">
+    @if (GroupedEmojis.Any())
+    {
+        @foreach (var group in GroupedEmojis)
+        {
+            <div>
+                <h4 class="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-stone-400">@group.Key</h4>
+                <div class="grid @(IsMobile ? "grid-cols-7 gap-1.5" : "grid-cols-8 gap-1")">
+                    @foreach (var emoji in group)
+                    {
+                        var selected = IsSelectedFunc?.Invoke(emoji) ?? false;
+                        <button
+                            type="button"
+                            title="@($"{emoji.Name} ({emoji.HtmlCode})")"
+                            class="flex @(IsMobile ? "h-10 w-full text-xl rounded-lg" : "h-8 w-8 text-lg rounded-md") items-center justify-center transition hover:bg-indigo-50 hover:scale-110 active:scale-95 focus:bg-indigo-50 focus:outline-none cursor-pointer @(selected ? "bg-indigo-100 ring-2 ring-indigo-500" : "")"
+                            @onclick="() => OnSelectEmoji.InvokeAsync(emoji)">
+                            @emoji.Symbol
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="py-6 text-center text-xs text-stone-400">
+            No emojis found
+        </div>
+    }
+</div>
+
+<div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-[10px] text-stone-400">
+    <span>Select emoji or paste HTML code</span>
+    @if (!string.IsNullOrWhiteSpace(Value))
+    {
+        <span class="text-stone-600">Current: <span class="text-sm">@Value</span></span>
+    }
+</div>

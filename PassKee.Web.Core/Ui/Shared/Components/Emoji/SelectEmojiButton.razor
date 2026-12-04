@@ -1,140 +1,100 @@
 @namespace PassKee.Web.Core.Ui.Shared.Components.Emoji
 @using PassKee.Web.Core.Ui.Shared.Components
-@using PassKee.Web.Core.Ui.Shared.Components.Dropdown
+@using PassKee.Web.Core.Ui.Shared.Components.BottomSheet
+@using PassKee.Web.Core.Ui.Shared.Components.Emoji.Parts
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
 
-<div class="relative inline-block text-left @Class"
-     @onkeydown="HandleKeyDown">
+<div
+    class="relative inline-block text-left @Class"
+    @onkeydown="HandleKeyDown">
     @if (Trigger != null)
     {
-        <div class="inline-flex items-center cursor-pointer"
-             @onclick="TogglePicker"
-             @onclick:stopPropagation="true">
+        <div
+            @ref="_triggerElement"
+            class="inline-flex items-center cursor-pointer"
+            @onclick="TogglePickerAsync"
+            @onclick:stopPropagation="true">
             @Trigger
         </div>
     }
     else
     {
-        <AppButton Color="@ComponentColor.Default"
-                   Variant="@ButtonVariant.Light"
-                   Size="@ComponentSize.Small"
-                   OnClick="@TogglePicker"
-                   Disabled="@Disabled"
-                   Title="@Title"
-                   Class="text-stone-500 hover:text-stone-900">
-            <StartContent>
-                <span class="text-base leading-none">@(string.IsNullOrWhiteSpace(Value) ? "😊" : Value)</span>
-            </StartContent>
-        </AppButton>
+        <div
+            @ref="_triggerElement"
+            class="inline-flex items-center">
+            <AppButton
+                Color="@ComponentColor.Default"
+                Variant="@ButtonVariant.Light"
+                Size="@ComponentSize.Small"
+                OnClick="@TogglePickerAsync"
+                Disabled="@Disabled"
+                Title="@Title"
+                Class="text-stone-500 hover:text-stone-900">
+                <StartContent>
+                    <span class="text-base leading-none">@(string.IsNullOrWhiteSpace(Value) ? "😊" : Value)</span>
+                </StartContent>
+            </AppButton>
+        </div>
     }
 
-    @if (_isOpen)
+    @if (IsMobile)
     {
-        <div class="fixed inset-0 z-40 bg-transparent"
-             @onclick="ClosePicker"
-             @onclick:stopPropagation="true">
-        </div>
-
-        <div class="absolute @AlignmentClass top-full mt-1.5 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-3 shadow-md @PanelClass"
-             @onclick:stopPropagation="true">
-            <!-- Search & Custom input -->
-            <div class="relative mb-2">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400"></i>
-                <input type="text"
-                       class="w-full rounded-md border border-stone-200/90 bg-stone-50/70 pl-8 pr-8 py-1.5 text-xs text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15 transition-colors"
-                       placeholder="Search emoji or paste HTML code..."
-                       value="@_searchQuery"
-                       @oninput="HandleSearchInput" />
-                @if (!string.IsNullOrWhiteSpace(_searchQuery))
-                {
-                    <button type="button"
-                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs cursor-pointer"
-                            @onclick="ClearSearch">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                }
-            </div>
-
-            <!-- Custom symbol quick apply -->
-            @if (!string.IsNullOrWhiteSpace(CustomSymbolPreview))
-            {
-                <div class="mb-2 flex items-center justify-between rounded-md bg-indigo-50/70 border border-indigo-200/70 px-2.5 py-1.5 text-xs">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-lg leading-none">@CustomSymbolPreview</span>
-                        <span class="text-stone-600 truncate">Use custom symbol</span>
-                    </div>
-                    <button type="button"
-                            class="rounded px-2 py-0.5 text-xs font-medium text-indigo-600 bg-white border border-indigo-200 hover:bg-indigo-50 shadow-xs cursor-pointer transition-colors"
-                            @onclick="() => SelectCustomSymbol(CustomSymbolPreview)">
-                        Apply
-                    </button>
-                </div>
-            }
-
-            <!-- Reset to default button -->
-            @if (ShowResetButton && !string.IsNullOrWhiteSpace(Value))
-            {
-                <div class="mb-2">
-                    <button type="button"
-                            class="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 py-1 text-xs text-stone-600 hover:border-red-300 hover:bg-red-50 hover:text-red-600 cursor-pointer transition"
-                            @onclick="ResetEmoji">
-                        <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
-                        Reset to default icon
-                    </button>
-                </div>
-            }
-
-            <!-- Category chips -->
-            <div class="mb-2.5 flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none text-[11px]">
-                @foreach (var cat in _categories)
-                {
-                    <button type="button"
-                            class="shrink-0 rounded-full px-2 py-0.5 font-medium transition cursor-pointer @(_selectedCategory == cat ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200")"
-                            @onclick="() => SetCategory(cat)">
-                        @cat
-                    </button>
-                }
-            </div>
-
-            <!-- Scrollable emoji list -->
-            <div class="max-h-64 overflow-y-auto overscroll-contain pr-1 scrollbar-thin space-y-3">
-                @if (GroupedEmojis.Any())
-                {
-                    @foreach (var group in GroupedEmojis)
-                    {
-                        <div>
-                            <h4 class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">@group.Key</h4>
-                            <div class="grid grid-cols-8 gap-1">
-                                @foreach (var emoji in group)
-                                {
-                                    <button type="button"
-                                            title="@($"{emoji.Name} ({emoji.HtmlCode})")"
-                                            class="flex h-8 w-8 items-center justify-center rounded-md text-lg transition hover:bg-indigo-50 hover:scale-110 active:scale-95 focus:bg-indigo-50 focus:outline-none cursor-pointer @(IsSelected(emoji) ? "bg-indigo-100 ring-2 ring-indigo-500" : "")"
-                                            @onclick="() => SelectEmoji(emoji)">
-                                        @emoji.Symbol
-                                    </button>
-                                }
-                            </div>
-                        </div>
-                    }
-                }
-                else
-                {
-                    <div class="py-6 text-center text-xs text-stone-400">
-                        No emojis found
-                    </div>
-                }
-            </div>
-
-            <!-- Footer hint -->
-            <div class="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between text-[10px] text-stone-400">
-                <span>Select emoji or paste HTML code</span>
-                @if (!string.IsNullOrWhiteSpace(Value))
-                {
-                    <span class="text-stone-600">Current: <span class="text-sm">@Value</span></span>
-                }
+        <AppBottomSheet
+            IsOpen="@_isOpen"
+            IsOpenChanged="OnBottomSheetOpenChanged"
+            IsTopLayer="true"
+            Title="@Title"
+            BodyClass="p-3">
+            <ChildContent>
+                <EmojiPickerContentBlock
+                    IsMobile="true"
+                    Value="@Value"
+                    SearchQuery="@_searchQuery"
+                    CustomSymbolPreview="@CustomSymbolPreview"
+                    ShowResetButton="@ShowResetButton"
+                    Categories="@_categories"
+                    SelectedCategory="@_selectedCategory"
+                    GroupedEmojis="@GroupedEmojis"
+                    IsSelectedFunc="@IsSelected"
+                    OnSearchInput="HandleSearchInput"
+                    OnClearSearch="ClearSearch"
+                    OnSelectCustomSymbol="SelectCustomSymbol"
+                    OnReset="ResetEmoji"
+                    OnSelectCategory="SetCategory"
+                    OnSelectEmoji="SelectEmoji" />
+            </ChildContent>
+        </AppBottomSheet>
+    }
+    else if (_isOpen)
+    {
+        <div
+            @ref="_popoverElement"
+            popover="manual"
+            class="pk-top-layer-popover fixed inset-0 z-[2147483647]"
+            @onclick="ClosePicker"
+            @onkeydown="HandleKeyDown">
+            <div
+                class="fixed z-[2147483647] w-80 max-w-[calc(100vw-1.5rem)] rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-3 shadow-md @PanelClass"
+                style="@_panelStyle"
+                @onmousedown:stopPropagation="true"
+                @onclick:stopPropagation="true">
+                <EmojiPickerContentBlock
+                    IsMobile="false"
+                    Value="@Value"
+                    SearchQuery="@_searchQuery"
+                    CustomSymbolPreview="@CustomSymbolPreview"
+                    ShowResetButton="@ShowResetButton"
+                    Categories="@_categories"
+                    SelectedCategory="@_selectedCategory"
+                    GroupedEmojis="@GroupedEmojis"
+                    IsSelectedFunc="@IsSelected"
+                    OnSearchInput="HandleSearchInput"
+                    OnClearSearch="ClearSearch"
+                    OnSelectCustomSymbol="SelectCustomSymbol"
+                    OnReset="ResetEmoji"
+                    OnSelectCategory="SetCategory"
+                    OnSelectEmoji="SelectEmoji" />
             </div>
         </div>
     }
 </div>
-

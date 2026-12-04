@@ -34,6 +34,11 @@ public partial class GuidGeneratorModal : ComponentBase
     private const string NanoIdUrlSafeAlphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-";
     private const string NanoIdAlphanumericAlphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+    private static readonly string[] GeneratorTypeOptions = ["Guid", "Hex", "Base64", "NanoId"];
+    private static readonly string[] GuidVersionOptions = ["v7", "v4"];
+    private static readonly string[] GuidFormatOptions = ["D", "N", "B", "P"];
+    private static readonly int[] ByteLengthOptions = [16, 32, 64];
+
     private string CurrentPrimaryValue => _generatedValues.FirstOrDefault() ?? string.Empty;
     private string AllValuesJoined => string.Join(Environment.NewLine, _generatedValues);
 
@@ -41,6 +46,71 @@ public partial class GuidGeneratorModal : ComponentBase
     {
         Regenerate();
     }
+
+    private void OnGeneratorTypeChanged(string? value)
+    {
+        _generatorType = string.IsNullOrWhiteSpace(value) ? "Guid" : value;
+        Regenerate();
+    }
+
+    private void OnGuidVersionChanged(string? value)
+    {
+        _guidVersion = string.IsNullOrWhiteSpace(value) ? "v7" : value;
+        Regenerate();
+    }
+
+    private void OnGuidFormatChanged(string? value)
+    {
+        _guidFormat = string.IsNullOrWhiteSpace(value) ? "D" : value;
+        Regenerate();
+    }
+
+    private void OnByteLengthChanged(int value)
+    {
+        _byteLength = value;
+        Regenerate();
+    }
+
+    private static string GetGeneratorTypeLabel(string value) => value switch
+    {
+        "Guid" => "GUID / UUID",
+        "Hex" => "Hex String (Secret)",
+        "Base64" => "Base64 / URL Token",
+        "NanoId" => "NanoID / Alphanumeric",
+        _ => value
+    };
+
+    private static string GetGuidVersionLabel(string value) => value switch
+    {
+        "v7" => "UUID v7 (Time-ordered)",
+        "v4" => "UUID v4 (Random)",
+        _ => value
+    };
+
+    private static string GetGuidFormatLabel(string value) => value switch
+    {
+        "D" => "Hyphens (Standard)",
+        "N" => "No Hyphens (32 chars)",
+        "B" => "Braces { ... }",
+        "P" => "Parentheses ( ... )",
+        _ => value
+    };
+
+    private static string GetHexByteLengthLabel(int value) => value switch
+    {
+        16 => "16 bytes (32 hex / 128-bit)",
+        32 => "32 bytes (64 hex / 256-bit)",
+        64 => "64 bytes (128 hex / 512-bit)",
+        _ => $"{value} bytes"
+    };
+
+    private static string GetBase64ByteLengthLabel(int value) => value switch
+    {
+        16 => "16 bytes (128-bit)",
+        32 => "32 bytes (256-bit)",
+        64 => "64 bytes (512-bit)",
+        _ => $"{value} bytes"
+    };
 
     private void SetCount(int count)
     {

@@ -1,7 +1,11 @@
 @namespace PassKee.Web.Core.Ui.Shared.Components
+@using PassKee.Web.Core.Ui.Shared.Components.BottomSheet
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
+@using PassKee.Web.Core.Ui.Shared.Components.Form.Select.Parts
 
-<div class="relative select-container @(FullWidth ? "w-full" : "w-auto") @Class">
+<div
+    class="relative select-container @(FullWidth ? "w-full" : "w-auto") @Class"
+    @onkeydown="HandleKeyDown">
     @if (!string.IsNullOrWhiteSpace(Label))
     {
         <label class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
@@ -9,34 +13,30 @@
         </label>
     }
 
-    @if (_isOpen)
-    {
-        <div class="fixed inset-0 z-40 bg-transparent"
-             @onclick="Close"
-             @onclick:stopPropagation="true">
-        </div>
-    }
-
-    <div class="min-h-10 px-3 py-1.5 w-full border rounded-md transition-all duration-150 flex items-center justify-between bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 cursor-pointer select-none @BorderAndRingClasses @(Disabled ? "bg-stone-50 dark:bg-stone-900/50 text-stone-400 cursor-not-allowed" : "")"
-         tabindex="@(Disabled ? -1 : 0)"
-         @onclick="ToggleOpen"
-         @onclick:stopPropagation="true">
+    <div
+        @ref="_triggerRef"
+        class="min-h-10 px-3 py-1.5 w-full border rounded-md transition-all duration-150 flex items-center justify-between bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 cursor-pointer select-none @BorderAndRingClasses @(Disabled ? "bg-stone-50 dark:bg-stone-900/50 text-stone-400 cursor-not-allowed" : "")"
+        tabindex="@(Disabled ? -1 : 0)"
+        @onclick="ToggleOpenAsync"
+        @onclick:stopPropagation="true">
         <div class="flex flex-1 flex-wrap items-center gap-1.5 min-w-0">
             @if (_selectedTags.Any())
             {
                 @foreach (var tag in _selectedTags)
                 {
                     <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 dark:bg-stone-700 text-stone-700 dark:text-stone-200 border border-stone-200/80 dark:border-stone-600">
-                        <i class="fa-solid fa-tag text-[10px] text-stone-400"></i>
+                        <i class="fa-solid fa-tag text-[10px] text-stone-400" aria-hidden="true"></i>
                         <span class="truncate max-w-[8rem]">@tag.Name</span>
                         @if (!Disabled)
                         {
-                            <button type="button"
-                                    class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-0.5 cursor-pointer leading-none"
-                                    @onclick="() => RemoveTagAsync(tag.Id)"
-                                    @onclick:stopPropagation="true"
-                                    title="Remove">
-                                <i class="fa-solid fa-xmark text-[10px]"></i>
+                            <button
+                                type="button"
+                                class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1 -mr-1 cursor-pointer leading-none"
+                                @onclick="() => RemoveTagAsync(tag.Id)"
+                                @onclick:stopPropagation="true"
+                                title="Remove"
+                                aria-label="Remove tag @tag.Name">
+                                <i class="fa-solid fa-xmark text-[10px]" aria-hidden="true"></i>
                             </button>
                         }
                     </span>
@@ -53,104 +53,164 @@
         <div class="flex items-center gap-1.5 shrink-0 ml-2">
             @if (!Disabled && _selectedTags.Any())
             {
-                <button type="button"
-                        class="p-0.5 rounded text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors"
-                        @onclick="ClearAsync"
-                        @onclick:stopPropagation="true"
-                        title="Clear all">
-                    <i class="fa-solid fa-xmark text-xs"></i>
+                <button
+                    type="button"
+                    class="p-1 rounded text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
+                    @onclick="ClearAsync"
+                    @onclick:stopPropagation="true"
+                    title="Clear all"
+                    aria-label="Clear all tags">
+                    <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 </button>
             }
-            <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 @(_isOpen ? "rotate-180 text-indigo-600" : "")"></i>
+            <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 @(_isOpen ? "rotate-180 text-indigo-600" : "")" aria-hidden="true"></i>
         </div>
     </div>
 
-    @if (_isOpen)
+    @if (IsMobile)
     {
-        <div class="absolute left-0 top-full mt-1.5 z-50 min-w-full w-max max-w-xs md:max-w-md rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-2 shadow-md overflow-hidden"
-             @onclick:stopPropagation="true">
-
-            <div class="relative flex items-center mb-1.5">
-                <i class="fa-solid fa-magnifying-glass absolute left-2.5 text-xs text-stone-400"></i>
-                <input type="text"
-                       class="w-full pl-7 pr-2.5 py-1 text-xs rounded-md bg-stone-50 dark:bg-stone-900/50 border border-stone-200/90 dark:border-stone-700 focus:outline-none focus:border-indigo-500 text-stone-900 dark:text-stone-100"
-                       placeholder="Search tags..."
-                       value="@_searchText"
-                       @oninput="OnSearchInput" />
-            </div>
-
-            <div class="overflow-y-auto max-h-48 space-y-0.5 overscroll-contain">
-                @if (FilteredTags.Any())
-                {
-                    @foreach (var tag in FilteredTags)
+        <AppBottomSheet
+            IsOpen="@(_isOpen && !Disabled)"
+            IsOpenChanged="OnBottomSheetOpenChanged"
+            IsTopLayer="true"
+            Title="@SheetTitle"
+            Subtitle="@SheetSubtitle"
+            BodyClass="p-3 space-y-1">
+            <HeaderContent>
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-stone-400 absolute left-3 pointer-events-none" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        class="w-full h-10 rounded-xl border border-stone-200/90 bg-white pl-9 pr-9 text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+                        placeholder="Search tags..."
+                        value="@_searchText"
+                        @oninput="OnSearchInput" />
+                    @if (!string.IsNullOrEmpty(_searchText))
                     {
-                        var isSelected = _selectedIds.Contains(tag.Id);
-                        <div class="w-full px-2.5 py-1.5 rounded-md text-xs md:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer select-none @(isSelected ? "bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-medium" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700/60")"
-                             @onclick="() => ToggleTagAsync(tag.Id)">
-                            <div class="flex items-center gap-2 truncate min-w-0">
-                                <div class="h-4 w-4 rounded border flex items-center justify-center shrink-0 transition-colors @(isSelected ? "bg-indigo-600 border-indigo-600 text-white" : "border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-700")">
-                                    @if (isSelected)
-                                    {
-                                        <i class="fa-solid fa-check text-[10px]"></i>
-                                    }
-                                </div>
-                                <i class="fa-solid fa-tag text-xs text-stone-400 shrink-0"></i>
-                                <span class="truncate" title="@tag.Name">@tag.Name</span>
-                            </div>
-                        </div>
+                        <button
+                            type="button"
+                            class="absolute right-2 h-7 w-7 rounded-full text-stone-400 hover:text-stone-700 flex items-center justify-center cursor-pointer"
+                            aria-label="Clear search"
+                            @onclick="ClearSearch">
+                            <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                        </button>
                     }
-                }
-                else if (!CanCreateFromSearch && string.IsNullOrWhiteSpace(_newTagName))
+                </div>
+            </HeaderContent>
+            <ChildContent>
+                <TagsSelectListBlock
+                    Tags="@FilteredTags"
+                    SelectedIds="@_selectedIds"
+                    IsMobile="true"
+                    CanCreateFromSearch="@CanCreateFromSearch"
+                    SearchText="@_searchText"
+                    NewTagName="@_newTagName"
+                    IsCreating="@_isCreating"
+                    OnToggleTag="ToggleTagAsync"
+                    OnCreateFromSearch="CreateTagFromSearchAsync" />
+            </ChildContent>
+            <FooterContent>
+                @if (OnCreateTag != null)
                 {
-                    <div class="px-3 py-2 text-xs text-stone-400 text-center">
-                        No tags found
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <input
+                            type="text"
+                            class="flex-1 min-w-0 h-10 px-3 text-base sm:text-sm rounded-xl bg-stone-50 border border-stone-200/90 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+                            placeholder="New tag..."
+                            value="@_newTagName"
+                            @oninput="OnNewTagInput"
+                            @onkeydown="OnNewTagKeyDown" />
+                        <button
+                            type="button"
+                            class="h-10 px-4 text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-xl shrink-0 disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer"
+                            disabled="@(string.IsNullOrWhiteSpace(_newTagName) || _isCreating)"
+                            @onclick="CreateNewTagAsync">
+                            @if (_isCreating)
+                            {
+                                <i class="fa-solid fa-spinner fa-spin text-xs" aria-hidden="true"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                                <span>Add</span>
+                            }
+                        </button>
                     </div>
                 }
+                <button
+                    type="button"
+                    class="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
+                    @onclick="Close">
+                    Done
+                </button>
+            </FooterContent>
+        </AppBottomSheet>
+    }
+    else if (_isOpen && !Disabled)
+    {
+        <div
+            @ref="_popoverRef"
+            popover="manual"
+            class="pk-top-layer-popover fixed inset-0 z-[2147483647]"
+            @onclick="Close"
+            @onkeydown="HandleKeyDown">
+            <div
+                class="fixed z-[2147483647] w-max rounded-lg border border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 p-2 shadow-md overflow-hidden"
+                style="@_panelStyle"
+                @onmousedown:stopPropagation="true"
+                @onclick:stopPropagation="true">
 
-                @if (CanCreateFromSearch)
+                <div class="relative flex items-center mb-1.5">
+                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 text-xs text-stone-400" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        class="w-full pl-7 pr-2.5 py-1 text-xs rounded-md bg-stone-50 dark:bg-stone-900/50 border border-stone-200/90 dark:border-stone-700 focus:outline-none focus:border-indigo-500 text-stone-900 dark:text-stone-100"
+                        placeholder="Search tags..."
+                        value="@_searchText"
+                        @oninput="OnSearchInput" />
+                </div>
+
+                <div class="overflow-y-auto max-h-48 space-y-0.5 overscroll-contain">
+                    <TagsSelectListBlock
+                        Tags="@FilteredTags"
+                        SelectedIds="@_selectedIds"
+                        IsMobile="false"
+                        CanCreateFromSearch="@CanCreateFromSearch"
+                        SearchText="@_searchText"
+                        NewTagName="@_newTagName"
+                        IsCreating="@_isCreating"
+                        OnToggleTag="ToggleTagAsync"
+                        OnCreateFromSearch="CreateTagFromSearchAsync" />
+                </div>
+
+                @if (OnCreateTag != null)
                 {
-                    <button type="button"
-                            class="w-full px-2.5 py-1.5 rounded-md text-left text-xs md:text-sm flex items-center gap-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/40 cursor-pointer select-none transition-colors font-medium border-t border-stone-100 dark:border-stone-700/60 mt-1"
-                            disabled="@_isCreating"
-                            @onclick="CreateTagFromSearchAsync">
-                        @if (_isCreating)
-                        {
-                            <i class="fa-solid fa-spinner fa-spin text-xs"></i>
-                        }
-                        else
-                        {
-                            <i class="fa-solid fa-plus text-xs"></i>
-                        }
-                        <span class="truncate">Create tag "<b class="font-semibold">@_searchText.Trim()</b>"</span>
-                    </button>
-                }
-            </div>
-
-            @if (OnCreateTag != null)
-            {
-                <div class="mt-2 pt-2 border-t border-stone-100 dark:border-stone-700/60 flex items-center gap-1.5">
-                    <input type="text"
-                           class="flex-1 px-2.5 py-1 text-xs rounded-md bg-stone-50 dark:bg-stone-900/50 border border-stone-200/90 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-indigo-500"
-                           placeholder="New tag..."
-                           value="@_newTagName"
-                           @oninput="OnNewTagInput"
-                           @onkeydown="OnNewTagKeyDown" />
-                    <button type="button"
+                    <div class="mt-2 pt-2 border-t border-stone-100 dark:border-stone-700/60 flex items-center gap-1.5">
+                        <input
+                            type="text"
+                            class="flex-1 px-2.5 py-1 text-xs rounded-md bg-stone-50 dark:bg-stone-900/50 border border-stone-200/90 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-indigo-500"
+                            placeholder="New tag..."
+                            value="@_newTagName"
+                            @oninput="OnNewTagInput"
+                            @onkeydown="OnNewTagKeyDown" />
+                        <button
+                            type="button"
                             class="px-2.5 py-1 text-xs font-medium text-white bg-stone-900 hover:bg-stone-800 rounded-md shrink-0 disabled:opacity-50 transition-colors flex items-center gap-1 cursor-pointer"
                             disabled="@(string.IsNullOrWhiteSpace(_newTagName) || _isCreating)"
                             @onclick="CreateNewTagAsync">
-                        @if (_isCreating)
-                        {
-                            <i class="fa-solid fa-spinner fa-spin text-xs"></i>
-                        }
-                        else
-                        {
-                            <i class="fa-solid fa-plus text-[10px]"></i>
-                            <span>Add</span>
-                        }
-                    </button>
-                </div>
-            }
+                            @if (_isCreating)
+                            {
+                                <i class="fa-solid fa-spinner fa-spin text-xs" aria-hidden="true"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i>
+                                <span>Add</span>
+                            }
+                        </button>
+                    </div>
+                }
+            </div>
         </div>
     }
 </div>

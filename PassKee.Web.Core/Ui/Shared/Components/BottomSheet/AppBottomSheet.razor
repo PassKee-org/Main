@@ -1,0 +1,70 @@
+@namespace PassKee.Web.Core.Ui.Shared.Components.BottomSheet
+
+@if (IsOpen)
+{
+    <div
+        @ref="_sheetElement"
+        popover="@(IsTopLayer ? "manual" : null)"
+        class="pk-bottom-sheet-root @(IsTopLayer ? "pk-top-layer-popover z-[2147483647]" : "z-50") fixed inset-0 overscroll-contain"
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+        @onkeydown="HandleKeyDown">
+        <div class="fixed inset-0 flex items-end justify-center">
+            <div
+                class="fixed inset-0 bg-stone-950/40 backdrop-blur-[2px] transition-opacity"
+                @onclick="OnBackdropClick">
+            </div>
+
+            <div
+                class="pk-bottom-sheet-panel relative z-10 w-full max-w-lg rounded-t-2xl bg-white text-stone-900 shadow-xl border-t border-stone-200/90 flex flex-col max-h-[85dvh] pb-safe overflow-hidden"
+                @onclick:stopPropagation="true">
+                <div class="flex justify-center pt-2.5 pb-1 shrink-0">
+                    <div class="h-1 w-10 rounded-full bg-stone-300/90"></div>
+                </div>
+
+                <div class="px-4 py-2.5 border-b border-stone-200/80 flex items-center justify-between gap-3 shrink-0">
+                    <div class="min-w-0">
+                        @if (!string.IsNullOrWhiteSpace(Title))
+                        {
+                            <h3 class="text-base font-bold text-stone-900 truncate">@Title</h3>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Subtitle))
+                        {
+                            <p class="text-xs text-stone-500 truncate">@Subtitle</p>
+                        }
+                    </div>
+
+                    @if (HasCloseButton)
+                    {
+                        <button
+                            type="button"
+                            class="h-9 w-9 rounded-full bg-stone-100 text-stone-500 hover:text-stone-900 hover:bg-stone-200/80 flex items-center justify-center transition shrink-0 cursor-pointer"
+                            aria-label="Close"
+                            @onclick="CloseAsync">
+                            <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+                        </button>
+                    }
+                </div>
+
+                @if (HeaderContent != null)
+                {
+                    <div class="px-4 py-2.5 border-b border-stone-200/80 shrink-0 bg-stone-50/70">
+                        @HeaderContent
+                    </div>
+                }
+
+                <div class="flex-1 overflow-y-auto overscroll-contain touch-pan-y min-h-0 @BodyClass">
+                    @ChildContent
+                </div>
+
+                @if (FooterContent != null)
+                {
+                    <div class="px-4 py-3 border-t border-stone-200/80 bg-white shrink-0">
+                        @FooterContent
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
