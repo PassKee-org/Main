@@ -79,8 +79,8 @@ public partial class TagsSelect : ComponentBase
         && !Tags.Any(t => string.Equals(t.Name, _searchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
     protected string BorderAndRingClasses => _isOpen
-        ? "border-sky-500 ring-3 ring-sky-500/15 shadow-sm"
-        : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600";
+        ? "border-indigo-500 ring-2 ring-indigo-500/15 shadow-xs"
+        : "border-stone-200/90 dark:border-stone-700 hover:border-stone-300 dark:hover:border-stone-600";
 
     protected void ToggleOpen()
     {

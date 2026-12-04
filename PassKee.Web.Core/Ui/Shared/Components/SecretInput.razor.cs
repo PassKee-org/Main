@@ -164,8 +164,8 @@ public partial class SecretInput : ComponentBase
     private bool ResolvedMonospace => Monospace ?? (SecretType == SecretInputType.SecretKey);
 
     private string BorderAndBgClasses => !string.IsNullOrWhiteSpace(ErrorMessage)
-        ? "border-rose-400 bg-rose-50/20 focus-within:border-rose-500 focus-within:bg-white focus-within:ring-3 focus-within:ring-rose-500/15"
-        : "border-slate-200 bg-slate-50 focus-within:border-sky-500 focus-within:bg-white focus-within:ring-3 focus-within:ring-sky-500/15";
+        ? "border-red-500 bg-white focus-within:border-red-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-red-500/15"
+        : "border-stone-200/90 bg-white focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/15";
 
     private async Task HandleInput(ChangeEventArgs e)
     {

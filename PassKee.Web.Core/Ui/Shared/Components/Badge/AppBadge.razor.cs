@@ -93,69 +93,69 @@ public partial class AppBadge : ComponentBase
             {
                 // Flat
                 (BadgeVariant.Flat, ComponentColor.Primary) =>
-                    "bg-sky-50 text-sky-700 border border-sky-200/80 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60",
+                    "bg-indigo-50/80 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60",
                 (BadgeVariant.Flat, ComponentColor.Secondary) =>
-                    "bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+                    "bg-stone-100 text-stone-600 border border-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700",
                 (BadgeVariant.Flat, ComponentColor.Success) =>
                     "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60",
                 (BadgeVariant.Flat, ComponentColor.Warning) =>
                     "bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60",
                 (BadgeVariant.Flat, ComponentColor.Danger) =>
-                    "bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60",
+                    "bg-red-50 text-red-700 border border-red-200/80 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60",
                 (BadgeVariant.Flat, ComponentColor.Info) =>
-                    "bg-cyan-50 text-cyan-700 border border-cyan-200/80 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60",
+                    "bg-indigo-50/80 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60",
                 (BadgeVariant.Flat, _) =>
-                    "bg-slate-100 text-slate-600 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+                    "bg-stone-100 text-stone-600 border border-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700",
 
                 // Solid
                 (BadgeVariant.Solid, ComponentColor.Primary) =>
-                    "bg-sky-600 text-white shadow-2xs dark:bg-sky-600",
+                    "bg-stone-900 text-white shadow-xs dark:bg-stone-900",
                 (BadgeVariant.Solid, ComponentColor.Secondary) =>
-                    "bg-slate-700 text-white shadow-2xs dark:bg-slate-200 dark:text-slate-800",
+                    "bg-stone-700 text-white shadow-xs dark:bg-stone-200 dark:text-stone-800",
                 (BadgeVariant.Solid, ComponentColor.Success) =>
-                    "bg-emerald-600 text-white shadow-2xs dark:bg-emerald-600",
+                    "bg-emerald-600 text-white shadow-xs dark:bg-emerald-600",
                 (BadgeVariant.Solid, ComponentColor.Warning) =>
-                    "bg-amber-500 text-white shadow-2xs dark:bg-amber-500",
+                    "bg-amber-600 text-white shadow-xs dark:bg-amber-500",
                 (BadgeVariant.Solid, ComponentColor.Danger) =>
-                    "bg-rose-600 text-white shadow-2xs dark:bg-rose-600",
+                    "bg-red-600 text-white shadow-xs dark:bg-red-600",
                 (BadgeVariant.Solid, ComponentColor.Info) =>
-                    "bg-cyan-600 text-white shadow-2xs dark:bg-cyan-600",
+                    "bg-indigo-600 text-white shadow-xs dark:bg-indigo-600",
                 (BadgeVariant.Solid, _) =>
-                    "bg-slate-600 text-white shadow-2xs dark:bg-slate-600",
+                    "bg-stone-600 text-white shadow-xs dark:bg-stone-600",
 
                 // Outlined
                 (BadgeVariant.Outlined, ComponentColor.Primary) =>
-                    "border border-sky-600 text-sky-600 dark:border-sky-400 dark:text-sky-400",
+                    "border border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400",
                 (BadgeVariant.Outlined, ComponentColor.Secondary) =>
-                    "border border-slate-400 text-slate-700 dark:border-slate-500 dark:text-slate-300",
+                    "border border-stone-400 text-stone-700 dark:border-stone-500 dark:text-stone-300",
                 (BadgeVariant.Outlined, ComponentColor.Success) =>
                     "border border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400",
                 (BadgeVariant.Outlined, ComponentColor.Warning) =>
-                    "border border-amber-500 text-amber-600 dark:border-amber-400 dark:text-amber-400",
+                    "border border-amber-600 text-amber-600 dark:border-amber-400 dark:text-amber-400",
                 (BadgeVariant.Outlined, ComponentColor.Danger) =>
-                    "border border-rose-600 text-rose-600 dark:border-rose-400 dark:text-rose-400",
+                    "border border-red-600 text-red-600 dark:border-red-400 dark:text-red-400",
                 (BadgeVariant.Outlined, ComponentColor.Info) =>
-                    "border border-cyan-600 text-cyan-600 dark:border-cyan-400 dark:text-cyan-400",
+                    "border border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400",
                 (BadgeVariant.Outlined, _) =>
-                    "border border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300",
+                    "border border-stone-300 text-stone-600 dark:border-stone-600 dark:text-stone-300",
 
                 // Light
                 (BadgeVariant.Light, ComponentColor.Primary) =>
-                    "bg-transparent text-sky-600 hover:bg-sky-50/60 dark:text-sky-400 dark:hover:bg-sky-950/40",
+                    "bg-transparent text-indigo-600 hover:bg-indigo-50/60 dark:text-indigo-400 dark:hover:bg-indigo-950/40",
                 (BadgeVariant.Light, ComponentColor.Secondary) =>
-                    "bg-transparent text-slate-600 hover:bg-slate-100/60 dark:text-slate-300 dark:hover:bg-slate-800/40",
+                    "bg-transparent text-stone-600 hover:bg-stone-100/60 dark:text-stone-300 dark:hover:bg-stone-800/40",
                 (BadgeVariant.Light, ComponentColor.Success) =>
                     "bg-transparent text-emerald-600 hover:bg-emerald-50/60 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
                 (BadgeVariant.Light, ComponentColor.Warning) =>
                     "bg-transparent text-amber-600 hover:bg-amber-50/60 dark:text-amber-400 dark:hover:bg-amber-950/40",
                 (BadgeVariant.Light, ComponentColor.Danger) =>
-                    "bg-transparent text-rose-600 hover:bg-rose-50/60 dark:text-rose-400 dark:hover:bg-rose-950/40",
+                    "bg-transparent text-red-600 hover:bg-red-50/60 dark:text-red-400 dark:hover:bg-red-950/40",
                 (BadgeVariant.Light, ComponentColor.Info) =>
-                    "bg-transparent text-cyan-600 hover:bg-cyan-50/60 dark:text-cyan-400 dark:hover:bg-cyan-950/40",
+                    "bg-transparent text-indigo-600 hover:bg-indigo-50/60 dark:text-indigo-400 dark:hover:bg-indigo-950/40",
                 (BadgeVariant.Light, _) =>
-                    "bg-transparent text-slate-600 hover:bg-slate-100/60 dark:text-slate-300 dark:hover:bg-slate-800/40",
+                    "bg-transparent text-stone-600 hover:bg-stone-100/60 dark:text-stone-300 dark:hover:bg-stone-800/40",
                 _ =>
-                    "bg-slate-100 text-slate-600 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+                    "bg-stone-100 text-stone-600 border border-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700"
             };
 
             return $"{baseClasses} {interactiveClasses} {disabledClasses} {sizeClasses} {radiusClasses} {colorVariantClasses} {Class}".Trim();
@@ -174,13 +174,13 @@ public partial class AppBadge : ComponentBase
 
             var dotColor = Color switch
             {
-                ComponentColor.Primary => "bg-sky-500",
-                ComponentColor.Secondary => "bg-slate-500",
+                ComponentColor.Primary => "bg-indigo-500",
+                ComponentColor.Secondary => "bg-stone-500",
                 ComponentColor.Success => "bg-emerald-500",
                 ComponentColor.Warning => "bg-amber-500",
-                ComponentColor.Danger => "bg-rose-500",
-                ComponentColor.Info => "bg-cyan-500",
-                _ => "bg-slate-400"
+                ComponentColor.Danger => "bg-red-500",
+                ComponentColor.Info => "bg-indigo-500",
+                _ => "bg-stone-400"
             };
 
             return $"rounded-full shrink-0 {dotSize} {dotColor}".Trim();

@@ -42,12 +42,12 @@ public partial class AppInputText : ComponentBase
     private bool EffectivePasswordVisible => IsPasswordVisible ?? _internalPasswordVisible;
 
     private string BorderAndBgClasses => HasError
-        ? "border-rose-500 bg-slate-50 focus-within:border-rose-500 focus-within:bg-white focus-within:ring-3 focus-within:ring-rose-500/15"
-        : "border-slate-200 bg-slate-50 focus-within:border-sky-500 focus-within:bg-white focus-within:ring-3 focus-within:ring-sky-500/15";
+        ? "border-red-500 bg-white focus-within:border-red-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-red-500/15"
+        : "border-stone-200/90 bg-white focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/15";
 
     private string ContainerClasses => Variant == Enums.InputVariant.Plain
         ? "relative flex items-center transition min-w-0 w-full"
-        : $"relative flex items-center rounded-xl border transition {BorderAndBgClasses} {(Disabled ? "opacity-60 cursor-not-allowed bg-slate-100" : "")}";
+        : $"relative flex items-center rounded-md border transition {BorderAndBgClasses} {(Disabled ? "opacity-60 cursor-not-allowed bg-stone-100" : "")}";
 
     private string ComputedInputClass
     {
@@ -55,7 +55,7 @@ public partial class AppInputText : ComponentBase
         {
             var baseClass = Variant == Enums.InputVariant.Plain
                 ? "w-full bg-transparent border-0 p-0 focus:outline-none focus:ring-0 disabled:cursor-not-allowed"
-                : $"w-full bg-transparent border-0 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0 disabled:cursor-not-allowed {(!string.IsNullOrWhiteSpace(Icon) ? "!pl-1.5" : "")}";
+                : $"w-full bg-transparent border-0 px-3.5 py-2.5 text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-0 disabled:cursor-not-allowed {(!string.IsNullOrWhiteSpace(Icon) ? "!pl-1.5" : "")}";
 
             return string.IsNullOrWhiteSpace(InputClass) ? baseClass : $"{baseClass} {InputClass}";
         }

@@ -6,8 +6,8 @@
 
 <div class="flex flex-col @(IsDragged ? "opacity-50" : "")">
     <div class="group flex items-center justify-between py-1.5 px-2 rounded-md cursor-pointer transition-colors
-                @(Directory.Id == SelectedDirectoryId ? "bg-sky-50 text-sky-700 font-medium" : "text-slate-600 hover:bg-slate-100")
-                @(IsDragTarget ? "ring-2 ring-sky-500 bg-sky-50" : "")"
+                @(Directory.Id == SelectedDirectoryId ? "bg-indigo-50/80 text-indigo-700 font-medium" : "text-stone-600 hover:bg-stone-100")
+                @(IsDragTarget ? "ring-2 ring-indigo-500 bg-indigo-50/80" : "")"
          draggable="true"
          @ondragstart="HandleDragStart"
          @ondragend="HandleDragEnd"
@@ -21,7 +21,7 @@
              @onclick="HandleSelect">
             @if (HasChildren)
             {
-                <i class="fa-solid fa-chevron-right text-[10px] w-3 text-center transition-transform @(IsExpanded ? "rotate-90" : "") text-slate-400"
+                <i class="fa-solid fa-chevron-right text-[10px] w-3 text-center transition-transform @(IsExpanded ? "rotate-90" : "") text-stone-400"
                    @onclick="ToggleExpand"
                    @onclick:stopPropagation="true"></i>
             }
@@ -29,14 +29,14 @@
             {
                 <span class="w-3"></span>
             }
-            <i class="fa-regular @(IsExpanded && HasChildren ? "fa-folder-open text-sky-500" : "fa-folder text-slate-400 group-hover:text-slate-500")"></i>
+            <i class="fa-regular @(IsExpanded && HasChildren ? "fa-folder-open" : "fa-folder") @(Directory.Id == SelectedDirectoryId ? "text-indigo-600" : "text-stone-400 group-hover:text-stone-600")"></i>
             <span class="text-sm truncate select-none">@Directory.Name</span>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0 ml-1.5">
             @if (ItemCount > 0)
             {
-                <span class="text-[11px] tabular-nums font-normal select-none transition-colors @(Directory.Id == SelectedDirectoryId ? "text-sky-600/80 font-medium" : "text-slate-400 group-hover:text-slate-500")"
+                <span class="font-mono text-[11px] tabular-nums font-normal select-none transition-colors @(Directory.Id == SelectedDirectoryId ? "text-indigo-600 font-medium" : "text-stone-400 group-hover:text-stone-600")"
                       @onclick="HandleSelect">
                     @ItemCount
                 </span>
@@ -49,7 +49,7 @@
                     OnOpenChanged="@((isOpen) => IsMenuOpen = isOpen)">
                     <Trigger>
                         <button type="button"
-                                class="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 rounded touch-manipulation cursor-pointer transition-colors"
+                                class="w-7 h-7 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 rounded touch-manipulation cursor-pointer transition-colors"
                                 title="Directory options">
                             <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
                         </button>
@@ -57,19 +57,19 @@
                     <Menu>
                         <AppDropdownItem OnClick="() => OnAddSubdirectory.InvokeAsync(Directory)">
                             <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-plus w-4 text-center text-slate-500" aria-hidden="true"></i>
+                                <i class="fa-solid fa-plus w-4 text-center text-stone-400" aria-hidden="true"></i>
                                 <span class="font-medium">Add Subdirectory</span>
                             </div>
                         </AppDropdownItem>
                         <AppDropdownItem OnClick="() => OnOpenMove.InvokeAsync(Directory)">
                             <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-folder-tree w-4 text-center text-slate-500" aria-hidden="true"></i>
+                                <i class="fa-solid fa-folder-tree w-4 text-center text-stone-400" aria-hidden="true"></i>
                                 <span class="font-medium">Move...</span>
                             </div>
                         </AppDropdownItem>
                         <AppDropdownItem OnClick="() => OnEdit.InvokeAsync(Directory)">
                             <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-pen w-4 text-center text-slate-500" aria-hidden="true"></i>
+                                <i class="fa-solid fa-pen w-4 text-center text-stone-400" aria-hidden="true"></i>
                                 <span class="font-medium">Edit</span>
                             </div>
                         </AppDropdownItem>
@@ -77,8 +77,8 @@
                             OnClick="() => OnDelete.InvokeAsync(Directory)"
                             Color="@ComponentColor.Danger"
                             ShowDivider="true">
-                            <div class="flex items-center gap-2.5 text-rose-600">
-                                <i class="fa-solid fa-trash w-4 text-center text-rose-500" aria-hidden="true"></i>
+                            <div class="flex items-center gap-2.5 text-red-600">
+                                <i class="fa-solid fa-trash w-4 text-center text-red-600" aria-hidden="true"></i>
                                 <span class="font-medium">Delete</span>
                             </div>
                         </AppDropdownItem>
@@ -90,7 +90,7 @@
 
     @if (IsExpanded && HasChildren)
     {
-        <div class="ml-3 pl-1.5 border-l border-slate-200/80 flex flex-col gap-0.5 mt-0.5">
+        <div class="ml-3 pl-1.5 border-l border-stone-200/80 flex flex-col gap-0.5 mt-0.5">
             @for (var i = 0; i < Children.Count; i++)
             {
                 var child = Children[i];

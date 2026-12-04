@@ -123,9 +123,9 @@ public abstract class BaseInputField<TValue> : ComponentBase, IDisposable
 
     protected virtual string InputSizeClasses => Size switch
     {
-        ComponentSize.Small => "h-8 text-xs rounded-lg",
-        ComponentSize.Large => "h-12 text-base rounded-xl",
-        _ => "h-10 text-sm rounded-xl"
+        ComponentSize.Small => "h-8 text-xs rounded-md",
+        ComponentSize.Large => "h-12 text-base rounded-lg",
+        _ => "h-10 text-sm rounded-md"
     };
 
     protected virtual string ContainerClasses
@@ -136,20 +136,20 @@ public abstract class BaseInputField<TValue> : ComponentBase, IDisposable
 
             if (HasError)
             {
-                return $"{baseClasses} border-rose-500 ring-3 ring-rose-500/15 text-rose-900 dark:text-rose-300 bg-white dark:bg-slate-800";
+                return $"{baseClasses} border-red-500 ring-2 ring-red-500/15 text-red-900 dark:text-red-300 bg-white dark:bg-stone-800";
             }
 
             if (IsDisabled)
             {
-                return $"{baseClasses} border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-400 cursor-not-allowed opacity-75";
+                return $"{baseClasses} border-stone-200/90 dark:border-stone-700 bg-stone-50 dark:bg-stone-900/50 text-stone-400 cursor-not-allowed opacity-75";
             }
 
             if (IsFlat)
             {
-                return $"{baseClasses} border-transparent bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200/70 focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-sky-500 focus-within:ring-3 focus-within:ring-sky-500/15";
+                return $"{baseClasses} border-transparent bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100 hover:bg-stone-200/70 focus-within:bg-white dark:focus-within:bg-stone-800 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15";
             }
 
-            return $"{baseClasses} border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-slate-300 dark:hover:border-slate-600 focus-within:border-sky-500 focus-within:ring-3 focus-within:ring-sky-500/15 shadow-2xs";
+            return $"{baseClasses} border-stone-200/90 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 hover:border-stone-300 dark:hover:border-stone-600 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 shadow-xs";
         }
     }
 

@@ -45,7 +45,7 @@ public partial class UserAvatarBlock : ComponentBase
         " ",
         new[]
         {
-            "inline-flex shrink-0 items-center justify-center rounded-full bg-slate-900 object-cover text-xs font-semibold uppercase text-white select-none",
+            "inline-flex shrink-0 items-center justify-center rounded-full bg-stone-900 object-cover text-xs font-semibold uppercase text-white select-none",
             SizeClass,
             Class
         }.Where(item => !string.IsNullOrWhiteSpace(item))

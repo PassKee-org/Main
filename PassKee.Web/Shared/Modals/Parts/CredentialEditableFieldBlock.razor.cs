@@ -41,9 +41,9 @@ public partial class CredentialEditableFieldBlock : ComponentBase
 
     private string ResolvedFieldInputClass => Field.Type switch
     {
-        CredentialFieldType.Password => "text-sm font-normal font-mono text-gray-900 placeholder:text-gray-400",
-        CredentialFieldType.Address => "text-sm font-normal text-gray-900 placeholder:text-gray-400 resize-y",
-        _ => "text-sm font-normal text-gray-900 placeholder:text-gray-400"
+        CredentialFieldType.Password or CredentialFieldType.Url or CredentialFieldType.OneTimePassword => "text-sm font-normal font-mono text-stone-900 placeholder:text-stone-400",
+        CredentialFieldType.Address => "text-sm font-normal text-stone-900 placeholder:text-stone-400 resize-y",
+        _ => "text-sm font-normal text-stone-900 placeholder:text-stone-400"
     };
 
     private void TogglePasswordVisibility()

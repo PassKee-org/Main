@@ -25,6 +25,6 @@ public partial class AppModalFooter : ComponentBase
 
     protected string ContainerClasses =>
         ShouldUseFullWidthButtons
-            ? "flex items-center gap-2.5 p-4 sm:p-5 pt-0 shrink-0 rounded-b-2xl *:flex-1 *:w-full app-modal-footer-full-width"
-            : "flex items-center justify-end gap-2.5 p-4 sm:p-5 pt-0 shrink-0 rounded-b-2xl";
+            ? "flex items-center gap-2.5 p-4 sm:p-5 pt-0 shrink-0 rounded-b-lg *:flex-1 *:w-full app-modal-footer-full-width"
+            : "flex items-center justify-end gap-2.5 p-4 sm:p-5 pt-0 shrink-0 rounded-b-lg";
 }

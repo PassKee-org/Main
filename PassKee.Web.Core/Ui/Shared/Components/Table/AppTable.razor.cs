@@ -131,7 +131,7 @@ public partial class AppTable<TGridItem> : ComponentBase
     }
 
     protected string ComputedContainerClass =>
-        $"app-table-container w-full overflow-x-auto rounded-xl {(HasTableBorder ? "border border-slate-200 dark:border-slate-700" : "")} bg-white dark:bg-slate-800 {ContainerClass}".Trim();
+        $"app-table-container w-full overflow-x-auto rounded-lg {(HasTableBorder ? "border border-stone-200/90 dark:border-stone-700" : "")} bg-white dark:bg-stone-800 {ContainerClass}".Trim();
 
     protected string ComputedGridClass
     {

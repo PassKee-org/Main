@@ -3,7 +3,7 @@
 
 @if (_validationMessages.Any())
 {
-    <div class="mt-4 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/90 dark:bg-red-950/40 p-4 shadow-sm shadow-red-100/60 dark:shadow-none">
+    <div class="mt-4 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50/90 dark:bg-red-950/40 p-4 shadow-xs dark:shadow-none">
         <div class="mb-3 flex items-center gap-2 text-sm font-semibold text-red-700 dark:text-red-400">
             <i class="fa-solid fa-circle-exclamation"></i>
             <span>@(string.IsNullOrWhiteSpace(Title) ? "Please fix the highlighted errors" : Title)</span>

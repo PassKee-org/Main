@@ -93,11 +93,11 @@ public partial class AppCheckbox : ComponentBase
             var isCheckedOrIndeterminate = Value || IsIndeterminate;
             var stateClass = isCheckedOrIndeterminate
                 ? GetActiveColorClass()
-                : "border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-transparent hover:border-slate-400 dark:hover:border-slate-500";
+                : "border-2 border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 text-transparent hover:border-stone-400 dark:hover:border-stone-500";
 
             var disabledClass = IsDisabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer";
 
-            return $"relative inline-flex items-center justify-center shrink-0 border transition-all duration-150 ease-in-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 {sizeClass} {stateClass} {disabledClass}";
+            return $"relative inline-flex items-center justify-center shrink-0 border transition-all duration-150 ease-in-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-stone-900 {sizeClass} {stateClass} {disabledClass}";
         }
     }
 
@@ -117,12 +117,12 @@ public partial class AppCheckbox : ComponentBase
 
     private string GetActiveColorClass() => Color switch
     {
-        ComponentColor.Default => "bg-slate-700 border-slate-700 text-white dark:bg-slate-300 dark:border-slate-300 dark:text-slate-900",
-        ComponentColor.Secondary => "bg-purple-600 border-purple-600 text-white",
+        ComponentColor.Default => "bg-stone-700 border-stone-700 text-white dark:bg-stone-300 dark:border-stone-300 dark:text-stone-900",
+        ComponentColor.Secondary => "bg-stone-700 border-stone-700 text-white",
         ComponentColor.Success => "bg-emerald-600 border-emerald-600 text-white",
-        ComponentColor.Warning => "bg-amber-500 border-amber-500 text-white",
-        ComponentColor.Danger => "bg-rose-600 border-rose-600 text-white",
-        ComponentColor.Info => "bg-cyan-600 border-cyan-600 text-white",
-        _ => "bg-sky-600 border-sky-600 text-white"
+        ComponentColor.Warning => "bg-amber-600 border-amber-600 text-white",
+        ComponentColor.Danger => "bg-red-600 border-red-600 text-white",
+        ComponentColor.Info => "bg-indigo-600 border-indigo-600 text-white",
+        _ => "bg-indigo-600 border-indigo-600 text-white"
     };
 }

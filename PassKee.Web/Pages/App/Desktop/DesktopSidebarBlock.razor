@@ -11,46 +11,46 @@
     <AppCard Class="shrink-0 shadow-xs z-20">
         <AppCardBody Class="p-3">
             <div class="flex items-center justify-between mb-2">
-                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Current Vault</label>
+                <label class="block font-mono text-[11px] font-medium text-stone-500 uppercase tracking-wider">Current Vault</label>
                 <div class="flex items-center gap-1">
                     <AppButton
-                        Color="@ComponentColor.Primary"
+                        Color="@ComponentColor.Default"
                         Variant="@ButtonVariant.Light"
                         Size="@ComponentSize.Small"
                         OnClick="@OpenCreateVaultModalAsync"
                         Title="New Vault"
                         IsLoading="@VaultsState.Value.IsCreating"
                         Disabled="@VaultsState.Value.IsCreating"
-                        Class="h-6 w-6 min-w-6 p-0">
+                        Class="h-6 w-6 min-w-6 p-0 text-stone-400 hover:text-stone-700">
                         <i class="fa-solid fa-plus text-xs"></i>
                     </AppButton>
                     <AppDropdown Alignment="@DropdownAlignment.Right">
                         <Trigger>
                             <AppButton
-                                Color="@ComponentColor.Primary"
+                                Color="@ComponentColor.Default"
                                 Variant="@ButtonVariant.Light"
                                 Size="@ComponentSize.Small"
                                 Title="Vault actions"
                                 aria-label="Vault actions"
-                                Class="h-6 w-6 min-w-6 p-0">
+                                Class="h-6 w-6 min-w-6 p-0 text-stone-400 hover:text-stone-700">
                                 <i class="fa-solid fa-ellipsis-vertical text-xs" aria-hidden="true"></i>
                             </AppButton>
                         </Trigger>
                         <Menu>
                             <AppDropdownItem
-                                Icon="fa-solid fa-file-import text-sky-600"
+                                Icon="fa-solid fa-file-import text-stone-400"
                                 Text="Import"
                                 Description="From KeePass (.kdbx)"
                                 Disabled="@(!CanImportOrExport)"
                                 OnClick="@OpenImportModalAsync" />
                             <AppDropdownItem
-                                Icon="fa-solid fa-file-export text-sky-600"
+                                Icon="fa-solid fa-file-export text-stone-400"
                                 Text="Backup"
                                 Description="Export to KeePass (.kdbx)"
                                 Disabled="@(!CanImportOrExport)"
                                 OnClick="@OpenExportModalAsync" />
                             <AppDropdownItem
-                                Icon="fa-solid fa-trash text-rose-500"
+                                Icon="fa-solid fa-trash text-red-600"
                                 Color="@ComponentColor.Danger"
                                 ShowDivider="true"
                                 Text="Delete Vault"
@@ -76,15 +76,15 @@
     </AppCard>
 
     <AppCard Class="flex-1 flex flex-col min-h-0 shadow-xs">
-        <AppCardHeader Class="py-2.5 px-4 flex items-center justify-between border-b border-slate-100 shrink-0">
-            <h3 class="font-semibold text-sm text-slate-900">Directories</h3>
+        <AppCardHeader Class="py-2.5 px-4 flex items-center justify-between border-b border-stone-200/80 shrink-0">
+            <h3 class="font-semibold text-sm text-stone-900">Directories</h3>
             <AppButton
-                Color="@ComponentColor.Primary"
+                Color="@ComponentColor.Default"
                 Variant="@ButtonVariant.Light"
                 Size="@ComponentSize.Small"
                 OnClick="@(() => OpenCreateDirectoryModalAsync(null))"
                 Title="New Directory"
-                Class="h-6 w-6 min-w-6 p-0">
+                Class="h-6 w-6 min-w-6 p-0 text-stone-400 hover:text-stone-700">
                 <i class="fa-solid fa-plus text-xs"></i>
             </AppButton>
         </AppCardHeader>
@@ -95,19 +95,19 @@
             }
             <div class="flex flex-col gap-0.5">
                 <div class="group flex items-center justify-between py-1.5 px-2 rounded-md cursor-pointer transition-colors
-                            @(!VaultsState.Value.IsArchiveSelected && VaultsState.Value.SelectedDirectoryId == null ? "bg-sky-50 text-sky-700 font-medium" : "text-slate-600 hover:bg-slate-100")"
+                            @(!VaultsState.Value.IsArchiveSelected && VaultsState.Value.SelectedDirectoryId == null ? "bg-indigo-50/80 text-indigo-700 font-medium" : "text-stone-600 hover:bg-stone-100")"
                      @onclick="() => SelectDirectory(null)"
                      @ondragover="HandleRootDragOver"
                      @ondragover:preventDefault="true"
                      @ondrop="HandleRootDrop"
                      @ondrop:preventDefault="true">
                     <div class="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
-                        <i class="fa-solid fa-folder-minus text-sky-500 ml-1"></i>
+                        <i class="fa-solid fa-folder-minus @(!VaultsState.Value.IsArchiveSelected && VaultsState.Value.SelectedDirectoryId == null ? "text-indigo-600" : "text-stone-400") ml-1"></i>
                         <span class="text-sm truncate select-none">No Directory</span>
                     </div>
                     @if (snapshot.RootCredentialCount > 0)
                     {
-                        <span class="text-[11px] tabular-nums font-normal select-none shrink-0 ml-1.5 transition-colors @(!VaultsState.Value.IsArchiveSelected && VaultsState.Value.SelectedDirectoryId == null ? "text-sky-600/80 font-medium" : "text-slate-400 group-hover:text-slate-500")">
+                        <span class="font-mono text-[11px] tabular-nums font-normal select-none shrink-0 ml-1.5 transition-colors @(!VaultsState.Value.IsArchiveSelected && VaultsState.Value.SelectedDirectoryId == null ? "text-indigo-600 font-medium" : "text-stone-400 group-hover:text-stone-600")">
                             @snapshot.RootCredentialCount
                         </span>
                     }
@@ -115,7 +115,7 @@
 
                 @if (!VaultsState.Value.Directories.Any())
                 {
-                    <div class="px-3 py-2 text-xs text-slate-400">
+                    <div class="px-3 py-2 text-xs text-stone-400">
                         No directories yet.
                     </div>
                 }
@@ -144,12 +144,12 @@
             </div>
         </AppCardBody>
 
-        <div class="p-2 border-t border-slate-100 shrink-0 bg-slate-50/50 rounded-b-2xl">
+        <div class="p-2 border-t border-stone-200/80 shrink-0 bg-stone-50/60 rounded-b-lg">
             <div class="group flex items-center justify-between py-1.5 px-2 rounded-md cursor-pointer transition-colors
-                        @(VaultsState.Value.IsArchiveSelected ? "bg-sky-50 text-sky-700 font-medium" : "text-slate-600 hover:bg-slate-100")"
+                        @(VaultsState.Value.IsArchiveSelected ? "bg-indigo-50/80 text-indigo-700 font-medium" : "text-stone-600 hover:bg-stone-100")"
                  @onclick="SelectArchive">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-box-archive text-amber-500 ml-1"></i>
+                    <i class="fa-solid fa-box-archive @(VaultsState.Value.IsArchiveSelected ? "text-indigo-600" : "text-stone-400") ml-1"></i>
                     <span class="text-sm">Archive</span>
                 </div>
             </div>

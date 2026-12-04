@@ -396,7 +396,7 @@ public abstract class VaultOperationsComponentBase : BaseReactiveComponent
         await ModalService.ShowAsync<EditCredentialModal>(parameters, new AppModalOptions
         {
             Size = AppModalSize.Large,
-            ModalClass = "!border-gray-200/80 !shadow-2xl"
+            ModalClass = "!border-stone-200/90 !shadow-md"
         });
     }
 

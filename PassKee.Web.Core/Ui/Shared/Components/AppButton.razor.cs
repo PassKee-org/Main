@@ -118,79 +118,79 @@ public partial class AppButton : ComponentBase
             var radiusClasses = Radius switch
             {
                 ButtonRadius.None => "rounded-none",
-                ButtonRadius.Small => "rounded-md",
-                ButtonRadius.Large => "rounded-xl",
+                ButtonRadius.Small => "rounded",
+                ButtonRadius.Large => "rounded-lg",
                 ButtonRadius.Full => "rounded-full",
-                _ => "rounded-lg"
+                _ => "rounded-md"
             };
 
             var colorVariantClasses = (Variant, Color) switch
             {
                 // Solid
                 (ButtonVariant.Solid, ComponentColor.Primary) => 
-                    "bg-sky-600 text-white hover:bg-sky-700 dark:bg-sky-600 dark:hover:bg-sky-500 focus-visible:ring-sky-500/50 shadow-2xs shadow-sky-600/20",
+                    "bg-stone-900 text-white hover:bg-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800 focus-visible:ring-indigo-500/40 shadow-xs",
                 (ButtonVariant.Solid, ComponentColor.Secondary) => 
-                    "bg-slate-700 text-white hover:bg-slate-800 dark:bg-slate-200 dark:text-slate-800 dark:hover:bg-white focus-visible:ring-slate-500/50 shadow-2xs",
+                    "bg-stone-700 text-white hover:bg-stone-800 dark:bg-stone-200 dark:text-stone-800 dark:hover:bg-white focus-visible:ring-stone-500/40 shadow-xs",
                 (ButtonVariant.Solid, ComponentColor.Success) => 
-                    "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 focus-visible:ring-emerald-500/50 shadow-2xs",
+                    "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 focus-visible:ring-emerald-500/40 shadow-xs",
                 (ButtonVariant.Solid, ComponentColor.Warning) => 
-                    "bg-amber-500 text-white hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-400 focus-visible:ring-amber-500/50 shadow-2xs",
+                    "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 focus-visible:ring-amber-500/40 shadow-xs",
                 (ButtonVariant.Solid, ComponentColor.Danger) => 
-                    "bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500 focus-visible:ring-rose-500/50 shadow-2xs",
+                    "bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500 focus-visible:ring-red-500/40 shadow-xs",
                 (ButtonVariant.Solid, ComponentColor.Info) => 
-                    "bg-cyan-600 text-white hover:bg-cyan-700 dark:bg-cyan-600 dark:hover:bg-cyan-500 focus-visible:ring-cyan-500/50 shadow-2xs",
+                    "bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 focus-visible:ring-indigo-500/40 shadow-xs",
                 (ButtonVariant.Solid, _) => 
-                    "bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 focus-visible:ring-slate-400/50 shadow-2xs",
+                    "bg-stone-200 text-stone-800 hover:bg-stone-300 dark:bg-stone-700 dark:text-stone-100 dark:hover:bg-stone-600 focus-visible:ring-stone-400/40 shadow-xs",
 
                 // Outlined
                 (ButtonVariant.Outlined, ComponentColor.Primary) => 
-                    "border border-sky-600 text-sky-600 hover:bg-sky-50 dark:border-sky-500 dark:text-sky-400 dark:hover:bg-sky-950/40 focus-visible:ring-sky-500/50",
+                    "border border-indigo-600 text-indigo-600 hover:bg-indigo-50/80 dark:border-indigo-500 dark:text-indigo-400 dark:hover:bg-indigo-950/40 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Outlined, ComponentColor.Secondary) => 
-                    "border border-slate-700 text-slate-700 hover:bg-slate-100 dark:border-slate-300 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:ring-slate-500/50",
+                    "border border-stone-700 text-stone-700 hover:bg-stone-100 dark:border-stone-300 dark:text-stone-300 dark:hover:bg-stone-800 focus-visible:ring-stone-500/40",
                 (ButtonVariant.Outlined, ComponentColor.Success) => 
-                    "border border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-950/40 focus-visible:ring-emerald-500/50",
+                    "border border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-950/40 focus-visible:ring-emerald-500/40",
                 (ButtonVariant.Outlined, ComponentColor.Warning) => 
-                    "border border-amber-500 text-amber-600 hover:bg-amber-50 dark:border-amber-500 dark:text-amber-400 dark:hover:bg-amber-950/40 focus-visible:ring-amber-500/50",
+                    "border border-amber-600 text-amber-600 hover:bg-amber-50 dark:border-amber-500 dark:text-amber-400 dark:hover:bg-amber-950/40 focus-visible:ring-amber-500/40",
                 (ButtonVariant.Outlined, ComponentColor.Danger) => 
-                    "border border-rose-600 text-rose-600 hover:bg-rose-50 dark:border-rose-500 dark:text-rose-400 dark:hover:bg-rose-950/40 focus-visible:ring-rose-500/50",
+                    "border border-red-600 text-red-600 hover:bg-red-50 dark:border-red-500 dark:text-red-400 dark:hover:bg-red-950/40 focus-visible:ring-red-500/40",
                 (ButtonVariant.Outlined, ComponentColor.Info) => 
-                    "border border-cyan-600 text-cyan-600 hover:bg-cyan-50 dark:border-cyan-500 dark:text-cyan-400 dark:hover:bg-cyan-950/40 focus-visible:ring-cyan-500/50",
+                    "border border-indigo-600 text-indigo-600 hover:bg-indigo-50/80 dark:border-indigo-500 dark:text-indigo-400 dark:hover:bg-indigo-950/40 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Outlined, _) => 
-                    "border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:ring-slate-400/50",
+                    "border border-stone-200/90 bg-white text-stone-700 hover:bg-stone-50 hover:border-stone-300 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-800 focus-visible:ring-indigo-500/30",
 
                 // Flat
                 (ButtonVariant.Flat, ComponentColor.Primary) => 
-                    "bg-sky-50 text-sky-600 hover:bg-sky-100 dark:bg-sky-950/50 dark:text-sky-400 dark:hover:bg-sky-900/50 focus-visible:ring-sky-500/50",
+                    "bg-indigo-50/80 text-indigo-700 hover:bg-indigo-100/80 dark:bg-indigo-950/50 dark:text-indigo-400 dark:hover:bg-indigo-900/50 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Flat, ComponentColor.Secondary) => 
-                    "bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600 focus-visible:ring-slate-500/50",
+                    "bg-stone-200 text-stone-700 hover:bg-stone-300 dark:bg-stone-700 dark:text-stone-300 dark:hover:bg-stone-600 focus-visible:ring-stone-500/40",
                 (ButtonVariant.Flat, ComponentColor.Success) => 
-                    "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400 dark:hover:bg-emerald-900/50 focus-visible:ring-emerald-500/50",
+                    "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400 dark:hover:bg-emerald-900/50 focus-visible:ring-emerald-500/40",
                 (ButtonVariant.Flat, ComponentColor.Warning) => 
-                    "bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-400 dark:hover:bg-amber-900/50 focus-visible:ring-amber-500/50",
+                    "bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-400 dark:hover:bg-amber-900/50 focus-visible:ring-amber-500/40",
                 (ButtonVariant.Flat, ComponentColor.Danger) => 
-                    "bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-400 dark:hover:bg-rose-900/50 focus-visible:ring-rose-500/50",
+                    "bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950/50 dark:text-red-400 dark:hover:bg-red-900/50 focus-visible:ring-red-500/40",
                 (ButtonVariant.Flat, ComponentColor.Info) => 
-                    "bg-cyan-50 text-cyan-600 hover:bg-cyan-100 dark:bg-cyan-950/50 dark:text-cyan-400 dark:hover:bg-cyan-900/50 focus-visible:ring-cyan-500/50",
+                    "bg-indigo-50/80 text-indigo-700 hover:bg-indigo-100/80 dark:bg-indigo-950/50 dark:text-indigo-400 dark:hover:bg-indigo-900/50 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Flat, _) => 
-                    "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 focus-visible:ring-slate-400/50",
+                    "bg-stone-100 text-stone-700 hover:bg-stone-200/80 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700 focus-visible:ring-stone-400/40",
 
                 // Light
                 (ButtonVariant.Light, ComponentColor.Primary) => 
-                    "bg-transparent text-sky-600 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/40 focus-visible:ring-sky-500/50",
+                    "bg-transparent text-indigo-600 hover:bg-indigo-50/80 dark:text-indigo-400 dark:hover:bg-indigo-950/40 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Light, ComponentColor.Secondary) => 
-                    "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:ring-slate-500/50",
+                    "bg-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800 focus-visible:ring-stone-500/40",
                 (ButtonVariant.Light, ComponentColor.Success) => 
-                    "bg-transparent text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40 focus-visible:ring-emerald-500/50",
+                    "bg-transparent text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40 focus-visible:ring-emerald-500/40",
                 (ButtonVariant.Light, ComponentColor.Warning) => 
-                    "bg-transparent text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/40 focus-visible:ring-amber-500/50",
+                    "bg-transparent text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/40 focus-visible:ring-amber-500/40",
                 (ButtonVariant.Light, ComponentColor.Danger) => 
-                    "bg-transparent text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 focus-visible:ring-rose-500/50",
+                    "bg-transparent text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 focus-visible:ring-red-500/40",
                 (ButtonVariant.Light, ComponentColor.Info) => 
-                    "bg-transparent text-cyan-600 hover:bg-cyan-50 dark:text-cyan-400 dark:hover:bg-cyan-950/40 focus-visible:ring-cyan-500/50",
+                    "bg-transparent text-indigo-600 hover:bg-indigo-50/80 dark:text-indigo-400 dark:hover:bg-indigo-950/40 focus-visible:ring-indigo-500/40",
                 (ButtonVariant.Light, _) => 
-                    "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:ring-slate-400/50",
+                    "bg-transparent text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 focus-visible:ring-indigo-500/30",
                 _ => 
-                    "bg-sky-600 text-white hover:bg-sky-700 dark:bg-sky-600 dark:hover:bg-sky-500 focus-visible:ring-sky-500/50 shadow-2xs"
+                    "bg-stone-900 text-white hover:bg-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800 focus-visible:ring-indigo-500/40 shadow-xs"
             };
 
             return $"{baseClasses} {widthClasses} {disabledClasses} {sizeClasses} {radiusClasses} {colorVariantClasses} {Class}".Trim();

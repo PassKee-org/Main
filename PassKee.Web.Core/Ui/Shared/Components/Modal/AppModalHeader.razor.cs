@@ -46,14 +46,14 @@ public partial class AppModalHeader : ComponentBase
 
             return Color switch
             {
-                ComponentColor.Primary => "bg-sky-50 text-sky-600",
+                ComponentColor.Primary => "bg-stone-100 text-stone-700",
                 ComponentColor.Success => "bg-emerald-50 text-emerald-600",
                 ComponentColor.Warning => "bg-amber-50 text-amber-600",
-                ComponentColor.Danger => "bg-rose-50 text-rose-600",
-                ComponentColor.Secondary => "bg-slate-100 text-slate-700",
-                ComponentColor.Info => "bg-cyan-50 text-cyan-600",
-                ComponentColor.Default => "bg-slate-100 text-slate-700",
-                _ => "bg-sky-50 text-sky-600"
+                ComponentColor.Danger => "bg-red-50 text-red-600",
+                ComponentColor.Secondary => "bg-stone-100 text-stone-700",
+                ComponentColor.Info => "bg-stone-100 text-stone-700",
+                ComponentColor.Default => "bg-stone-100 text-stone-700",
+                _ => "bg-stone-100 text-stone-700"
             };
         }
     }

@@ -196,7 +196,7 @@ public partial class AppTabs : ComponentBase
         $"w-full flex flex-col {Class}".Trim();
 
     protected string ComputedNavClass =>
-        $"w-full border-b border-slate-200 dark:border-slate-700/80 {HeaderClass}".Trim();
+        $"w-full border-b border-stone-200 dark:border-stone-700/80 {HeaderClass}".Trim();
 
     protected string ComputedTabListClass
     {
@@ -221,8 +221,8 @@ public partial class AppTabs : ComponentBase
         };
 
         var stateClass = isActive
-            ? "border-sky-600 text-sky-600 dark:border-sky-500 dark:text-sky-400 font-semibold"
-            : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:border-slate-600 font-medium";
+            ? "border-indigo-600 text-indigo-600 dark:border-indigo-500 dark:text-indigo-400 font-semibold"
+            : "border-transparent text-stone-500 hover:text-stone-900 hover:border-stone-300 dark:text-stone-400 dark:hover:text-stone-200 dark:hover:border-stone-600 font-medium";
 
         var disabledClass = tab.IsDisabled
             ? "opacity-50 cursor-not-allowed pointer-events-none"
@@ -230,13 +230,13 @@ public partial class AppTabs : ComponentBase
 
         var widthClass = IsFullWidth ? "flex-1 justify-center" : "";
 
-        return $"group inline-flex items-center select-none border-b-2 -mb-px transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/20 focus-visible:rounded-t {sizeClass} {stateClass} {disabledClass} {widthClass} {tab.Class}".Trim();
+        return $"group inline-flex items-center select-none border-b-2 -mb-px transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:rounded-t {sizeClass} {stateClass} {disabledClass} {widthClass} {tab.Class}".Trim();
     }
 
     protected static string GetBadgeClass(bool isActive)
     {
         return isActive
-            ? "ml-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300"
-            : "ml-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 group-hover:bg-slate-200/70";
+            ? "ml-1.5 rounded-full bg-indigo-50/80 dark:bg-indigo-950/60 px-2 py-0.5 text-[11px] font-mono font-semibold text-indigo-700 dark:text-indigo-300"
+            : "ml-1.5 rounded-full bg-stone-100 dark:bg-stone-800 px-2 py-0.5 text-[11px] font-mono font-medium text-stone-600 dark:text-stone-400 group-hover:bg-stone-200/70";
     }
 }

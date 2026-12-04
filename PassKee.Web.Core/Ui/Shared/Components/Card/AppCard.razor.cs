@@ -39,9 +39,9 @@ public partial class AppCard : ComponentBase
     {
         get
         {
-            var baseClasses = "relative flex flex-col rounded-2xl border border-slate-200/80 bg-white text-slate-800 shadow-xs transition-all duration-200";
+            var baseClasses = "relative flex flex-col rounded-lg border border-stone-200/90 bg-white text-stone-900 shadow-xs transition-all duration-150";
             var interactiveClass = (IsHoverable || OnClick.HasDelegate)
-                ? "hover:shadow-md hover:border-slate-300 cursor-pointer"
+                ? "hover:border-stone-300 cursor-pointer"
                 : "";
 
             return $"{baseClasses} {interactiveClass} {Class}".Trim();

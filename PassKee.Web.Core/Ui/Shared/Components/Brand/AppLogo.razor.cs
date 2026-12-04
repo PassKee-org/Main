@@ -58,11 +58,11 @@ public partial class AppLogo : ComponentBase
                 _ => "text-xl font-extrabold tracking-tight"
             };
 
-            var colorClass = IsDark ? "text-white" : "text-slate-900";
+            var colorClass = IsDark ? "text-white" : "text-stone-900";
             return $"{fontClasses} {colorClass}";
         }
     }
 
-    protected string AccentTextClasses => IsDark ? "text-sky-400" : "text-sky-500";
+    protected string AccentTextClasses => IsDark ? "text-indigo-400" : "text-indigo-600";
 }
 

@@ -37,13 +37,13 @@ public partial class MobileTopBarBlock : VaultOperationsComponentBase
 
     private string HeaderIcon => UiState.Value.ActiveMobileTab switch
     {
-        MobileNavigationTab.Home => "fa-solid fa-house text-sky-600",
-        MobileNavigationTab.Entries => "fa-solid fa-list-ul text-sky-600",
+        MobileNavigationTab.Home => "fa-solid fa-house text-stone-600",
+        MobileNavigationTab.Entries => "fa-solid fa-list-ul text-stone-600",
         _ => VaultsState.Value.IsArchiveSelected
-            ? "fa-solid fa-box-archive text-amber-500"
+            ? "fa-solid fa-box-archive text-stone-600"
             : SelectedDirectory != null
-                ? "fa-solid fa-folder text-sky-600"
-                : "fa-solid fa-layer-group text-sky-600"
+                ? "fa-solid fa-folder text-indigo-600"
+                : "fa-solid fa-layer-group text-stone-600"
     };
 
     protected override void OnInitialized()

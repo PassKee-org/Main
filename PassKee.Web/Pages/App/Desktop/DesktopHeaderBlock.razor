@@ -4,7 +4,7 @@
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
 @inherits VaultOperationsComponentBase
 
-<header class="sticky top-0 z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur">
+<header class="sticky top-0 z-30 shrink-0 border-b border-stone-200/90 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-[1600px] items-center justify-between px-6 lg:px-8 py-3">
         <div class="flex items-center gap-6">
             <AppLogo Href="/app" Size="ComponentSize.Medium" />
@@ -14,7 +14,7 @@
         {
             <div class="flex-1 max-w-md mx-6 min-w-0">
                 <div class="relative flex items-center w-full">
-                    <div class="absolute left-3.5 flex items-center pointer-events-none text-slate-400">
+                    <div class="absolute left-3.5 flex items-center pointer-events-none text-stone-400">
                         <i class="fa-solid fa-magnifying-glass text-sm"></i>
                     </div>
                     <input type="text"
@@ -24,13 +24,13 @@
                            disabled="@VaultsState.Value.IsLoading"
                            placeholder="Search all items..."
                            aria-label="Search all items"
-                           class="w-full bg-slate-100 hover:bg-slate-100/90 focus:bg-white border border-transparent focus:border-sky-500 rounded-xl pl-9 pr-8 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-3 focus:ring-sky-500/15 disabled:opacity-50 transition" />
+                           class="w-full bg-stone-100/80 hover:bg-stone-100 focus:bg-white border border-stone-200/80 focus:border-indigo-500 rounded-md pl-9 pr-8 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 disabled:opacity-50 transition" />
 
                     @if (!string.IsNullOrEmpty(_localSearchQuery))
                     {
                         <button type="button"
                                 @onclick="HandleClearSearch"
-                                class="absolute right-2.5 h-5 w-5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/80 flex items-center justify-center transition text-xs"
+                                class="absolute right-2.5 h-5 w-5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-200/80 flex items-center justify-center transition text-xs"
                                 title="Clear search">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
@@ -49,7 +49,7 @@
                     OnClick="@OpenPasswordGeneratorAsync"
                     Title="Generate password or PIN"
                     aria-label="Generate password or PIN">
-                    <i class="fa-solid fa-key mr-1.5 text-sky-600"></i>
+                    <i class="fa-solid fa-key mr-1.5 text-stone-400"></i>
                     <span>Password</span>
                 </AppButton>
                 <AppButton
@@ -60,10 +60,10 @@
                     OnClick="@OpenGuidGeneratorAsync"
                     Title="Generate GUID, UUID, or token"
                     aria-label="Generate GUID, UUID, or token">
-                    <i class="fa-solid fa-fingerprint mr-1.5 text-indigo-600"></i>
+                    <i class="fa-solid fa-fingerprint mr-1.5 text-stone-400"></i>
                     <span>GUID</span>
                 </AppButton>
-                <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
+                <div class="h-4 w-px bg-stone-200 mx-0.5"></div>
             </div>
 
             <AppButton
@@ -74,7 +74,7 @@
                 OnClick="@LockVaultAsync"
                 Title="Lock vault"
                 aria-label="Lock vault">
-                <i class="fa-solid fa-lock"></i>
+                <i class="fa-solid fa-lock text-stone-400"></i>
                 <span class="ml-1.5">Lock</span>
             </AppButton>
             <AppButton
@@ -85,7 +85,7 @@
                 OnClick="@LogoutAsync"
                 Title="Log out"
                 aria-label="Log out">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <i class="fa-solid fa-arrow-right-from-bracket text-stone-400"></i>
                 <span class="ml-1.5">Logout</span>
             </AppButton>
         </div>

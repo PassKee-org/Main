@@ -26,5 +26,5 @@ public partial class PaginatedItemsListBlock<TItem> : ComponentBase
     public string LoadMoreText { get; set; } = string.Empty;
 
     [Parameter]
-    public string ItemsClass { get; set; } = "divide-y divide-slate-200 dark:divide-slate-700";
+    public string ItemsClass { get; set; } = "divide-y divide-stone-200/80 dark:divide-stone-700";
 }

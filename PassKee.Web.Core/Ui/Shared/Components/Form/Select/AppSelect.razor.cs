@@ -83,37 +83,37 @@ public partial class AppSelect<TValue> : AppBaseSelect
         {
             if (ResolvedIsInvalid)
             {
-                return "border-red-500 ring-3 ring-red-500/15 text-red-900 dark:text-red-400";
+                return "border-red-500 ring-2 ring-red-500/15 text-red-900 dark:text-red-400";
             }
 
             if (IsOpen)
             {
-                return "border-sky-500 ring-3 ring-sky-500/15 shadow-sm";
+                return "border-indigo-500 ring-2 ring-indigo-500/15 shadow-xs";
             }
 
-            return "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600";
+            return "border-stone-200/90 dark:border-stone-700 hover:border-stone-300 dark:hover:border-stone-600";
         }
     }
 
     protected string InputSizeClasses => Size switch
     {
-        ComponentSize.Small => "h-8 px-2.5 py-1 text-xs rounded-lg",
-        ComponentSize.Large => "h-12 px-4 py-2.5 text-base rounded-xl",
-        _ => "h-10 px-3.5 py-2 text-sm rounded-xl"
+        ComponentSize.Small => "h-8 px-2.5 py-1 text-xs rounded-md",
+        ComponentSize.Large => "h-12 px-4 py-2.5 text-base rounded-lg",
+        _ => "h-10 px-3.5 py-2 text-sm rounded-md"
     };
 
     protected string AutoHeightInputSizeClasses => Size switch
     {
-        ComponentSize.Small => "min-h-8 px-2.5 py-1 text-xs rounded-lg",
-        ComponentSize.Large => "min-h-12 px-4 py-2.5 text-base rounded-xl",
-        _ => "min-h-10 px-3.5 py-2 text-sm rounded-xl"
+        ComponentSize.Small => "min-h-8 px-2.5 py-1 text-xs rounded-md",
+        ComponentSize.Large => "min-h-12 px-4 py-2.5 text-base rounded-lg",
+        _ => "min-h-10 px-3.5 py-2 text-sm rounded-md"
     };
 
     protected string ButtonSizeClasses => Size switch
     {
         ComponentSize.Small => "px-2 py-1 text-xs rounded-md",
-        ComponentSize.Large => "px-4 py-2 text-sm rounded-lg",
-        _ => "px-3 py-1.5 text-xs rounded-lg"
+        ComponentSize.Large => "px-4 py-2 text-sm rounded-md",
+        _ => "px-3 py-1.5 text-xs rounded-md"
     };
 
     public string SelectedDisplaySummary
