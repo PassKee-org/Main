@@ -89,38 +89,43 @@
     <div class="space-y-3.5 pt-1">
         <div class="flex items-center justify-between gap-4">
             <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Type</span>
-            <select @bind="_generatorType"
-                    @bind:after="Regenerate"
-                    class="rounded-md border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
-                <option value="Guid">GUID / UUID</option>
-                <option value="Hex">Hex String (Secret)</option>
-                <option value="Base64">Base64 / URL Token</option>
-                <option value="NanoId">NanoID / Alphanumeric</option>
-            </select>
+            <AppSelect TValue="string"
+                       Value="@_generatorType"
+                       ValueChanged="@OnGeneratorTypeChanged"
+                       Items="@GeneratorTypeOptions"
+                       ItemText="@GetGeneratorTypeLabel"
+                       Size="ComponentSize.Small"
+                       IsFullWidth="false"
+                       Class="w-48"
+                       MobileSheetTitle="Type" />
         </div>
 
         @if (_generatorType == "Guid")
         {
             <div class="flex items-center justify-between gap-4 pt-1 border-t border-stone-100">
                 <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Version</span>
-                <select @bind="_guidVersion"
-                        @bind:after="Regenerate"
-                        class="rounded-md border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
-                    <option value="v7">UUID v7 (Time-ordered)</option>
-                    <option value="v4">UUID v4 (Random)</option>
-                </select>
+                <AppSelect TValue="string"
+                           Value="@_guidVersion"
+                           ValueChanged="@OnGuidVersionChanged"
+                           Items="@GuidVersionOptions"
+                           ItemText="@GetGuidVersionLabel"
+                           Size="ComponentSize.Small"
+                           IsFullWidth="false"
+                           Class="w-48"
+                           MobileSheetTitle="Version" />
             </div>
 
             <div class="flex items-center justify-between gap-4 pt-1 border-t border-stone-100">
                 <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Format</span>
-                <select @bind="_guidFormat"
-                        @bind:after="Regenerate"
-                        class="rounded-md border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
-                    <option value="D">Hyphens (Standard)</option>
-                    <option value="N">No Hyphens (32 chars)</option>
-                    <option value="B">Braces { ... }</option>
-                    <option value="P">Parentheses ( ... )</option>
-                </select>
+                <AppSelect TValue="string"
+                           Value="@_guidFormat"
+                           ValueChanged="@OnGuidFormatChanged"
+                           Items="@GuidFormatOptions"
+                           ItemText="@GetGuidFormatLabel"
+                           Size="ComponentSize.Small"
+                           IsFullWidth="false"
+                           Class="w-48"
+                           MobileSheetTitle="Format" />
             </div>
 
             <div class="flex items-center justify-between pt-1 border-t border-stone-100">
@@ -134,13 +139,15 @@
         {
             <div class="flex items-center justify-between gap-4 pt-1 border-t border-stone-100">
                 <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Length</span>
-                <select @bind="_byteLength"
-                        @bind:after="Regenerate"
-                        class="rounded-md border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
-                    <option value="16">16 bytes (32 hex / 128-bit)</option>
-                    <option value="32">32 bytes (64 hex / 256-bit)</option>
-                    <option value="64">64 bytes (128 hex / 512-bit)</option>
-                </select>
+                <AppSelect TValue="int"
+                           Value="@_byteLength"
+                           ValueChanged="@OnByteLengthChanged"
+                           Items="@ByteLengthOptions"
+                           ItemText="@GetHexByteLengthLabel"
+                           Size="ComponentSize.Small"
+                           IsFullWidth="false"
+                           Class="w-48"
+                           MobileSheetTitle="Length" />
             </div>
 
             <div class="flex items-center justify-between pt-1 border-t border-stone-100">
@@ -154,13 +161,15 @@
         {
             <div class="flex items-center justify-between gap-4 pt-1 border-t border-stone-100">
                 <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Length</span>
-                <select @bind="_byteLength"
-                        @bind:after="Regenerate"
-                        class="rounded-md border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
-                    <option value="16">16 bytes (128-bit)</option>
-                    <option value="32">32 bytes (256-bit)</option>
-                    <option value="64">64 bytes (512-bit)</option>
-                </select>
+                <AppSelect TValue="int"
+                           Value="@_byteLength"
+                           ValueChanged="@OnByteLengthChanged"
+                           Items="@ByteLengthOptions"
+                           ItemText="@GetBase64ByteLengthLabel"
+                           Size="ComponentSize.Small"
+                           IsFullWidth="false"
+                           Class="w-48"
+                           MobileSheetTitle="Length" />
             </div>
 
             <div class="flex items-center justify-between pt-1 border-t border-stone-100">

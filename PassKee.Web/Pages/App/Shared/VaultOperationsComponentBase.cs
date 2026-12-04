@@ -16,7 +16,7 @@ using PassKee.Web.Core.Utils;
 using PassKee.Web.Models.Vaults;
 using PassKee.Web.Services.Auth;
 using PassKee.Web.Services.Storage;
-using PassKee.Web.Services.UI.Viewport;
+using PassKee.Web.Core.Services.UI.Viewport;
 using PassKee.Web.Shared.Modals;
 using PassKee.Web.Store.Export;
 using PassKee.Web.Store.Import;

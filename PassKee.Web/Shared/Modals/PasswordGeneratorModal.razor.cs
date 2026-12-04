@@ -31,6 +31,8 @@ public partial class PasswordGeneratorModal : ComponentBase
     private const string DigitChars = "23456789";
     private const string SymbolChars = "!@#$%&*_-+=";
 
+    private static readonly string[] GeneratorTypeOptions = ["Random", "Pin"];
+
     protected override void OnInitialized()
     {
         if (InitialLength >= 8 && InitialLength <= 64)
@@ -40,6 +42,19 @@ public partial class PasswordGeneratorModal : ComponentBase
 
         Regenerate();
     }
+
+    private void OnGeneratorTypeChanged(string? value)
+    {
+        _generatorType = string.IsNullOrWhiteSpace(value) ? "Random" : value;
+        Regenerate();
+    }
+
+    private static string GetGeneratorTypeLabel(string value) => value switch
+    {
+        "Random" => "Random password",
+        "Pin" => "PIN code",
+        _ => value
+    };
 
     private void Regenerate()
     {

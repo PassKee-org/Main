@@ -1,9 +1,9 @@
 using System;
 using System.Threading.Tasks;
 using Microsoft.JSInterop;
-using PassKee.Web.Constants.Navigation;
+using PassKee.Web.Core.Constants.Ui;
 
-namespace PassKee.Web.Services.UI.Viewport;
+namespace PassKee.Web.Core.Services.UI.Viewport;
 
 public class BrowserViewportService(IJSRuntime jsRuntime) : IViewportService
 {
@@ -97,4 +97,3 @@ public class BrowserViewportService(IJSRuntime jsRuntime) : IViewportService
         }
     }
 }
-

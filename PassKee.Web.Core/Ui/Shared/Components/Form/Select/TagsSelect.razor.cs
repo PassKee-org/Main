@@ -4,15 +4,26 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
+using PassKee.Web.Core.Services.UI.Viewport;
 using PassKee.Web.Core.Ui.Shared.Components.Enums;
 using PassKee.Web.Models.Vaults;
 
 namespace PassKee.Web.Core.Ui.Shared.Components;
 
-public partial class TagsSelect : ComponentBase
+public partial class TagsSelect : ComponentBase, IDisposable
 {
+    [Inject]
+    private IViewportService? ViewportService { get; set; }
+
+    [Inject]
+    private IJSRuntime? Js { get; set; }
+
     [Parameter]
     public string? Label { get; set; }
+
+    [Parameter]
+    public string? MobileSheetTitle { get; set; }
 
     [Parameter]
     public ComponentSize Size { get; set; } = ComponentSize.Medium;
@@ -46,6 +57,30 @@ public partial class TagsSelect : ComponentBase
     protected string _searchText = string.Empty;
     protected string _newTagName = string.Empty;
     protected HashSet<Guid> _selectedIds = [];
+    private ElementReference _triggerRef;
+    private ElementReference _popoverRef;
+    private string _panelStyle = string.Empty;
+
+    private bool IsMobile => ViewportService?.IsMobile ?? false;
+
+    private string SheetTitle => !string.IsNullOrWhiteSpace(MobileSheetTitle)
+        ? MobileSheetTitle
+        : !string.IsNullOrWhiteSpace(Label)
+            ? Label
+            : "Tags";
+
+    private string? SheetSubtitle => _selectedIds.Count > 0
+        ? $"{_selectedIds.Count} selected"
+        : null;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged += HandleViewportChanged;
+        }
+    }
 
     protected override void OnParametersSet()
     {
@@ -54,6 +89,32 @@ public partial class TagsSelect : ComponentBase
         if (!_selectedIds.SetEquals(newSet))
         {
             _selectedIds = newSet;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (_isOpen && !Disabled && !IsMobile && Js != null)
+        {
+            if (string.IsNullOrEmpty(_panelStyle))
+            {
+                await UpdatePanelStyleAsync();
+                if (!string.IsNullOrEmpty(_panelStyle))
+                {
+                    StateHasChanged();
+                }
+            }
+
+            try
+            {
+                await Js.InvokeVoidAsync("popupPortal.showPopover", _popoverRef);
+            }
+            catch
+            {
+                // Ignore JS errors during prerender, unit tests, or teardown
+            }
         }
     }
 
@@ -82,14 +143,65 @@ public partial class TagsSelect : ComponentBase
         ? "border-indigo-500 ring-2 ring-indigo-500/15 shadow-xs"
         : "border-stone-200/90 dark:border-stone-700 hover:border-stone-300 dark:hover:border-stone-600";
 
-    protected void ToggleOpen()
+    private void HandleViewportChanged()
     {
-        if (Disabled) return;
-        _isOpen = !_isOpen;
-        if (!_isOpen)
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void OnBottomSheetOpenChanged(bool isOpen)
+    {
+        if (!isOpen)
         {
-            _searchText = string.Empty;
-            _newTagName = string.Empty;
+            Close();
+        }
+    }
+
+    protected async Task ToggleOpenAsync()
+    {
+        if (Disabled)
+        {
+            return;
+        }
+
+        if (_isOpen)
+        {
+            Close();
+            return;
+        }
+
+        if (!IsMobile)
+        {
+            await UpdatePanelStyleAsync();
+        }
+
+        _isOpen = true;
+    }
+
+    private async Task UpdatePanelStyleAsync()
+    {
+        if (Js == null)
+        {
+            return;
+        }
+
+        try
+        {
+            _panelStyle = await Js.InvokeAsync<string>(
+                "popupPortal.getAnchoredPanelStyle",
+                _triggerRef,
+                new
+                {
+                    alignment = "left",
+                    offset = 6,
+                    viewportPadding = 12,
+                    estimatedHeight = 320,
+                    maxWidth = 384,
+                    matchTriggerWidth = true
+                });
+        }
+        catch
+        {
+            _panelStyle = string.Empty;
         }
     }
 
@@ -98,6 +210,15 @@ public partial class TagsSelect : ComponentBase
         _isOpen = false;
         _searchText = string.Empty;
         _newTagName = string.Empty;
+        _panelStyle = string.Empty;
+    }
+
+    protected void HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape" && _isOpen)
+        {
+            Close();
+        }
     }
 
     protected async Task ToggleTagAsync(Guid tagId)
@@ -137,6 +258,11 @@ public partial class TagsSelect : ComponentBase
     protected void OnSearchInput(ChangeEventArgs e)
     {
         _searchText = e.Value?.ToString() ?? string.Empty;
+    }
+
+    protected void ClearSearch()
+    {
+        _searchText = string.Empty;
     }
 
     protected void OnNewTagInput(ChangeEventArgs e)
@@ -196,6 +322,14 @@ public partial class TagsSelect : ComponentBase
         finally
         {
             _isCreating = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        if (ViewportService != null)
+        {
+            ViewportService.OnViewportChanged -= HandleViewportChanged;
         }
     }
 }

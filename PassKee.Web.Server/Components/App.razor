@@ -2,10 +2,10 @@
 @using PassKee.Web
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth @(IsStaticServerPage ? string.Empty : "pk-app-shell")">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="@ViewportContent" />
     <meta name="theme-color" content="#1c1917" />
     @if (!IsStaticServerPage)
     {

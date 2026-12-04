@@ -1,8 +1,8 @@
 using System;
 using System.Threading.Tasks;
-using PassKee.Web.Constants.Navigation;
+using PassKee.Web.Core.Constants.Ui;
 
-namespace PassKee.Web.Services.UI.Viewport;
+namespace PassKee.Web.Core.Services.UI.Viewport;
 
 public interface IViewportService : IAsyncDisposable
 {
@@ -15,4 +15,3 @@ public interface IViewportService : IAsyncDisposable
     ValueTask InitializeAsync();
     void SetMode(AppViewportMode mode);
 }
-

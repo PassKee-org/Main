@@ -1,4 +1,4 @@
-namespace PassKee.Web.Constants.Navigation;
+namespace PassKee.Web.Core.Constants.Ui;
 
 public enum AppViewportMode
 {
@@ -6,4 +6,3 @@ public enum AppViewportMode
     Desktop = 1,
     Mobile = 2
 }
-

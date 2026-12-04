@@ -56,7 +56,7 @@ public partial class AppDropdownItem : ComponentBase
     {
         get
         {
-            var baseClasses = "w-full px-3 py-2 rounded-md text-xs md:text-sm flex items-center justify-between gap-2 text-left transition-colors cursor-pointer select-none";
+            var baseClasses = "w-full px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 rounded-md text-sm sm:text-xs md:text-sm flex items-center justify-between gap-2 text-left transition-colors cursor-pointer select-none";
             var colorClasses = Color switch
             {
                 ComponentColor.Danger => "text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40",

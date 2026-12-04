@@ -10,9 +10,12 @@
         Items="@_items"
         ItemText="@GetDisplayText"
         Label="@Label"
+        MobileSheetTitle="@MobileSheetTitle"
         Placeholder="@(string.IsNullOrWhiteSpace(Placeholder) ? "Select..." : Placeholder)"
+        IsDisabled="@Disabled"
         IsClearable="@Clearable"
         IsFullWidth="@FullWidth"
+        Size="@Size"
         Variant="@ResolvedVariant">
     </AppSelect>
 </div>

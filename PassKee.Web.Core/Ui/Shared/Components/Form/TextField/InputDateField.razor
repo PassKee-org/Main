@@ -1,6 +1,8 @@
 @namespace PassKee.Web.Core.Ui.Shared.Components.Form.TextField
 @inherits PassKee.Web.Core.Ui.Shared.Components.Form.TextField.Core.BaseInputField<TValue>
+@using PassKee.Web.Core.Ui.Shared.Components.BottomSheet
 @using PassKee.Web.Core.Ui.Shared.Components.Calendar
+@using PassKee.Web.Core.Ui.Shared.Components.Enums
 
 @typeparam TValue
 
@@ -25,59 +27,81 @@
         <p class="mb-1.5 text-xs text-stone-500 dark:text-stone-400">@Description</p>
     }
 
-    @* Transparent Backdrop to catch outside clicks *@
-    @if (_isOpen)
-    {
-        <div
-            class="fixed inset-0 z-40 bg-transparent"
-            @onclick="ClosePopover"
-            @onclick:stopPropagation="true">
-        </div>
-    }
-
     <div
-        class="@ContainerClasses @InputSizeClasses @Class cursor-text"
-        @onclick="OpenPopover">
+        @ref="_triggerElement"
+        role="@(IsMobile ? "button" : null)"
+        tabindex="@(IsMobile && !IsDisabled ? 0 : null)"
+        aria-haspopup="@(IsMobile ? "dialog" : null)"
+        aria-expanded="@(IsMobile ? _isOpen.ToString().ToLowerInvariant() : null)"
+        class="@ResolvedContainerClasses @Class @(IsMobile ? "cursor-pointer select-none" : "cursor-text")"
+        @onclick="OpenPopoverAsync">
 
-        <div
-            class="flex items-center pl-3 pr-1 text-stone-400 shrink-0">
-            @if (StartContent != null)
-            {
-                @StartContent
-            }
-            else
-            {
-                <button
-                    type="button"
-                    tabindex="-1"
-                    class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
-                    @onclick="TogglePopover"
-                    @onclick:stopPropagation="true"
-                    aria-label="Calendar">
-                    <i class="fa-regular fa-calendar text-xs"></i>
-                </button>
-            }
-        </div>
+        @if (Variant != InputVariant.Plain || StartContent != null)
+        {
+            <div
+                class="flex items-center @(Variant == InputVariant.Plain ? "pr-1.5" : "pl-3 pr-1") text-stone-400 shrink-0">
+                @if (StartContent != null)
+                {
+                    @StartContent
+                }
+                else if (IsMobile)
+                {
+                    <i class="fa-regular fa-calendar text-xs" aria-hidden="true"></i>
+                }
+                else
+                {
+                    <button
+                        type="button"
+                        tabindex="-1"
+                        class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
+                        @onclick="TogglePopoverAsync"
+                        @onclick:stopPropagation="true"
+                        aria-label="Calendar">
+                        <i class="fa-regular fa-calendar text-xs" aria-hidden="true"></i>
+                    </button>
+                }
+            </div>
+        }
 
-        <input
-            type="text"
-            inputmode="numeric"
-            value="@_dateString"
-            @oninput="HandleInput"
-            @onchange="HandleChange"
-            @onfocus="HandleFocus"
-            @onblur="HandleBlur"
-            placeholder="@(string.IsNullOrEmpty(Placeholder) ? "yyyy-mm-dd" : Placeholder)"
-            disabled="@IsDisabled"
-            readonly="@IsReadOnly"
-            maxlength="10"
-            class="w-full h-full bg-transparent border-0 px-2 py-1.5 text-inherit placeholder:text-stone-400 focus:outline-hidden focus:ring-0 disabled:cursor-not-allowed cursor-text"
-            @attributes="AdditionalAttributes" />
+        @if (IsMobile)
+        {
+            <div class="flex-1 min-w-0 @(Variant == InputVariant.Plain ? "py-0.5" : "px-2 py-1.5") text-inherit truncate flex items-center gap-1.5">
+                @if (Variant == InputVariant.Plain && StartContent == null)
+                {
+                    <i class="fa-regular fa-calendar text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                }
+                @if (!string.IsNullOrEmpty(_dateString))
+                {
+                    <span class="truncate">@_dateString</span>
+                }
+                else
+                {
+                    <span class="text-stone-400 truncate">@(string.IsNullOrEmpty(Placeholder) ? "yyyy-mm-dd" : Placeholder)</span>
+                }
+            </div>
+        }
+        else
+        {
+            <input
+                type="text"
+                inputmode="numeric"
+                value="@_dateString"
+                @oninput="HandleInput"
+                @onchange="HandleChange"
+                @onfocus="HandleFocus"
+                @onblur="HandleBlur"
+                placeholder="@(string.IsNullOrEmpty(Placeholder) ? "yyyy-mm-dd" : Placeholder)"
+                disabled="@IsDisabled"
+                readonly="@IsReadOnly"
+                maxlength="10"
+                class="w-full h-full bg-transparent border-0 @(Variant == InputVariant.Plain ? "p-0" : "px-2 py-1.5") text-inherit placeholder:text-stone-400 focus:outline-hidden focus:ring-0 disabled:cursor-not-allowed cursor-text"
+                @attributes="AdditionalAttributes" />
+        }
 
         @if (HasEndElements)
         {
             <div
-                class="flex items-center gap-1 pr-3 pl-1 shrink-0">
+                class="flex items-center gap-1 @(Variant == InputVariant.Plain ? "pl-1" : "pr-3 pl-1") shrink-0">
                 @if (IsClearable && !IsDisabled && !IsReadOnly && !string.IsNullOrEmpty(_dateString))
                 {
                     <button
@@ -87,7 +111,7 @@
                         @onclick="HandleClearAsync"
                         @onclick:stopPropagation="true"
                         aria-label="Clear">
-                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        <i class="fa-solid fa-circle-xmark text-xs" aria-hidden="true"></i>
                     </button>
                 }
 
@@ -99,15 +123,65 @@
         }
     </div>
 
-    @* Calendar Dropdown Popover *@
-    @if (_isOpen && !IsDisabled && !IsReadOnly)
+    @* Mobile Bottom Sheet Date Picker *@
+    @if (IsMobile)
     {
+        var yesterday = DateTime.Today.AddDays(-1);
+        var today = DateTime.Today;
+        var isYesterdayDisabled = DisabledDateFunc?.Invoke(yesterday) ?? false;
+        var isTodayDisabled = DisabledDateFunc?.Invoke(today) ?? false;
+
+        <AppBottomSheet
+            IsOpen="@(_isOpen && !IsDisabled && !IsReadOnly)"
+            IsOpenChanged="OnBottomSheetOpenChanged"
+            IsTopLayer="true"
+            Title="@SheetTitle"
+            BodyClass="p-4 flex flex-col items-center gap-3"
+            FooterContent="@(IsClearable && !string.IsNullOrEmpty(_dateString) ? MobileClearFooterFragment : null)">
+            <ChildContent>
+                <div class="w-full max-w-[340px] grid grid-cols-2 gap-2">
+                    <button
+                        type="button"
+                        disabled="@isYesterdayDisabled"
+                        class="py-2.5 px-3 rounded-xl border border-stone-200/90 bg-stone-50 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        @onclick="() => OnCalendarDateSelected(yesterday)">
+                        Yesterday
+                    </button>
+                    <button
+                        type="button"
+                        disabled="@isTodayDisabled"
+                        class="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100/80 text-xs font-semibold text-indigo-700 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        @onclick="() => OnCalendarDateSelected(today)">
+                        Today
+                    </button>
+                </div>
+
+                <AppCalendar
+                    Value="@GetDateTimeValue()"
+                    ValueChanged="OnCalendarDateSelected"
+                    DisabledDateFunc="@DisabledDateFunc"
+                    Class="!w-full max-w-[340px] !border-0 !shadow-none !bg-transparent !p-0" />
+            </ChildContent>
+        </AppBottomSheet>
+    }
+    else if (_isOpen && !IsDisabled && !IsReadOnly)
+    {
+        @* Desktop Top-Layer Calendar Popover *@
         <div
-            class="absolute z-50 mt-1.5 left-0 top-full">
-            <AppCalendar
-                Value="@GetDateTimeValue()"
-                ValueChanged="OnCalendarDateSelected"
-                DisabledDateFunc="@DisabledDateFunc" />
+            @ref="_popoverElement"
+            popover="manual"
+            class="pk-top-layer-popover fixed inset-0 z-[2147483647]"
+            @onclick="ClosePopover">
+            <div
+                class="fixed z-[2147483647]"
+                style="@_panelStyle"
+                @onmousedown:stopPropagation="true"
+                @onclick:stopPropagation="true">
+                <AppCalendar
+                    Value="@GetDateTimeValue()"
+                    ValueChanged="OnCalendarDateSelected"
+                    DisabledDateFunc="@DisabledDateFunc" />
+            </div>
         </div>
     }
 
@@ -116,7 +190,8 @@
         <p
             class="mt-1.5 text-xs text-red-600 flex items-center gap-1">
             <i
-                class="fa-solid fa-circle-exclamation text-[11px]">
+                class="fa-solid fa-circle-exclamation text-[11px]"
+                aria-hidden="true">
             </i>
             <span>@FirstError</span>
         </p>
