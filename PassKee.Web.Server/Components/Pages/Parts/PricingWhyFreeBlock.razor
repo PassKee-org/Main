@@ -1,0 +1,65 @@
+<section id="why-free" aria-labelledby="why-free-heading" class="content-defer border-b border-stone-200/90 bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Honest positioning
+            </p>
+            <h2 id="why-free-heading" class="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+                Why is PassKee free?
+            </h2>
+
+            <div class="mt-5 space-y-4 text-base leading-relaxed text-stone-600">
+                <p>
+                    When a password manager costs <span class="font-mono text-stone-800">$0</span>, the first question any developer asks is what the catch is. PassKee is an independent pet project built for personal use and a small community, funded out of pocket without venture capital or ad networks.
+                </p>
+                <p>
+                    Encrypted records are compact binary rows, and all <span class="font-mono text-stone-800">Argon2id</span> key derivation and <span class="font-mono text-stone-800">AES-256-GCM</span> decryption run inside your browser via WebAssembly. Keeping cryptographic work on the client keeps server load low and hosting bills predictable, so there is no need to charge subscriptions or paywall features.
+                </p>
+                <p>
+                    If PassKee ever shuts down or you decide to leave, you can export your entire vault at any time from Vault Actions (<code class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-xs text-stone-800">⋮</code>) &rarr; Backup (Export to KeePass <span class="font-mono text-stone-800">.kdbx</span>). The export builds a standard encrypted <span class="font-mono text-stone-800">KDBX 4</span> file locally that opens in KeePass, KeePassXC, or KeePassDX.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article class="rounded-lg border border-stone-200/90 bg-stone-50/70 p-6 shadow-xs">
+                <h3 class="text-base font-bold text-stone-900">What stays off the table</h3>
+                <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-stone-600">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-indigo-600 shrink-0" aria-hidden="true"></i>
+                        <span>No paid tiers, trial timers, or per-seat pricing.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-indigo-600 shrink-0" aria-hidden="true"></i>
+                        <span>No ads, third-party ad tracking, or selling account data.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-indigo-600 shrink-0" aria-hidden="true"></i>
+                        <span>No server-side access to your vault entries, folder names, or decryption keys.</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="rounded-lg border border-stone-200/90 bg-stone-50/70 p-6 shadow-xs">
+                <h3 class="text-base font-bold text-stone-900">Real trade-offs to know upfront</h3>
+                <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-stone-600">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>
+                            PassKee enforces strict No Remote Reset. If you lose your Master Password or Emergency Secret Key with no active session, nobody can recover your vault (see the
+                            <a href="/security#no-remote-reset" class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">no remote reset policy</a>).
+                        </span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>An independent developer maintains the project, so there is no 24/7 phone support or enterprise SLA.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>PassKee runs as a web application today, without a browser autofill extension or native mobile app.</span>
+                    </li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>

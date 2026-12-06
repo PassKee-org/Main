@@ -17,6 +17,11 @@ public sealed record FaqCategoryModel(
     string Label,
     string IconClass);
 
+public sealed record PricingFaqItemModel(
+    string Id,
+    string Question,
+    string Answer);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -102,6 +107,34 @@ public static class LandingContentData
             Answer: "PassKee supports 8 credential types: Login, Secure Note, Card, Password, File, Database, SSH Key, and Server. Entries support custom icons, custom fields, sections, tags, file attachments, and an Archive folder. The top header also includes generators for passwords, PIN codes, and GUID/UUID v4/v7, Hex, and Base64 values.",
             Keywords: ["types", "login", "secure note", "card", "password", "file", "database", "ssh key", "server", "guid", "uuid"],
             ShowOnHome: false)
+    ];
+
+    public static readonly IReadOnlyList<PricingFaqItemModel> PricingFaqItems =
+    [
+        new(
+            Id: "will-passkee-charge",
+            Question: "Will PassKee start charging later?",
+            Answer: "No monetization is planned for PassKee. The project is built for personal use and a small community, and all vault features stay at $0. Even if hosting costs ever change years from now, you can export your entire database to a standard encrypted KeePass (.kdbx) file at any time with zero lock-in."),
+
+        new(
+            Id: "if-passkee-shuts-down",
+            Question: "What happens to my passwords if PassKee shuts down?",
+            Answer: "You keep full control of your data through built-in KeePass export. Open Vault Actions and choose Backup (Export to KeePass .kdbx) whenever you want to download an encrypted KDBX 4 copy of your vaults, folders, tags, and file attachments. That archive opens offline in KeePass, KeePassXC, or KeePassDX without PassKee servers."),
+
+        new(
+            Id: "device-and-entry-limits",
+            Question: "Are there limits on devices or entries?",
+            Answer: "PassKee places no limits on the number of devices, vaults, directories, or entries in your account. Technical upload bounds apply only to large binary files: individual file attachments can be up to 20 MB, and KeePass (.kdbx) imports support files up to 100 MB. To sign in on a new browser or device, enter your email, Master Password, and 128-bit Emergency Secret Key."),
+
+        new(
+            Id: "how-passkee-is-funded",
+            Question: "How does PassKee make money if there are no ads?",
+            Answer: "It does not make money. PassKee is an independent pet project funded out of pocket by its developer. Because encryption runs in your browser and the server only stores compact ciphertext rows, infrastructure costs stay small enough to cover without subscriptions or ads."),
+
+        new(
+            Id: "export-and-leave",
+            Question: "Can I export my data if I decide to leave?",
+            Answer: "Yes. From any signed-in session, open the Vault Actions menu next to your vault name and select Backup (Export to KeePass .kdbx). Your browser builds an encrypted KDBX 4 file locally, placing archived entries inside an Archive folder, so you can move to KeePass, KeePassXC, or another manager in minutes.")
     ];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -259,6 +292,57 @@ public static class LandingContentData
                 {
                     new { @type = "ListItem", position = 1, name = "PassKee", item = $"{baseUrl}/" },
                     new { @type = "ListItem", position = 2, name = "Help Center & FAQ", item = $"{baseUrl}/help" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildPricingJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new
+            {
+                @context = "https://schema.org",
+                @type = "SoftwareApplication",
+                name = "PassKee",
+                url = $"{baseUrl}/pricing",
+                operatingSystem = "Web",
+                applicationCategory = "SecurityApplication",
+                applicationSubCategory = "Password Manager",
+                description = "PassKee is a free ($0) zero-knowledge cloud password manager with client-side Argon2id, Curve25519 (X25519), and AES-256-GCM encryption, a 128-bit Emergency Secret Key, encrypted #fragment link sharing, and KeePass (.kdbx) import and backup.",
+                offers = new
+                {
+                    @type = "Offer",
+                    price = "0",
+                    priceCurrency = "USD"
+                }
+            },
+            new
+            {
+                @context = "https://schema.org",
+                @type = "FAQPage",
+                mainEntity = PricingFaqItems.Select(f => new
+                {
+                    @type = "Question",
+                    name = f.Question,
+                    acceptedAnswer = new
+                    {
+                        @type = "Answer",
+                        text = f.Answer
+                    }
+                }).ToArray()
+            },
+            new
+            {
+                @context = "https://schema.org",
+                @type = "BreadcrumbList",
+                itemListElement = new[]
+                {
+                    new { @type = "ListItem", position = 1, name = "PassKee", item = $"{baseUrl}/" },
+                    new { @type = "ListItem", position = 2, name = "Pricing", item = $"{baseUrl}/pricing" }
                 }
             }
         };

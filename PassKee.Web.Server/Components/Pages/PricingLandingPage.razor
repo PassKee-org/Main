@@ -1,0 +1,29 @@
+@page "/pricing"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+
+<PageTitle>Pricing | PassKee zero-knowledge password manager</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="PassKee is a free zero-knowledge cloud password manager ($0). Unlimited vaults, 128-bit Secret Key, Argon2id and AES-256-GCM encryption, and .kdbx export." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Pricing | PassKee zero-knowledge password manager" />
+    <meta property="og:description" content="PassKee costs $0 forever with no paid tiers. Unlimited vaults, 128-bit Emergency Secret Key, Argon2id and AES-256-GCM encryption, and KeePass .kdbx import and export." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pricing | PassKee zero-knowledge password manager" />
+    <meta name="twitter:description" content="PassKee costs $0 forever with unlimited vaults, two-key Secret Key protection, client-side Argon2id and AES-256-GCM encryption, and KeePass .kdbx backup." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<PricingHeroBlock />
+<PricingPlanBlock />
+<PricingWhyFreeBlock />
+<PricingComparisonBlock />
+<PricingFaqBlock />

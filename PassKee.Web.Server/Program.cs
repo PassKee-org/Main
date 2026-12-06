@@ -72,6 +72,7 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         User-agent: *
         Allow: /
         Allow: /security
+        Allow: /pricing
         Allow: /help
         Disallow: /app
         Disallow: /share/
@@ -100,6 +101,11 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
           </url>
           <url>
             <loc>{baseUrl}/security</loc>
+            <changefreq>monthly</changefreq>
+            <priority>0.9</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/pricing</loc>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>

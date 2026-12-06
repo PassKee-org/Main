@@ -10,6 +10,7 @@ public partial class App
     {
         "/",
         "/security",
+        "/pricing",
         "/help",
         "/faq",
         "/not-found",
