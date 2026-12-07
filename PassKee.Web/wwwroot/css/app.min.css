@@ -1726,12 +1726,6 @@
   .bg-stone-200 {
     background-color: var(--color-stone-200);
   }
-  .bg-stone-200\/70 {
-    background-color: color-mix(in srgb, oklch(92.3% 0.003 48.717) 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-stone-200) 70%, transparent);
-    }
-  }
   .bg-stone-200\/80 {
     background-color: color-mix(in srgb, oklch(92.3% 0.003 48.717) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -3201,6 +3195,13 @@
     &:hover {
       @media (hover: hover) {
         color: var(--color-stone-900) !important;
+      }
+    }
+  }
+  .hover\:text-indigo-300 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-indigo-300);
       }
     }
   }

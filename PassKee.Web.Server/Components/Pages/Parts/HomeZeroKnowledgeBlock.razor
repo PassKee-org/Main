@@ -6,7 +6,7 @@
                 What you see vs. what our server stores
             </h2>
             <p class="mt-3 text-base text-stone-600">
-                Your browser encrypts directory names, usernames, passwords, notes, and attachments before sending them. Our servers only store ciphertext.
+                PassKee is zero-knowledge: your browser encrypts folder names, usernames, passwords, notes, and files before sending them. PassKee never sees your passwords or keys, and our servers only store unreadable scrambled data. <a href="/security" class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2">Read technical details on our Security page</a>.
             </p>
         </div>
 
@@ -21,7 +21,7 @@
                             </span>
                             <div>
                                 <h3 class="text-lg font-bold text-stone-900">What you see on your device</h3>
-                                <p class="text-xs text-stone-500">Decrypted in browser memory (RAM)</p>
+                                <p class="text-xs text-stone-500">Readable only on your device while signed in</p>
                             </div>
                         </div>
                         <span class="rounded-full bg-stone-100 border border-stone-200/80 px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone-600">Human-Readable UI</span>
@@ -72,25 +72,24 @@
                             </span>
                             <div>
                                 <h3 class="text-lg font-bold text-white">What our server stores</h3>
-                                <p class="text-xs text-stone-400">PostgreSQL blind storage (<span class="font-mono">AES-256-GCM + X25519 bytea</span> blobs)</p>
+                                <p class="text-xs text-stone-400">Scrambled encrypted records stored on our servers</p>
                             </div>
                         </div>
                         <span class="rounded-md border border-stone-700 bg-stone-900 px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone-300">Sealed Ciphertext</span>
                     </div>
 
                     <div class="mt-5 rounded-lg border border-stone-800 bg-stone-900/90 p-4 font-mono text-xs leading-relaxed text-stone-300 overflow-x-auto">
-                        <p class="text-stone-500">// Encrypted key envelope &amp; credential record on server</p>
+                        <p class="text-stone-500">// Encrypted vault record stored on server</p>
                         <p><span class="text-indigo-300">"id"</span>: <span class="text-stone-200">"0195f8a2-7c4b-7d3e-9a10-4b8c2e1f6a09"</span>,</p>
-                        <p><span class="text-indigo-300">"encryptedVaultKey"</span>: <span class="text-stone-400">"8f9d2a7e4c1b09f3...7a6e5c4d"</span>,</p>
-                        <p><span class="text-indigo-300">"encryptedPrivateKey"</span>: <span class="text-stone-400">"e19a4b7c0d2f83e1...9c4a7b2d"</span>,</p>
-                        <p><span class="text-indigo-300">"encryptedData"</span>: <span class="text-stone-400">"c41e9b02f7a83d61e590...b28f19c4"</span>,</p>
-                        <p><span class="text-indigo-300">"ciphers"</span>: <span class="text-stone-200">"AES-256-GCM + Curve25519 (X25519)"</span></p>
+                        <p><span class="text-indigo-300">"vaultKey"</span>: <span class="text-stone-400">"8f9d2a7e4c1b09f3...7a6e5c4d"</span>,</p>
+                        <p><span class="text-indigo-300">"encryptedItem"</span>: <span class="text-stone-400">"c41e9b02f7a83d61e590...b28f19c4"</span>,</p>
+                        <p><span class="text-indigo-300">"readableByServer"</span>: <span class="text-stone-200">false</span></p>
                     </div>
                 </div>
 
                 <p class="mt-5 text-xs text-stone-400 flex items-center gap-2">
                     <i class="fa-solid fa-lock text-stone-400" aria-hidden="true"></i>
-                    <span>Website URLs, directory names, and notes are encrypted too, so we cannot see which services you use.</span>
+                    <span>Website addresses, folder names, and notes stay encrypted too, so PassKee cannot see which services you use.</span>
                 </p>
             </article>
         </div>

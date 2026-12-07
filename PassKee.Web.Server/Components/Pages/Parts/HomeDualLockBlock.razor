@@ -11,11 +11,11 @@
                 </h2>
 
                 <p class="text-base leading-relaxed text-stone-300">
-                    PassKee protects your account with two independent secrets: a Master Password (at least <span class="font-mono">10</span> characters with uppercase, lowercase, and digits) known only to you, and a <span class="font-mono">128-bit</span> Emergency Secret Key generated in your browser when you register.
+                    PassKee protects your account with two separate keys: a Master Password (at least <span class="font-mono">10</span> characters with uppercase, lowercase, and digits) known only to you, and a personal Emergency Secret Key created in your browser when you sign up.
                 </p>
 
                 <p class="text-sm leading-relaxed text-stone-400">
-                    Even if an attacker learns your password or obtains encrypted server records, they cannot sign in from a new device or unwrap your <code class="font-mono text-xs text-stone-200">Curve25519 (X25519)</code> and <code class="font-mono text-xs text-stone-200">AES-256-GCM</code> key envelope without your Emergency Secret Key.
+                    Even if someone steals your password or reaches encrypted server records, they cannot sign in from a new device or read your vault without your Emergency Secret Key.
                 </p>
 
                 <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -66,7 +66,7 @@
                         <div class="h-px flex-1 bg-stone-800"></div>
                         <span class="mx-3 inline-flex items-center gap-1.5 rounded-md border border-stone-800 bg-stone-900 px-3 py-1 font-mono text-[11px] text-stone-300">
                             <i class="fa-solid fa-microchip text-stone-400"></i>
-                            <span>Argon2id Client KDF</span>
+                            <span>Combined on your device</span>
                         </span>
                         <div class="h-px flex-1 bg-stone-800"></div>
                     </div>
@@ -76,9 +76,9 @@
                             <i class="fa-solid fa-unlock-keyhole" aria-hidden="true"></i>
                         </span>
                         <div>
-                            <h3 class="text-base font-bold text-white"><span class="font-mono">256-bit</span> Master Key (browser RAM only)</h3>
+                            <h3 class="text-base font-bold text-white">Private vault key (stays on your device)</h3>
                             <p class="mt-1 text-xs leading-relaxed text-stone-300">
-                                Unwraps your <code class="font-mono text-[11px] text-stone-200">AES-256-GCM</code> Vault Key and <code class="font-mono text-[11px] text-stone-200">Curve25519 (X25519)</code> private key in browser memory. PassKee zeroes it out automatically after <span class="font-mono">15 minutes</span> of inactivity.
+                                Opens your vault directly in your browser without sending your keys to PassKee. After <span class="font-mono">15 minutes</span> of inactivity, your session locks automatically and clears temporary keys from memory.
                             </p>
                         </div>
                     </div>

@@ -98,7 +98,7 @@
                                 Disabled="@IsProcessing"
                                 Color="@ComponentColor.Primary">
                                 <span class="text-xs text-stone-600">
-                                    Remember Secret Key for quick unlock in this session
+                                    Remember Secret Key while this tab stays open
                                 </span>
                             </AppCheckbox>
                         </div>
@@ -132,7 +132,7 @@
                             <div class="flex items-start gap-2">
                                 <i class="fa-solid fa-circle-question text-stone-400 mt-0.5 shrink-0"></i>
                                 <span>
-                                    <strong>Can't find your Secret Key?</strong> Because PassKee is zero-knowledge, we cannot reset your credentials. Look for the Emergency Secret Key saved during registration or sign in from an authorized device.
+                                    <strong>Can't find your Secret Key?</strong> PassKee never sees your passwords or keys, so we cannot reset them. Look for the Emergency Secret Key saved during registration or sign in from an already signed-in device.
                                 </span>
                             </div>
                         </div>
@@ -163,26 +163,31 @@
                     </h1>
                     <p class="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base leading-relaxed text-stone-300">
                         @(IsLockedSession 
-                            ? "Your session is locked. Enter your Master Password to decrypt your keys and continue."
-                            : "Your browser uses your Master Password and Secret Key to unlock your vault locally. PassKee never sees your unencrypted data.")
+                            ? "Your session is locked for safety. Enter your Master Password to unlock your vault on this device."
+                            : "Your Master Password and Emergency Secret Key unlock your vault directly on your device. PassKee cannot read or reset them.")
                     </p>
                 </div>
-                <div class="grid gap-3 sm:gap-4 sm:grid-cols-3">
-                    <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
-                        <p class="font-mono text-xs tabular-nums text-stone-400">01</p>
-                        <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Master Password</p>
-                        <p class="mt-1 text-xs text-stone-400">Known only to you; never sent to PassKee.</p>
+                <div class="space-y-4">
+                    <div class="grid gap-3 sm:gap-4 sm:grid-cols-3">
+                        <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
+                            <p class="font-mono text-xs tabular-nums text-stone-400">01</p>
+                            <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Master Password</p>
+                            <p class="mt-1 text-xs text-stone-400">Known only to you; never sent to PassKee.</p>
+                        </div>
+                        <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
+                            <p class="font-mono text-xs tabular-nums text-stone-400">02</p>
+                            <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Secret Key</p>
+                            <p class="mt-1 text-xs text-stone-400">@(IsLockedSession ? "Saved securely only while this tab stays open." : "The personal emergency code created when you signed up.")</p>
+                        </div>
+                        <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
+                            <p class="font-mono text-xs tabular-nums text-stone-400">03</p>
+                            <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Private on your device</p>
+                            <p class="mt-1 text-xs text-stone-400">Your passwords open directly in your browser.</p>
+                        </div>
                     </div>
-                    <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
-                        <p class="font-mono text-xs tabular-nums text-stone-400">02</p>
-                        <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Secret Key</p>
-                        <p class="mt-1 text-xs text-stone-400">@(IsLockedSession ? "Encrypted in browser sessionStorage." : "The 128-bit emergency code generated when you registered.")</p>
-                    </div>
-                    <div class="rounded-lg border border-stone-800 bg-stone-900/60 p-3.5 sm:p-4">
-                        <p class="font-mono text-xs tabular-nums text-stone-400">03</p>
-                        <p class="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-white">Local Decryption</p>
-                        <p class="mt-1 text-xs text-stone-400">All decryption happens in your browser.</p>
-                    </div>
+                    <p class="text-xs text-stone-400">
+                        Want technical details? <a href="/security" class="font-medium text-indigo-400 hover:text-indigo-300 underline underline-offset-2">Read our Security page</a>.
+                    </p>
                 </div>
             </div>
         </section>

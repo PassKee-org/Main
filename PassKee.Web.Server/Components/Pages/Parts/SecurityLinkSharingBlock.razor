@@ -6,7 +6,7 @@
                 How URL fragment (<span class="font-mono">#</span>) sharing keeps keys off the server
             </h2>
             <p class="mt-4 text-base leading-relaxed text-stone-300">
-                When you click <strong class="text-white">Share</strong> on any item, PassKee clones the credential, strips any file attachments on your device, encrypts the payload with a fresh <span class="font-mono text-stone-100">256-bit AES-GCM</span> key, and appends the <span class="font-mono text-stone-100">64-character</span> hex key after <code class="rounded bg-stone-900 border border-stone-800 px-1.5 py-0.5 font-mono text-indigo-300">#</code>.
+                When you share an item with a private link, only someone with that link can read it, and PassKee servers never receive the decryption key. Technically, your browser strips any file attachments, encrypts the item with a fresh <span class="font-mono text-stone-100">256-bit AES-GCM</span> key, and appends the <span class="font-mono text-stone-100">64-character</span> hex key after <code class="rounded bg-stone-900 border border-stone-800 px-1.5 py-0.5 font-mono text-indigo-300">#</code>.
             </p>
         </div>
 

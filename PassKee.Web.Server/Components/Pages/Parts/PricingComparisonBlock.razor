@@ -8,7 +8,7 @@
                 How PassKee compares to 1Password, Bitwarden, and KeePass
             </h2>
             <p class="mt-3 text-base leading-relaxed text-stone-600">
-                Each tool fits a different workflow, whether you want a free 1Password alternative, a cloud KeePass alternative, or managed team administration.
+                Each tool fits a different workflow, whether you want a free 1Password alternative, a cloud KeePass alternative, or paid team administration. For cryptographic details, see our <a href="/security" class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">Security page</a>.
             </p>
         </div>
 
@@ -32,13 +32,13 @@
                             Price
                         </th>
                         <td class="py-4 px-5 bg-indigo-50/35 text-stone-900 align-top">
-                            <span class="font-mono font-semibold text-stone-900 tabular-nums">$0</span> forever (no paid tiers)
+                            <span class="font-mono font-semibold text-stone-900 tabular-nums">$0</span> forever (no paid plans)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Paid subscription (no free tier)
+                            Paid subscription (no free plan)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Free base tier, paid Premium and family plans
+                            Free base plan, paid Premium and family plans
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
                             <span class="font-mono tabular-nums">$0</span> (free open-source desktop software)
@@ -49,16 +49,16 @@
                             Two-key Secret Key model
                         </th>
                         <td class="py-4 px-5 bg-indigo-50/35 text-stone-900 align-top">
-                            Yes (Master Password + <span class="font-mono text-stone-800">128-bit</span> Emergency Secret Key)
+                            Yes (Master Password + personal Emergency Secret Key)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Yes (Account Password + <span class="font-mono text-stone-800">128-bit</span> Secret Key)
+                            Yes (Account Password + personal Secret Key)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
                             No (Master Password + optional 2FA)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Optional (Master Password + manual local keyfile)
+                            Optional (Master Password + manual local key file)
                         </td>
                     </tr>
                     <tr>
@@ -66,7 +66,7 @@
                             Cloud sync out of the box
                         </th>
                         <td class="py-4 px-5 bg-indigo-50/35 text-stone-900 align-top">
-                            Yes (automatic encrypted cloud sync across browsers)
+                            Yes (automatic encrypted sync across browsers)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
                             Yes (managed cloud sync across desktop and mobile apps)
@@ -75,24 +75,24 @@
                             Yes (managed cloud sync or self-hosted server)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            No (manual <span class="font-mono text-stone-800">.kdbx</span> file sync via third-party storage)
+                            No (manual file sync via third-party cloud storage)
                         </td>
                     </tr>
                     <tr>
                         <th scope="row" class="py-4 px-5 font-semibold text-stone-900 align-top">
-                            Zero-knowledge client encryption
+                            Zero-knowledge encryption on your device
                         </th>
                         <td class="py-4 px-5 bg-indigo-50/35 text-stone-900 align-top">
-                            Yes (<span class="font-mono text-stone-800">Argon2id</span>, <span class="font-mono text-stone-800">X25519</span>, <span class="font-mono text-stone-800">AES-256-GCM</span> in browser)
+                            Yes (encrypted on your device before syncing)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Yes (<span class="font-mono text-stone-800">PBKDF2</span>, <span class="font-mono text-stone-800">SRP</span>, <span class="font-mono text-stone-800">AES-256-GCM</span>)
+                            Yes (encrypted on your device before syncing)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Yes (<span class="font-mono text-stone-800">PBKDF2</span> or <span class="font-mono text-stone-800">Argon2id</span>, <span class="font-mono text-stone-800">AES-256-CBC</span> + <span class="font-mono text-stone-800">HMAC</span>)
+                            Yes (encrypted on your device before syncing)
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Yes (local <span class="font-mono text-stone-800">.kdbx</span> encrypted with <span class="font-mono text-stone-800">AES-256</span> or <span class="font-mono text-stone-800">ChaCha20</span> + <span class="font-mono text-stone-800">Argon2id</span>)
+                            Yes (encrypted offline on your device)
                         </td>
                     </tr>
                     <tr>
@@ -100,16 +100,16 @@
                             Best fit
                         </th>
                         <td class="py-4 px-5 bg-indigo-50/35 text-stone-900 align-top">
-                            Developers and KeePass users who want free cloud sync with two-key protection
+                            Everyday users and KeePass fans who want free cloud sync with two-key protection
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
                             Families and teams needing polished native apps, autofill, and paid support
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Users who want cross-platform browser autofill on a freemium or self-hosted plan
+                            People who want cross-platform browser autofill on a freemium or self-hosted plan
                         </td>
                         <td class="py-4 px-5 text-stone-600 align-top">
-                            Privacy purists who want an offline local file with zero cloud servers
+                            People who prefer an offline local file with zero cloud servers
                         </td>
                     </tr>
                 </tbody>
