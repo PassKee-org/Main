@@ -13,6 +13,7 @@ public partial class App
         "/pricing",
         "/help",
         "/faq",
+        "/password-generator",
         "/not-found",
         "/Error"
     };
@@ -23,15 +24,19 @@ public partial class App
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
-    private bool IsStaticServerPage
+    private string NormalizedPath
     {
         get
         {
             var path = HttpContext.Request.Path.HasValue ? HttpContext.Request.Path.Value! : "/";
-            var normalizedPath = path.Length > 1 ? path.TrimEnd('/') : path;
-            return StaticServerPaths.Contains(normalizedPath);
+            return path.Length > 1 ? path.TrimEnd('/') : path;
         }
     }
+
+    private bool IsStaticServerPage => StaticServerPaths.Contains(NormalizedPath);
+
+    private bool IsPasswordGeneratorPage
+        => string.Equals(NormalizedPath, "/password-generator", StringComparison.OrdinalIgnoreCase);
 
     private string ViewportContent => IsStaticServerPage
         ? "width=device-width, initial-scale=1.0"

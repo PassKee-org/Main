@@ -22,6 +22,13 @@ public sealed record PricingFaqItemModel(
     string Question,
     string Answer);
 
+public sealed record PasswordGeneratorFaqItemModel(
+    string Id,
+    string Question,
+    string Answer,
+    string? LinkHref = null,
+    string? LinkText = null);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -135,6 +142,36 @@ public static class LandingContentData
             Id: "export-and-leave",
             Question: "Can I export my data if I decide to leave?",
             Answer: "Yes. From any signed-in session, open the Vault Actions menu next to your vault name and select Backup. Your browser creates an encrypted KeePass backup file on your device, placing archived items in an Archive folder, so you can move to KeePass, KeePassXC, or another password manager in minutes.")
+    ];
+
+    public static readonly IReadOnlyList<PasswordGeneratorFaqItemModel> PasswordGeneratorFaqItems =
+    [
+        new(
+            Id: "does-passkee-store-passwords",
+            Question: "Does PassKee see or store the passwords I generate here?",
+            Answer: "No. Every password and passphrase is created locally inside your browser tab. Nothing is sent to PassKee servers, and closing or refreshing the page clears what you generated."),
+
+        new(
+            Id: "how-long-strong-password",
+            Question: "How long should a strong password be?",
+            Answer: "Aim for at least 16 characters for important accounts like email, banking, and cloud storage, and 20 characters when a site allows it. If you choose a passphrase, pick 4 or 5 random words."),
+
+        new(
+            Id: "when-use-passphrase",
+            Question: "When should I use a passphrase instead of a random password?",
+            Answer: "Use a passphrase for passwords you have to type by hand, such as your device login, Wi-Fi password, or your PassKee Master Password. For everyday websites saved in a password manager, a 20-character random password works best."),
+
+        new(
+            Id: "where-save-passwords",
+            Question: "Where should I save my new passwords?",
+            Answer: "Store them in an encrypted password manager. Notes apps, spreadsheets, and plain browser lists leave your logins exposed. PassKee is free with unlimited passwords and vaults, and no credit card is required."),
+
+        new(
+            Id: "is-passkee-really-free",
+            Question: "Is PassKee really free?",
+            Answer: "Yes. PassKee costs $0 with no paid tiers, no subscriptions, and no ads. Optional community donations help cover ongoing hosting costs.",
+            LinkHref: "/pricing",
+            LinkText: "View the Pricing page")
     ];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -343,6 +380,56 @@ public static class LandingContentData
                 {
                     new { @type = "ListItem", position = 1, name = "PassKee", item = $"{baseUrl}/" },
                     new { @type = "ListItem", position = 2, name = "Pricing", item = $"{baseUrl}/pricing" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildPasswordGeneratorJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebApplication",
+                ["name"] = "PassKee Password Generator",
+                ["url"] = $"{baseUrl}/password-generator",
+                ["applicationCategory"] = "SecurityApplication",
+                ["operatingSystem"] = "Any",
+                ["description"] = "Generate strong, random passwords and passphrases directly in your browser. Nothing is sent to our servers, and no account is required.",
+                ["offers"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Offer",
+                    ["price"] = "0",
+                    ["priceCurrency"] = "USD"
+                }
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "FAQPage",
+                ["mainEntity"] = PasswordGeneratorFaqItems.Select(f => new Dictionary<string, object>
+                {
+                    ["@type"] = "Question",
+                    ["name"] = f.Question,
+                    ["acceptedAnswer"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Answer",
+                        ["text"] = f.Answer
+                    }
+                }).ToArray()
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Password Generator", ["item"] = $"{baseUrl}/password-generator" }
                 }
             }
         };
