@@ -4,25 +4,29 @@
 @using PassKee.Web.Core.Ui.Shared.Components.Dropdown
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
 
-<div class="px-4 py-3.5 flex items-center justify-between bg-white hover:bg-stone-50 active:bg-stone-100/80 transition cursor-pointer select-none border-b border-stone-100 last:border-b-0"
-     @onclick="HandleClick">
-    <div class="flex items-center gap-3.5 min-w-0 flex-1">
-        <div class="h-10 w-10 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-folder text-lg"></i>
+<div class="px-4 py-3.5 flex items-center justify-between bg-white hover:bg-stone-50 active:bg-stone-100/80 transition select-none border-b border-stone-100 last:border-b-0">
+    <button type="button"
+            class="flex items-center justify-between gap-3.5 min-w-0 flex-1 text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 cursor-pointer"
+            @onclick="HandleClick">
+        <div class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="h-10 w-10 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-folder text-lg" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="text-[15px] font-semibold text-stone-900 truncate">@Directory.Name</div>
+                @if (SubdirectoryCount > 0)
+                {
+                    <div class="font-mono tabular-nums text-xs text-stone-400 truncate">
+                        @SubdirectoryCount @(SubdirectoryCount == 1 ? "subfolder" : "subfolders")
+                    </div>
+                }
+            </div>
         </div>
-        <div class="min-w-0 flex-1">
-            <div class="text-[15px] font-semibold text-stone-900 truncate">@Directory.Name</div>
-            @if (SubdirectoryCount > 0)
-            {
-                <div class="font-mono tabular-nums text-xs text-stone-400 truncate">
-                    @SubdirectoryCount @(SubdirectoryCount == 1 ? "subfolder" : "subfolders")
-                </div>
-            }
-        </div>
-    </div>
+
+        <span class="font-mono text-sm tabular-nums text-stone-400 font-medium shrink-0">(@ItemCount)</span>
+    </button>
 
     <div class="flex items-center gap-2 shrink-0 ml-2">
-        <span class="font-mono text-sm tabular-nums text-stone-400 font-medium">(@ItemCount)</span>
 
         <div @onclick:stopPropagation="true">
             <AppDropdown

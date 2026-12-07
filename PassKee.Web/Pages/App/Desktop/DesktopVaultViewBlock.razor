@@ -15,6 +15,16 @@
                     Size="@ComponentSize.Large" />
             </div>
         }
+        else if (!string.IsNullOrEmpty(VaultsState.Value.VaultsLoadError) && !VaultsState.Value.Vaults.Any())
+        {
+            <div class="flex-1 flex items-center justify-center w-full">
+                <VaultLoadErrorBlock
+                    Title="Could not load vaults"
+                    Message="@VaultsState.Value.VaultsLoadError"
+                    IsRetrying="@VaultsState.Value.IsLoading"
+                    OnRetry="@RetryLoadVaults" />
+            </div>
+        }
         else if (!VaultsState.Value.Vaults.Any())
         {
             <div class="flex-1 overflow-y-auto">

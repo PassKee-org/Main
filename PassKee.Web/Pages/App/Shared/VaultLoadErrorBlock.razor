@@ -1,0 +1,25 @@
+@namespace PassKee.Web.Pages.App.Shared
+@using PassKee.Web.Core.Ui.Shared.Components
+@using PassKee.Web.Core.Ui.Shared.Components.Enums
+
+<div role="alert" class="p-10 sm:p-16 flex flex-col items-center justify-center text-center">
+    <div class="h-12 w-12 rounded-lg border border-red-200 bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+    </div>
+    <h3 class="text-sm sm:text-base font-semibold text-stone-900">@Title</h3>
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <p class="text-xs sm:text-sm text-stone-600 mt-1.5 max-w-md">@Message</p>
+    }
+    <AppButton
+        Color="@ComponentColor.Primary"
+        Variant="@ButtonVariant.Solid"
+        Size="@ComponentSize.Small"
+        IsLoading="@IsRetrying"
+        Disabled="@IsRetrying"
+        OnClick="@OnRetry"
+        Class="mt-4">
+        <i class="fa-solid fa-rotate-right mr-1.5" aria-hidden="true"></i>
+        <span>Retry</span>
+    </AppButton>
+</div>

@@ -31,7 +31,10 @@ public class LoadArchivedCredentialsEffect : Effect<LoadArchivedCredentialsActio
         }
         catch
         {
-            dispatcher.Dispatch(new LoadArchivedCredentialsFailureAction());
+            var message = _vaultsState.Value.ActiveVaultKey == null
+                ? "Vault decryption key is unavailable. Reload the vault and try again."
+                : "Could not load archived items. Check your connection and try again.";
+            dispatcher.Dispatch(new LoadArchivedCredentialsFailureAction(message));
         }
     }
 }

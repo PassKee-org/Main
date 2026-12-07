@@ -5,7 +5,7 @@
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
 
 <div class="flex flex-col @(IsDragged ? "opacity-50" : "")">
-    <div class="group flex items-center justify-between py-1.5 px-2 rounded-md cursor-pointer transition-colors
+    <div class="group flex items-center justify-between py-1 px-1.5 rounded-md transition-colors
                 @(Directory.Id == SelectedDirectoryId ? "bg-indigo-50/80 text-indigo-700 font-medium" : "text-stone-600 hover:bg-stone-100")
                 @(IsDragTarget ? "ring-2 ring-indigo-500 bg-indigo-50/80" : "")"
          draggable="true"
@@ -17,43 +17,54 @@
          @ondrop="HandleDrop"
          @ondrop:preventDefault="true">
 
-        <div class="flex items-center gap-2 overflow-hidden flex-1 min-w-0"
-             @onclick="HandleSelect">
+        <div class="flex items-center gap-1 overflow-hidden flex-1 min-w-0">
             @if (HasChildren)
             {
-                <i class="fa-solid fa-chevron-right text-[10px] w-3 text-center transition-transform @(IsExpanded ? "rotate-90" : "") text-stone-400"
-                   @onclick="ToggleExpand"
-                   @onclick:stopPropagation="true"></i>
+                <button type="button"
+                        class="w-5 h-6 flex items-center justify-center rounded text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 shrink-0 cursor-pointer"
+                        aria-expanded="@IsExpanded.ToString().ToLowerInvariant()"
+                        aria-label="@(IsExpanded ? $"Collapse {Directory.Name}" : $"Expand {Directory.Name}")"
+                        @onclick="ToggleExpand"
+                        @onclick:stopPropagation="true">
+                    <i class="fa-solid fa-chevron-right text-[10px] transition-transform @(IsExpanded ? "rotate-90" : "")" aria-hidden="true"></i>
+                </button>
             }
             else
             {
-                <span class="w-3"></span>
+                <span class="w-5 shrink-0" aria-hidden="true"></span>
             }
-            <i class="fa-regular @(IsExpanded && HasChildren ? "fa-folder-open" : "fa-folder") @(Directory.Id == SelectedDirectoryId ? "text-indigo-600" : "text-stone-400 group-hover:text-stone-600")"></i>
-            <span class="text-sm truncate select-none">@Directory.Name</span>
+
+            <button type="button"
+                    class="flex items-center justify-between gap-2 overflow-hidden flex-1 min-w-0 py-0.5 text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 cursor-pointer"
+                    aria-current="@(Directory.Id == SelectedDirectoryId ? "page" : null)"
+                    @onclick="HandleSelect">
+                <span class="flex items-center gap-2 overflow-hidden min-w-0">
+                    <i class="fa-regular @(IsExpanded && HasChildren ? "fa-folder-open" : "fa-folder") @(Directory.Id == SelectedDirectoryId ? "text-indigo-600" : "text-stone-400 group-hover:text-stone-600") shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm truncate select-none">@Directory.Name</span>
+                </span>
+                @if (ItemCount > 0)
+                {
+                    <span class="font-mono text-[11px] tabular-nums font-normal select-none shrink-0 ml-1.5 transition-colors @(Directory.Id == SelectedDirectoryId ? "text-indigo-600 font-medium" : "text-stone-400 group-hover:text-stone-600")">
+                        @ItemCount
+                    </span>
+                }
+            </button>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0 ml-1.5">
-            @if (ItemCount > 0)
-            {
-                <span class="font-mono text-[11px] tabular-nums font-normal select-none transition-colors @(Directory.Id == SelectedDirectoryId ? "text-indigo-600 font-medium" : "text-stone-400 group-hover:text-stone-600")"
-                      @onclick="HandleSelect">
-                    @ItemCount
-                </span>
-            }
-            <div class="flex items-center transition-opacity @(IsMenuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100")"
-                 @onclick:stopPropagation="true">
-                <AppDropdown
-                    Alignment="@DropdownAlignment.Right"
-                    IsDropUp="@IsDropUp"
-                    OnOpenChanged="@((isOpen) => IsMenuOpen = isOpen)">
-                    <Trigger>
-                        <button type="button"
-                                class="w-7 h-7 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 rounded touch-manipulation cursor-pointer transition-colors"
-                                title="Directory options">
-                            <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
-                        </button>
-                    </Trigger>
+        <div class="flex items-center shrink-0 ml-1 transition-opacity @(IsMenuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100")"
+             @onclick:stopPropagation="true">
+            <AppDropdown
+                Alignment="@DropdownAlignment.Right"
+                IsDropUp="@IsDropUp"
+                OnOpenChanged="@((isOpen) => IsMenuOpen = isOpen)">
+                <Trigger>
+                    <button type="button"
+                            class="w-7 h-7 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded touch-manipulation cursor-pointer transition-colors"
+                            title="Directory options"
+                            aria-label="@($"Directory options for {Directory.Name}")">
+                        <i class="fa-solid fa-ellipsis-vertical text-xs" aria-hidden="true"></i>
+                    </button>
+                </Trigger>
                     <Menu>
                         <AppDropdownItem OnClick="() => OnAddSubdirectory.InvokeAsync(Directory)">
                             <div class="flex items-center gap-2.5">
@@ -84,7 +95,6 @@
                         </AppDropdownItem>
                     </Menu>
                 </AppDropdown>
-            </div>
         </div>
     </div>
 

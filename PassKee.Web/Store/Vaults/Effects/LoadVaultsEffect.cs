@@ -31,7 +31,7 @@ public class LoadVaultsEffect : Effect<LoadVaultsAction>
         }
         catch
         {
-            dispatcher.Dispatch(new LoadVaultsFailureAction());
+            dispatcher.Dispatch(new LoadVaultsFailureAction("Could not load your vaults. Check your connection and try again."));
         }
     }
 }

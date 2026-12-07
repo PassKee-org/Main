@@ -93,7 +93,15 @@ public partial class Register : BaseReactiveComponent
     {
         try
         {
-            await Js.InvokeVoidAsync("PassKeeInterop.copyToClipboard", SecretKeyDisplay, 60);
+            var copied = await Js.InvokeAsync<bool>("PassKeeInterop.copyToClipboard", SecretKeyDisplay, 60);
+            if (!copied)
+            {
+                _localErrorMessage = "Could not copy automatically. Select the Secret Key above and copy it manually.";
+                StateHasChanged();
+                return;
+            }
+
+            _localErrorMessage = "";
             IsCopied = true;
             StateHasChanged();
             await Task.Delay(2500);
@@ -102,7 +110,8 @@ public partial class Register : BaseReactiveComponent
         }
         catch
         {
-            // Ignore if clipboard access is denied
+            _localErrorMessage = "Could not copy automatically. Select the Secret Key above and copy it manually.";
+            StateHasChanged();
         }
     }
 

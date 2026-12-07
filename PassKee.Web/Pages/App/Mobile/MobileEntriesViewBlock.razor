@@ -19,6 +19,14 @@
             <p class="text-xs text-stone-500 mt-1">Decrypting items</p>
         </div>
     }
+    else if (!string.IsNullOrEmpty(VaultsState.Value.DetailsLoadError))
+    {
+        <VaultLoadErrorBlock
+            Title="Could not load entries"
+            Message="@VaultsState.Value.DetailsLoadError"
+            IsRetrying="@VaultsState.Value.IsLoading"
+            OnRetry="@RetryLoadActiveVaultDetails" />
+    }
     else
     {
         var snapshot = Hierarchy;

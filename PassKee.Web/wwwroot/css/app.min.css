@@ -926,6 +926,9 @@
   .max-w-\[160px\] {
     max-width: 160px;
   }
+  .max-w-\[180px\] {
+    max-width: 180px;
+  }
   .max-w-\[200px\] {
     max-width: 200px;
   }
@@ -2089,6 +2092,9 @@
   .pl-11 {
     padding-left: calc(var(--spacing) * 11);
   }
+  .pl-\[54px\] {
+    padding-left: 54px;
+  }
   .text-center {
     text-align: center;
   }
@@ -2628,6 +2634,11 @@
   .group-open\:text-indigo-600 {
     &:is(:where(.group):is([open], :popover-open, :open) *) {
       color: var(--color-indigo-600);
+    }
+  }
+  .group-focus-within\:opacity-100 {
+    &:is(:where(.group):focus-within *) {
+      opacity: 100%;
     }
   }
   .group-hover\:border-indigo-200\/80 {
@@ -3565,6 +3576,12 @@
       outline-color: var(--color-stone-500);
     }
   }
+  .focus-visible\:outline-none {
+    &:focus-visible {
+      --tw-outline-style: none;
+      outline-style: none;
+    }
+  }
   .active\:scale-95 {
     &:active {
       --tw-scale-x: 95%;
@@ -3956,6 +3973,11 @@
   .sm\:p-12 {
     @media (width >= 40rem) {
       padding: calc(var(--spacing) * 12);
+    }
+  }
+  .sm\:p-16 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 16);
     }
   }
   .sm\:\!px-4 {

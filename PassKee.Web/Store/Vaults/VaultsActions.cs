@@ -8,7 +8,7 @@ namespace PassKee.Web.Store.Vaults;
 
 public record LoadVaultsAction;
 public record LoadVaultsSuccessAction(List<VaultDto> Vaults);
-public record LoadVaultsFailureAction;
+public record LoadVaultsFailureAction(string? ErrorMessage = null);
 
 public record SelectVaultAction(Guid VaultId);
 
@@ -20,7 +20,7 @@ public record LoadVaultDetailsSuccessAction(
     List<DecryptedCredential> Credentials,
     List<DecryptedTag> Tags
 );
-public record LoadVaultDetailsFailureAction;
+public record LoadVaultDetailsFailureAction(string? ErrorMessage = null);
 
 // Tag Actions
 public record CreateTagAction(Guid VaultId, string Name, TaskCompletionSource<DecryptedTag?>? Completion = null);
@@ -77,7 +77,7 @@ public record UpdateCredentialPositionsAction(Guid VaultId, IDictionary<Guid, in
 public record SelectArchiveAction;
 public record LoadArchivedCredentialsAction(Guid VaultId);
 public record LoadArchivedCredentialsSuccessAction(Guid VaultId, List<DecryptedCredential> Credentials);
-public record LoadArchivedCredentialsFailureAction;
+public record LoadArchivedCredentialsFailureAction(string? ErrorMessage = null);
 
 // File upload (independent of credential save: an uploaded file is attached to a credential only when the credential is saved)
 public record FileUploadResult(Guid RequestId, PassKee.Api.Shared.Models.Storage.StoredFileDto? File, string? ErrorMessage)

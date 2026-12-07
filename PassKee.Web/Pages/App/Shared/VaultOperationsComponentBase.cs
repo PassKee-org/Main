@@ -115,6 +115,27 @@ public abstract class VaultOperationsComponentBase : BaseReactiveComponent
         }
     }
 
+    protected void RetryLoadVaults()
+    {
+        Dispatcher.Dispatch(new LoadVaultsAction());
+    }
+
+    protected void RetryLoadActiveVaultDetails()
+    {
+        if (VaultsState.Value.ActiveVaultId is { } vaultId)
+        {
+            Dispatcher.Dispatch(new LoadVaultDetailsAction(vaultId));
+        }
+    }
+
+    protected void RetryLoadArchive()
+    {
+        if (VaultsState.Value.ActiveVaultId is { } vaultId)
+        {
+            Dispatcher.Dispatch(new LoadArchivedCredentialsAction(vaultId));
+        }
+    }
+
     protected async Task OpenCreateVaultModalAsync()
     {
         var result = await ModalService.ShowAsync<CreateVaultModal>();

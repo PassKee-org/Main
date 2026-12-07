@@ -331,4 +331,55 @@ public class VaultsReducersTests
         Assert.Empty(nextState.ArchivedCredentials);
         Assert.Empty(nextState.SearchQuery);
     }
+
+    [Fact]
+    public void ReduceLoadVaultsFailureAction_SetsVaultsLoadErrorAndClearsLoading()
+    {
+        var state = new VaultsState { IsLoading = true };
+
+        var nextState = VaultsReducers.ReduceLoadVaultsFailureAction(state, new LoadVaultsFailureAction("Network down"));
+
+        Assert.False(nextState.IsLoading);
+        Assert.Equal("Network down", nextState.VaultsLoadError);
+
+        var retryState = VaultsReducers.ReduceLoadVaultsAction(nextState, new LoadVaultsAction());
+        Assert.True(retryState.IsLoading);
+        Assert.Null(retryState.VaultsLoadError);
+    }
+
+    [Fact]
+    public void ReduceLoadVaultDetailsFailureAction_SetsDetailsLoadErrorAndClearsOnRetryOrSelect()
+    {
+        var vaultId = Guid.NewGuid();
+        var state = new VaultsState { IsLoading = true, ActiveVaultId = vaultId };
+
+        var failedState = VaultsReducers.ReduceLoadVaultDetailsFailureAction(state, new LoadVaultDetailsFailureAction("Details failed"));
+
+        Assert.False(failedState.IsLoading);
+        Assert.Equal("Details failed", failedState.DetailsLoadError);
+
+        var retryState = VaultsReducers.ReduceLoadVaultDetailsAction(failedState, new LoadVaultDetailsAction(vaultId));
+        Assert.True(retryState.IsLoading);
+        Assert.Null(retryState.DetailsLoadError);
+
+        var switchedState = VaultsReducers.ReduceSelectVaultAction(failedState, new SelectVaultAction(Guid.NewGuid()));
+        Assert.Null(switchedState.DetailsLoadError);
+        Assert.Null(switchedState.ArchiveLoadError);
+    }
+
+    [Fact]
+    public void ReduceLoadArchivedCredentialsFailureAction_SetsArchiveLoadErrorAndClearsOnRetry()
+    {
+        var vaultId = Guid.NewGuid();
+        var state = new VaultsState { IsArchiveLoading = true, ActiveVaultId = vaultId };
+
+        var failedState = VaultsReducers.ReduceLoadArchivedCredentialsFailureAction(state, new LoadArchivedCredentialsFailureAction("Archive failed"));
+
+        Assert.False(failedState.IsArchiveLoading);
+        Assert.Equal("Archive failed", failedState.ArchiveLoadError);
+
+        var retryState = VaultsReducers.ReduceLoadArchivedCredentialsAction(failedState, new LoadArchivedCredentialsAction(vaultId));
+        Assert.True(retryState.IsArchiveLoading);
+        Assert.Null(retryState.ArchiveLoadError);
+    }
 }

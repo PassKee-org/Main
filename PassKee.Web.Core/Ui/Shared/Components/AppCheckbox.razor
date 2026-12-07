@@ -7,6 +7,8 @@
         type="button"
         role="checkbox"
         aria-checked="@(IsIndeterminate ? "mixed" : Value.ToString().ToLowerInvariant())"
+        aria-labelledby="@(HasVisibleLabel ? LabelId : null)"
+        aria-label="@(!HasVisibleLabel ? AriaLabel : null)"
         disabled="@IsDisabled"
         class="@BoxClasses"
         @onclick="HandleToggle"
@@ -47,6 +49,7 @@
     @if (ChildContent != null)
     {
         <span
+            id="@LabelId"
             class="@LabelClasses cursor-pointer select-none text-stone-700 dark:text-stone-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
             @onclick="HandleToggle">
             @ChildContent
@@ -55,6 +58,7 @@
     else if (!string.IsNullOrWhiteSpace(Label))
     {
         <span
+            id="@LabelId"
             class="@LabelClasses cursor-pointer select-none text-stone-700 dark:text-stone-200 @(IsDisabled ? "opacity-50 cursor-not-allowed" : "")"
             @onclick="HandleToggle">
             @Label

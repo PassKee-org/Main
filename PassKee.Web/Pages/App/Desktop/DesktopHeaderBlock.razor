@@ -30,9 +30,10 @@
                     {
                         <button type="button"
                                 @onclick="HandleClearSearch"
-                                class="absolute right-2.5 h-5 w-5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-200/80 flex items-center justify-center transition text-xs"
-                                title="Clear search">
-                            <i class="fa-solid fa-xmark"></i>
+                                class="absolute right-2.5 h-5 w-5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 flex items-center justify-center transition text-xs"
+                                title="Clear search"
+                                aria-label="Clear search">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                         </button>
                     }
                 </div>

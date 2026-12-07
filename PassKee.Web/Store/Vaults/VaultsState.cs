@@ -26,4 +26,8 @@ public record VaultsState
 
     public int PendingFileUploads { get; init; }
     public string SearchQuery { get; init; } = string.Empty;
+
+    public string? VaultsLoadError { get; init; }
+    public string? DetailsLoadError { get; init; }
+    public string? ArchiveLoadError { get; init; }
 }

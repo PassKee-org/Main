@@ -45,6 +45,9 @@ public partial class AppCheckbox : ComponentBase
     public string? Label { get; set; }
 
     [Parameter]
+    public string? AriaLabel { get; set; }
+
+    [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
     [Parameter]
@@ -52,6 +55,9 @@ public partial class AppCheckbox : ComponentBase
 
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    protected readonly string LabelId = $"chk-label-{Guid.NewGuid():N}";
+    protected bool HasVisibleLabel => ChildContent != null || !string.IsNullOrWhiteSpace(Label);
 
     protected async Task HandleToggle()
     {

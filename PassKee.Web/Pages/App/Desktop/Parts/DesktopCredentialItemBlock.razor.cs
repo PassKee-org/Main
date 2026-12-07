@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Fluxor;
 using Microsoft.AspNetCore.Components;
 using PassKee.Web.Models.Vaults;
+using PassKee.Web.Pages.App.Shared;
 using PassKee.Web.Store.Vaults;
 
 namespace PassKee.Web.Pages.App.Desktop.Parts;
@@ -61,6 +62,37 @@ public partial class DesktopCredentialItemBlock : ComponentBase
 
     [Parameter]
     public EventCallback<Guid?> OnSelectDirectory { get; set; }
+
+    [Parameter]
+    public EventCallback<(string Value, string Label)> OnCopyValue { get; set; }
+
+    private (string? Value, string Label) PrimaryCopy =>
+        VaultOperationsComponentBase.GetPrimaryCopyableField(Credential);
+
+    private (string? Value, string Label) SecondaryCopy =>
+        VaultOperationsComponentBase.GetSecondaryCopyableField(Credential);
+
+    private string? PrimaryCopyValue => PrimaryCopy.Value;
+    private string PrimaryCopyLabel => PrimaryCopy.Label;
+
+    private string? SecondaryCopyValue => SecondaryCopy.Value;
+    private string SecondaryCopyLabel => SecondaryCopy.Label;
+
+    private async Task HandleQuickCopyPrimaryAsync()
+    {
+        if (!string.IsNullOrEmpty(PrimaryCopyValue) && OnCopyValue.HasDelegate)
+        {
+            await OnCopyValue.InvokeAsync((PrimaryCopyValue, PrimaryCopyLabel));
+        }
+    }
+
+    private async Task HandleQuickCopySecondaryAsync()
+    {
+        if (!string.IsNullOrEmpty(SecondaryCopyValue) && OnCopyValue.HasDelegate)
+        {
+            await OnCopyValue.InvokeAsync((SecondaryCopyValue, SecondaryCopyLabel));
+        }
+    }
 
     private async Task HandleDirectoryClick()
     {

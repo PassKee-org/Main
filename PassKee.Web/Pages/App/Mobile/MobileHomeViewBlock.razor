@@ -3,6 +3,7 @@
 @using PassKee.Web.Pages.App.Mobile.Parts
 @using PassKee.Web.Constants.Navigation
 @using PassKee.Web.Core.Ui.Shared.Components
+@using PassKee.Web.Core.Ui.Shared.Components.Dropdown
 @using PassKee.Web.Core.Ui.Shared.Components.Enums
 @inherits VaultOperationsComponentBase
 
@@ -19,9 +20,31 @@
                         OnClick="@OpenCreateVaultModalAsync"
                         IsLoading="@VaultsState.Value.IsCreating"
                         Disabled="@VaultsState.Value.IsCreating">
-                        <i class="fa-solid fa-plus mr-1 text-xs text-stone-400"></i>
+                        <i class="fa-solid fa-plus mr-1 text-xs text-stone-400" aria-hidden="true"></i>
                         <span>New Vault</span>
                     </AppButton>
+                    <AppDropdown Alignment="@DropdownAlignment.Right">
+                        <Trigger>
+                            <AppButton
+                                Color="@ComponentColor.Default"
+                                Variant="@ButtonVariant.Light"
+                                Size="@ComponentSize.Small"
+                                Title="Vault actions"
+                                aria-label="Vault actions"
+                                Class="h-8 w-8 min-w-8 p-0 text-stone-400 hover:text-stone-700">
+                                <i class="fa-solid fa-ellipsis-vertical text-xs" aria-hidden="true"></i>
+                            </AppButton>
+                        </Trigger>
+                        <Menu>
+                            <AppDropdownItem
+                                Icon="fa-solid fa-trash text-red-600"
+                                Color="@ComponentColor.Danger"
+                                Text="Delete Vault"
+                                Description="Delete current vault"
+                                Disabled="@(!CanDeleteVault)"
+                                OnClick="@DeleteActiveVaultAsync" />
+                        </Menu>
+                    </AppDropdown>
                 </div>
             </div>
 
@@ -37,7 +60,7 @@
                 IsFullWidth="true"
                 Size="ComponentSize.Small" />
 
-            <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="grid grid-cols-2 gap-2 pt-1">
                 <AppButton
                     Color="@ComponentColor.Default"
                     Variant="@ButtonVariant.Light"
@@ -45,7 +68,7 @@
                     Disabled="@(!CanImportOrExport)"
                     OnClick="@OpenImportModalAsync"
                     Class="w-full justify-center text-xs">
-                    <i class="fa-solid fa-file-import text-stone-400 mr-1.5"></i>
+                    <i class="fa-solid fa-file-import text-stone-400 mr-1.5" aria-hidden="true"></i>
                     <span>Import</span>
                 </AppButton>
                 <AppButton
@@ -55,18 +78,8 @@
                     Disabled="@(!CanImportOrExport)"
                     OnClick="@OpenExportModalAsync"
                     Class="w-full justify-center text-xs">
-                    <i class="fa-solid fa-file-export text-stone-400 mr-1.5"></i>
+                    <i class="fa-solid fa-file-export text-stone-400 mr-1.5" aria-hidden="true"></i>
                     <span>Backup</span>
-                </AppButton>
-                <AppButton
-                    Color="@ComponentColor.Danger"
-                    Variant="@ButtonVariant.Light"
-                    Size="@ComponentSize.Small"
-                    Disabled="@(!CanDeleteVault)"
-                    OnClick="@DeleteActiveVaultAsync"
-                    Class="w-full justify-center text-xs">
-                    <i class="fa-solid fa-trash mr-1.5"></i>
-                    <span>Delete</span>
                 </AppButton>
             </div>
         </AppCardBody>

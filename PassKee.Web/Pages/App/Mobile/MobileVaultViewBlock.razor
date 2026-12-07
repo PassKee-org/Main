@@ -18,6 +18,14 @@
                     Size="@ComponentSize.Large" />
             </div>
         }
+        else if (!string.IsNullOrEmpty(VaultsState.Value.VaultsLoadError) && !VaultsState.Value.Vaults.Any())
+        {
+            <VaultLoadErrorBlock
+                Title="Could not load vaults"
+                Message="@VaultsState.Value.VaultsLoadError"
+                IsRetrying="@VaultsState.Value.IsLoading"
+                OnRetry="@RetryLoadVaults" />
+        }
         else if (!VaultsState.Value.Vaults.Any())
         {
             <VaultWelcomeBlock />

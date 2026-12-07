@@ -19,9 +19,9 @@ public class LoadVaultDetailsEffect : Effect<LoadVaultDetailsAction>
 
     public override async Task HandleAsync(LoadVaultDetailsAction action, IDispatcher dispatcher)
     {
+        var userPrivateKey = _authState.Value.UserPrivateKey;
         try
         {
-            var userPrivateKey = _authState.Value.UserPrivateKey;
             if (userPrivateKey == null)
             {
                 throw new InvalidOperationException("User private key is not loaded in memory.");
@@ -32,7 +32,10 @@ public class LoadVaultDetailsEffect : Effect<LoadVaultDetailsAction>
         }
         catch
         {
-            dispatcher.Dispatch(new LoadVaultDetailsFailureAction());
+            var message = userPrivateKey == null
+                ? "Your session key is unavailable. Lock or sign in again to decrypt this vault."
+                : "Could not load vault items. Check your connection and try again.";
+            dispatcher.Dispatch(new LoadVaultDetailsFailureAction(message));
         }
     }
 }

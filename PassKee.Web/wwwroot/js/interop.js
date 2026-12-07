@@ -201,32 +201,93 @@ window.popupPortal = {
     }
 };
 
-window.passKeeZoomLock = (function () {
-    let isInitialized = false;
+window.passKeeModalA11y = (function () {
+    const activeModals = new WeakMap();
+    const focusableSelector =
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-    const preventGesture = (event) => {
-        event.preventDefault();
+    const getFocusableElements = (container) => {
+        if (!container) return [];
+        return Array.from(container.querySelectorAll(focusableSelector)).filter((el) => {
+            if (el.hasAttribute("disabled") || el.getAttribute("aria-hidden") === "true") {
+                return false;
+            }
+            const style = window.getComputedStyle(el);
+            return style.display !== "none" && style.visibility !== "hidden";
+        });
     };
 
-    const preventMultiTouchMove = (event) => {
-        if (event.touches && event.touches.length > 1) {
-            event.preventDefault();
+    const activate = (rootEl, dotNetHelper, closeOnEscape) => {
+        if (!rootEl) return;
+        deactivate(rootEl);
+
+        const previousFocus = document.activeElement;
+        const card = rootEl.querySelector(".app-modal-card") || rootEl;
+
+        requestAnimationFrame(() => {
+            if (!rootEl.isConnected) return;
+            const autoFocusTarget = card.querySelector("[autofocus]");
+            const focusables = getFocusableElements(card);
+            const initialTarget = autoFocusTarget || focusables[0] || card;
+            if (initialTarget && typeof initialTarget.focus === "function") {
+                initialTarget.focus({ preventScroll: true });
+            }
+        });
+
+        const onKeyDown = (event) => {
+            const roots = document.querySelectorAll(".app-modal-root");
+            if (roots.length === 0 || roots[roots.length - 1] !== rootEl) {
+                return;
+            }
+
+            if (event.key === "Escape" && closeOnEscape) {
+                event.preventDefault();
+                if (dotNetHelper) {
+                    dotNetHelper.invokeMethodAsync("HandleEscapeFromJs").catch(() => {});
+                }
+                return;
+            }
+
+            if (event.key === "Tab") {
+                const focusables = getFocusableElements(card);
+                if (focusables.length === 0) {
+                    event.preventDefault();
+                    card.focus({ preventScroll: true });
+                    return;
+                }
+
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                const active = document.activeElement;
+
+                if (event.shiftKey) {
+                    if (active === first || !card.contains(active)) {
+                        event.preventDefault();
+                        last.focus();
+                    }
+                } else if (active === last || !card.contains(active)) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        };
+
+        document.addEventListener("keydown", onKeyDown, true);
+        activeModals.set(rootEl, { previousFocus, onKeyDown });
+    };
+
+    const deactivate = (rootEl) => {
+        if (!rootEl) return;
+        const entry = activeModals.get(rootEl);
+        if (!entry) return;
+
+        document.removeEventListener("keydown", entry.onKeyDown, true);
+        activeModals.delete(rootEl);
+
+        if (entry.previousFocus && typeof entry.previousFocus.focus === "function" && entry.previousFocus.isConnected) {
+            entry.previousFocus.focus({ preventScroll: true });
         }
     };
 
-    const init = () => {
-        if (isInitialized || !document.documentElement.classList.contains("pk-app-shell")) {
-            return;
-        }
-
-        isInitialized = true;
-        document.addEventListener("gesturestart", preventGesture, { passive: false });
-        document.addEventListener("gesturechange", preventGesture, { passive: false });
-        document.addEventListener("gestureend", preventGesture, { passive: false });
-        document.addEventListener("touchmove", preventMultiTouchMove, { passive: false });
-    };
-
-    init();
-
-    return { init };
+    return { activate, deactivate };
 })();

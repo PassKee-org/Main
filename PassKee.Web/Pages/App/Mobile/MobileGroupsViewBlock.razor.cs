@@ -34,7 +34,7 @@ public partial class MobileGroupsViewBlock : VaultOperationsComponentBase
         }
     }
 
-    private IReadOnlyList<DecryptedCredential> DisplayedCredentials
+    private IList<DecryptedCredential> DisplayedCredentials
     {
         get
         {
@@ -56,7 +56,8 @@ public partial class MobileGroupsViewBlock : VaultOperationsComponentBase
                 baseList = snapshot.GetDirectoryCredentials(VaultsState.Value.SelectedDirectoryId);
             }
 
-            return VaultHierarchySnapshot.ApplySort(baseList, UiState.Value.SortOrder);
+            var sorted = VaultHierarchySnapshot.ApplySort(baseList, UiState.Value.SortOrder);
+            return sorted as IList<DecryptedCredential> ?? sorted.ToList();
         }
     }
 

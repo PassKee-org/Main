@@ -268,9 +268,10 @@
                            class="w-full bg-stone-100 focus:bg-white border border-stone-200/80 focus:border-indigo-500 rounded-md pl-9 pr-8 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 transition" />
                     <button type="button"
                             @onclick="CloseAndClearSearch"
-                            class="absolute right-2.5 h-6 w-6 rounded-full text-stone-400 hover:text-stone-700 flex items-center justify-center transition text-xs"
-                            title="Close search">
-                        <i class="fa-solid fa-xmark"></i>
+                            class="absolute right-2.5 h-6 w-6 rounded-full text-stone-400 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 flex items-center justify-center transition text-xs"
+                            title="Close search"
+                            aria-label="Close search">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -287,8 +288,9 @@
                     Radius="@ButtonRadius.Medium"
                     Size="@ComponentSize.Small"
                     OnClick="@LockVaultAsync"
-                    Title="Lock vault">
-                    <i class="fa-solid fa-lock"></i>
+                    Title="Lock vault"
+                    aria-label="Lock vault">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
                 </AppButton>
                 <AppButton
                     Color="@ComponentColor.Default"
@@ -296,8 +298,9 @@
                     Radius="@ButtonRadius.Medium"
                     Size="@ComponentSize.Small"
                     OnClick="@LogoutAsync"
-                    Title="Log out">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Title="Log out"
+                    aria-label="Log out">
+                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
                 </AppButton>
             </div>
         </div>

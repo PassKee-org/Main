@@ -10,15 +10,19 @@ public static class VaultsReducers
 {
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultsAction(VaultsState state, LoadVaultsAction action)
-        => state with { IsLoading = true };
+        => state with { IsLoading = true, VaultsLoadError = null };
 
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultsSuccessAction(VaultsState state, LoadVaultsSuccessAction action)
-        => state with { IsLoading = false, Vaults = action.Vaults };
+        => state with { IsLoading = false, Vaults = action.Vaults, VaultsLoadError = null };
 
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultsFailureAction(VaultsState state, LoadVaultsFailureAction action)
-        => state with { IsLoading = false };
+        => state with
+        {
+            IsLoading = false,
+            VaultsLoadError = action.ErrorMessage ?? "Could not load your vaults. Check your connection and try again."
+        };
 
     [ReducerMethod]
     public static VaultsState ReduceUploadVaultFileAction(VaultsState state, UploadVaultFileAction action)
@@ -35,7 +39,17 @@ public static class VaultsReducers
         {
             System.Security.Cryptography.CryptographicOperations.ZeroMemory(state.ActiveVaultKey);
         }
-        return state with { ActiveVaultId = action.VaultId, ActiveVaultKey = state.ActiveVaultId == action.VaultId ? state.ActiveVaultKey : null, SelectedDirectoryId = null, IsArchiveSelected = false, SearchQuery = string.Empty, ArchivedCredentials = [] };
+        return state with
+        {
+            ActiveVaultId = action.VaultId,
+            ActiveVaultKey = state.ActiveVaultId == action.VaultId ? state.ActiveVaultKey : null,
+            SelectedDirectoryId = null,
+            IsArchiveSelected = false,
+            SearchQuery = string.Empty,
+            ArchivedCredentials = [],
+            DetailsLoadError = null,
+            ArchiveLoadError = null
+        };
     }
 
     [ReducerMethod]
@@ -48,19 +62,24 @@ public static class VaultsReducers
 
     [ReducerMethod]
     public static VaultsState ReduceLoadArchivedCredentialsAction(VaultsState state, LoadArchivedCredentialsAction action)
-        => state with { IsArchiveLoading = true };
+        => state with { IsArchiveLoading = true, ArchiveLoadError = null };
 
     [ReducerMethod]
     public static VaultsState ReduceLoadArchivedCredentialsSuccessAction(VaultsState state, LoadArchivedCredentialsSuccessAction action)
         => state.ActiveVaultId != action.VaultId ? state : state with
         {
             IsArchiveLoading = false,
-            ArchivedCredentials = action.Credentials
+            ArchivedCredentials = action.Credentials,
+            ArchiveLoadError = null
         };
 
     [ReducerMethod]
     public static VaultsState ReduceLoadArchivedCredentialsFailureAction(VaultsState state, LoadArchivedCredentialsFailureAction action)
-        => state with { IsArchiveLoading = false };
+        => state with
+        {
+            IsArchiveLoading = false,
+            ArchiveLoadError = action.ErrorMessage ?? "Could not load archived items. Check your connection and try again."
+        };
 
     [ReducerMethod]
     public static VaultsState ReduceDeleteDirectoryAction(VaultsState state, DeleteDirectoryAction action)
@@ -251,17 +270,18 @@ public static class VaultsReducers
 
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultDetailsAction(VaultsState state, LoadVaultDetailsAction action)
-        => state with { IsLoading = true };
+        => state with { IsLoading = true, DetailsLoadError = null };
 
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultDetailsSuccessAction(VaultsState state, LoadVaultDetailsSuccessAction action)
         => state.ActiveVaultId != action.VaultId ? state : state with {
-            IsLoading = false, 
+            IsLoading = false,
             ActiveVaultId = action.VaultId,
             ActiveVaultKey = action.ActiveVaultKey,
-            Directories = action.Directories, 
+            Directories = action.Directories,
             Credentials = action.Credentials,
             Tags = action.Tags,
+            DetailsLoadError = null,
             SelectedDirectoryId = state.SelectedDirectoryId.HasValue && action.Directories.Any(d => d.Id == state.SelectedDirectoryId.Value)
                 ? state.SelectedDirectoryId
                 : null
@@ -285,7 +305,11 @@ public static class VaultsReducers
 
     [ReducerMethod]
     public static VaultsState ReduceLoadVaultDetailsFailureAction(VaultsState state, LoadVaultDetailsFailureAction action)
-        => state with { IsLoading = false };
+        => state with
+        {
+            IsLoading = false,
+            DetailsLoadError = action.ErrorMessage ?? "Could not load vault items. Check your connection and try again."
+        };
 
     [ReducerMethod]
     public static VaultsState ReduceCreateVaultAction(VaultsState state, CreateVaultAction action)

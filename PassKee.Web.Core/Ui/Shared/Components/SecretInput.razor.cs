@@ -96,6 +96,13 @@ public partial class SecretInput : ComponentBase
     [Parameter]
     public RenderFragment? EndContent { get; set; }
 
+    private readonly string _inputId = $"secret-{Guid.NewGuid():N}";
+    private string _errorId => $"{_inputId}-error";
+    private bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
+    private string VisibilityToggleLabel => _isMasked
+        ? $"Show {Label ?? "secret"}"
+        : $"Hide {Label ?? "secret"}";
+
     private bool _isMasked = true;
     private bool _isCopied;
     private bool _isInitialized;
