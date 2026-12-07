@@ -133,7 +133,7 @@
             }
 
             if (strengthText) {
-                strengthText.textContent = label + " • " + entropy + " bits of entropy";
+                strengthText.textContent = label + " • " + length + " characters";
             }
             if (crackInline) {
                 crackInline.textContent = "Crack time: " + formatCrackTime(entropy);
