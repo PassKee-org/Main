@@ -39,6 +39,10 @@
 {
     <StaticServerRoutes />
     <script src="js/landing.js" defer></script>
+    @if (IsPasswordGeneratorPage)
+    {
+        <script src="js/password-generator.js" defer></script>
+    }
 }
 else
 {

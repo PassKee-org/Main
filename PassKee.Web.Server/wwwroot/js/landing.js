@@ -34,140 +34,6 @@
         });
     }
 
-    function initPasswordGenerator() {
-        var root = document.querySelector("[data-password-generator]");
-        if (!root) return;
-
-        var outputEl = root.querySelector("[data-pw-output]");
-        var lengthInput = root.querySelector("[data-pw-length]");
-        var lengthValEl = root.querySelector("[data-pw-length-value]");
-        var upperInput = root.querySelector("[data-pw-upper]");
-        var lowerInput = root.querySelector("[data-pw-lower]");
-        var digitsInput = root.querySelector("[data-pw-digits]");
-        var symbolsInput = root.querySelector("[data-pw-symbols]");
-        var regenBtn = root.querySelector("[data-pw-regenerate]");
-        var copyBtn = root.querySelector("[data-pw-copy]");
-        var copyLabel = root.querySelector("[data-pw-copy-label]");
-        var strengthText = root.querySelector("[data-pw-strength-text]");
-        var crackInline = root.querySelector("[data-pw-crack-inline]");
-        var meter = root.querySelector("[data-pw-meter]");
-
-        var CHARSETS = {
-            upper: "ABCDEFGHJKLMNPQRSTUVWXYZ",
-            lower: "abcdefghijkmnopqrstuvwxyz",
-            digits: "23456789",
-            symbols: "!@#$%^&*()-_=+?"
-        };
-
-        function randomIndex(max) {
-            var arr = new Uint32Array(1);
-            window.crypto.getRandomValues(arr);
-            return arr[0] % max;
-        }
-
-        function formatCrackTime(bits) {
-            if (bits < 45) return "Minutes to hours";
-            if (bits < 65) return "Several years";
-            if (bits < 85) return "Millions of years";
-            return "> 500 billion years";
-        }
-
-        function generatePassword() {
-            var length = parseInt(lengthInput.value, 10) || 20;
-            if (lengthValEl) lengthValEl.textContent = String(length);
-
-            var pool = "";
-            var requiredChars = [];
-
-            if (upperInput && upperInput.checked) {
-                pool += CHARSETS.upper;
-                requiredChars.push(CHARSETS.upper[randomIndex(CHARSETS.upper.length)]);
-            }
-            if (lowerInput && lowerInput.checked) {
-                pool += CHARSETS.lower;
-                requiredChars.push(CHARSETS.lower[randomIndex(CHARSETS.lower.length)]);
-            }
-            if (digitsInput && digitsInput.checked) {
-                pool += CHARSETS.digits;
-                requiredChars.push(CHARSETS.digits[randomIndex(CHARSETS.digits.length)]);
-            }
-            if (symbolsInput && symbolsInput.checked) {
-                pool += CHARSETS.symbols;
-                requiredChars.push(CHARSETS.symbols[randomIndex(CHARSETS.symbols.length)]);
-            }
-
-            if (!pool) {
-                if (lowerInput) lowerInput.checked = true;
-                pool = CHARSETS.lower;
-                requiredChars.push(CHARSETS.lower[randomIndex(CHARSETS.lower.length)]);
-            }
-
-            var chars = requiredChars.slice();
-            while (chars.length < length) {
-                chars.push(pool[randomIndex(pool.length)]);
-            }
-
-            for (var i = chars.length - 1; i > 0; i--) {
-                var j = randomIndex(i + 1);
-                var tmp = chars[i];
-                chars[i] = chars[j];
-                chars[j] = tmp;
-            }
-
-            var password = chars.join("");
-            if (outputEl) outputEl.textContent = password;
-
-            var entropy = Math.round(length * Math.log2(pool.length));
-            var label = "Very strong";
-            var widthPct = "100%";
-            var colorClass = "bg-emerald-500";
-
-            if (entropy < 60) {
-                label = "Moderate";
-                widthPct = "45%";
-                colorClass = "bg-amber-500";
-            } else if (entropy < 90) {
-                label = "Strong";
-                widthPct = "78%";
-                colorClass = "bg-indigo-600";
-            }
-
-            if (strengthText) {
-                strengthText.textContent = label + " • " + length + " characters";
-            }
-            if (crackInline) {
-                crackInline.textContent = "Crack time: " + formatCrackTime(entropy);
-            }
-            if (meter) {
-                meter.style.width = widthPct;
-                meter.className = "h-full rounded-full transition-all duration-300 " + colorClass;
-            }
-        }
-
-        if (lengthInput) lengthInput.addEventListener("input", generatePassword);
-        [upperInput, lowerInput, digitsInput, symbolsInput].forEach(function (el) {
-            if (el) el.addEventListener("change", generatePassword);
-        });
-        if (regenBtn) regenBtn.addEventListener("click", generatePassword);
-
-        if (copyBtn && outputEl) {
-            copyBtn.addEventListener("click", function () {
-                var text = outputEl.textContent || "";
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(function () {
-                        if (copyLabel) {
-                            var prev = copyLabel.textContent;
-                            copyLabel.textContent = "Copied!";
-                            setTimeout(function () {
-                                copyLabel.textContent = prev;
-                            }, 1800);
-                        }
-                    });
-                }
-            });
-        }
-    }
-
     function initHelpSearch() {
         var container = document.querySelector("[data-faq-container]");
         if (!container) return;
@@ -314,13 +180,11 @@
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", function () {
             initVaultPreview();
-            initPasswordGenerator();
             initHelpSearch();
             initSecretKeyCopyDemo();
         });
     } else {
         initVaultPreview();
-        initPasswordGenerator();
         initHelpSearch();
         initSecretKeyCopyDemo();
     }

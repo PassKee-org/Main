@@ -31,6 +31,7 @@
 @source "../../PassKee.Web.Core/Shared/**/*.cs";
 @source "../../PassKee.Web.Server/Components/**/*.razor";
 @source "../../PassKee.Web.Server/Components/**/*.cs";
+@source "../../PassKee.Web.Server/wwwroot/js/**/*.js";
 
 @keyframes shimmer {
     0% {
