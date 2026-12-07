@@ -1,5 +1,6 @@
 using Blazored.LocalStorage;
 using PassKee.Web.Server.Components;
+using PassKee.Web.Server.Seo;
 using PassKee.Web.Services.Http;
 using PassKee.Web.Services.Http.Client;
 
@@ -46,6 +47,10 @@ app.Use(async (context, next) =>
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
     context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    if (!SearchIndexingPolicy.IsIndexable(context.Request, app.Environment))
+    {
+        context.Response.Headers["X-Robots-Tag"] = SearchIndexingPolicy.BlockedRobotsHeader;
+    }
     await next();
 });
 
@@ -64,9 +69,17 @@ app.MapStaticAssets();
 
 app.MapGet("/robots.txt", (HttpContext httpContext) =>
 {
-    var baseUrl = httpContext.Request.Host.HasValue
-        ? $"{httpContext.Request.Scheme}://{httpContext.Request.Host.Value}"
-        : "https://passkee.org";
+    httpContext.Response.Headers["Vary"] = "Host";
+
+    if (!SearchIndexingPolicy.IsIndexable(httpContext.Request, app.Environment))
+    {
+        return Results.Text(
+            """
+            User-agent: *
+            Disallow: /
+            """,
+            "text/plain; charset=utf-8");
+    }
 
     var content = $"""
         User-agent: *
@@ -80,7 +93,7 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Disallow: /Error
         Disallow: /not-found
 
-        Sitemap: {baseUrl}/sitemap.xml
+        Sitemap: {SearchIndexingPolicy.CanonicalBaseUrl}/sitemap.xml
         """;
 
     return Results.Text(content, "text/plain; charset=utf-8");
@@ -88,9 +101,14 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
 
 app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
 {
-    var baseUrl = httpContext.Request.Host.HasValue
-        ? $"{httpContext.Request.Scheme}://{httpContext.Request.Host.Value}"
-        : "https://passkee.org";
+    httpContext.Response.Headers["Vary"] = "Host";
+
+    if (!SearchIndexingPolicy.IsIndexable(httpContext.Request, app.Environment))
+    {
+        return Results.NotFound();
+    }
+
+    const string baseUrl = SearchIndexingPolicy.CanonicalBaseUrl;
 
     var xml = $"""
         <?xml version="1.0" encoding="UTF-8"?>
