@@ -1,0 +1,31 @@
+@page "/features/import-from-chrome"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+
+<PageTitle>Export and import passwords from Google Chrome | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Move your saved passwords out of Google Chrome into a free, encrypted PassKee vault. Export your Chrome CSV, import it locally in your browser, and keep your logins synced across devices." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Export and import passwords from Google Chrome | PassKee" />
+    <meta property="og:description" content="Move your saved passwords out of Google Chrome into a free, encrypted PassKee vault. Export your Chrome CSV, import it locally in your browser, and keep your logins synced across devices." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Export and import passwords from Google Chrome | PassKee" />
+    <meta name="twitter:description" content="Move your saved passwords out of Google Chrome into a free, encrypted PassKee vault. Export your Chrome CSV, import it locally in your browser, and keep your logins synced across devices." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<ImportFromChromeHeroBlock />
+<ImportFromChromeWhyMoveBlock />
+<ImportFromChromeHowItWorksBlock />
+<ImportFromChromePrivacyBlock />
+<ImportFromChromePortabilityBlock />
+<ImportFromChromeFaqBlock />
+<ImportFromChromeCtaBlock />

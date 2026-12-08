@@ -1,0 +1,27 @@
+<section aria-labelledby="chrome-privacy-heading" class="border-b border-stone-200/90 bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-10 shadow-xs">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Privacy and cleanup
+            </p>
+            <h2 id="chrome-privacy-heading" class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+                Clean up after you import
+            </h2>
+
+            <p class="mt-5 text-base leading-relaxed text-stone-600">
+                PassKee reads your <span class="font-mono text-[0.95em] text-stone-800">.csv</span> file in your browser's local memory and never sends unencrypted passwords to our servers. Your browser encrypts each login with your vault key before uploading it, then clears the temporary file data from memory once the import finishes or stops.
+            </p>
+
+            <div class="mt-5 rounded-lg border border-amber-200/90 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-900">
+                Chrome writes exported passwords in plain text, so anyone with access to the file can read them. As soon as your import finishes, permanently delete the <span class="font-mono">.csv</span> file from your Downloads folder and empty the trash or recycle bin.
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-stone-200/80">
+                <a href="/security" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">
+                    <span>Security overview</span>
+                    <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

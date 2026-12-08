@@ -16,6 +16,7 @@ public partial class App
         "/password-generator",
         "/features/encrypted-sharing",
         "/features/import-from-keepass",
+        "/features/import-from-chrome",
         "/not-found",
         "/Error"
     };
