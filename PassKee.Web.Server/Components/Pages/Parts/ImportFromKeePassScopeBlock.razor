@@ -1,0 +1,70 @@
+<section aria-labelledby="keepass-scope-heading" class="border-b border-stone-200/90 bg-stone-100/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Compatibility
+            </p>
+            <h2 id="keepass-scope-heading" class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+                What gets imported and current limits
+            </h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs">
+                <h3 class="text-base font-bold text-stone-900">
+                    What transfers over
+                </h3>
+                <ul class="mt-4 space-y-3 text-sm leading-relaxed text-stone-600">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Nested groups and directories (your KeePass Recycle Bin is skipped automatically).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Login titles, usernames, passwords, website URLs, and notes.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Custom string fields, keeping protected fields masked as passwords.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Entry tags, reusing matching tags already in your vault.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>File attachments up to <span class="font-mono text-xs text-stone-800">20 MB</span> each.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Optional import into a specific destination directory, with a <strong>Stop import</strong> button that keeps anything already saved.</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs">
+                <h3 class="text-base font-bold text-stone-900">
+                    Supported formats and current limits
+                </h3>
+                <ul class="mt-4 space-y-3 text-sm leading-relaxed text-stone-600">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span><span class="font-mono text-xs text-stone-800">KDBX 3</span> and <span class="font-mono text-xs text-stone-800">KDBX 4</span> databases up to <span class="font-mono text-xs text-stone-800">100 MB</span>.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Database password authentication only. Key files, YubiKey challenge-response, and Windows user accounts are not supported yet; export a temporary password-protected <span class="font-mono text-xs text-stone-800">.kdbx</span> copy if needed.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span><span class="font-mono text-xs text-stone-800">CSV</span> and <span class="font-mono text-xs text-stone-800">XML</span> exports are not supported; import your <span class="font-mono text-xs text-stone-800">.kdbx</span> file directly.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info mt-1 text-xs text-stone-400 shrink-0" aria-hidden="true"></i>
+                        <span>Export your vault back to an encrypted <span class="font-mono text-xs text-stone-800">KDBX 4</span> file anytime from <strong>Vault actions</strong> &gt; <strong>Backup</strong> (archived items are placed in an <span class="font-mono text-xs text-stone-800">Archive</span> folder).</span>
+                    </li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>

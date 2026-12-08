@@ -10,10 +10,10 @@
 
             <div class="mt-5 space-y-4 text-base leading-relaxed text-stone-600">
                 <p>
-                    Before anything leaves your browser, PassKee locks the shared item right on your device. Any files attached to that item stay in your vault and are left out of the shared copy.
+                    Before anything leaves your browser, PassKee encrypts the shared item on your device. Attached files stay in your vault and are not included in the link.
                 </p>
                 <p>
-                    The unlock key lives inside the link itself and is never sent to our servers. We only store scrambled data until the timer runs out or until someone opens a one-time link, and then that stored copy is removed.
+                    The decryption key stays in the URL fragment (after <span class="font-mono text-stone-800">#</span>), which browsers never send to our servers. We store only the encrypted copy until the timer runs out or someone opens a one-time link, then we delete it.
                 </p>
             </div>
 

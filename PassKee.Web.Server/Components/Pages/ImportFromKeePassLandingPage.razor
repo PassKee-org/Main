@@ -1,0 +1,31 @@
+@page "/features/import-from-keepass"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+
+<PageTitle>Import from KeePass (.kdbx) to a cloud vault | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Move your KeePass or KeePassXC .kdbx database to PassKee in a few clicks. Decrypted locally in your browser, synced across devices, and exportable back to .kdbx anytime. Free to use." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Import from KeePass (.kdbx) to a cloud vault | PassKee" />
+    <meta property="og:description" content="Move your KeePass or KeePassXC .kdbx database to PassKee in a few clicks. Decrypted locally in your browser, synced across devices, and exportable back to .kdbx anytime. Free to use." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Import from KeePass (.kdbx) to a cloud vault | PassKee" />
+    <meta name="twitter:description" content="Move your KeePass or KeePassXC .kdbx database to PassKee in a few clicks. Decrypted locally in your browser, synced across devices, and exportable back to .kdbx anytime. Free to use." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<ImportFromKeePassHeroBlock />
+<ImportFromKeePassWhyMoveBlock />
+<ImportFromKeePassHowItWorksBlock />
+<ImportFromKeePassPrivacyBlock />
+<ImportFromKeePassScopeBlock />
+<ImportFromKeePassFaqBlock />
+<ImportFromKeePassCtaBlock />
