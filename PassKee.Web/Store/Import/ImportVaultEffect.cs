@@ -5,7 +5,7 @@ using PassKee.Web.Store.Vaults;
 
 namespace PassKee.Web.Store.Import;
 
-public sealed class ImportVaultEffect(IVaultImportService service, VaultImportSession session, IState<VaultsState> vaults, IState<AuthState> auth) : Effect<StartImportAction>
+public sealed class ImportVaultEffect(IVaultImportService service, IEnumerable<IVaultImportProvider> providers, VaultImportSession session, IState<VaultsState> vaults, IState<AuthState> auth) : Effect<StartImportAction>
 {
     public override async Task HandleAsync(StartImportAction action, IDispatcher dispatcher)
     {
@@ -32,13 +32,18 @@ public sealed class ImportVaultEffect(IVaultImportService service, VaultImportSe
         {
             error = exception.Message;
         }
+        catch (VaultImportFormatException exception)
+        {
+            error = exception.Message;
+        }
         catch (OperationCanceledException)
         {
             result = new VaultImportResult { Cancelled = true };
         }
         catch
         {
-            error = "Could not open the database. Check the password and file integrity. Databases requiring a key file are not supported.";
+            var provider = providers.FirstOrDefault(p => p.Type == request.ProviderType);
+            error = provider?.ReadErrorMessage ?? "Could not import the file.";
         }
         finally
         {

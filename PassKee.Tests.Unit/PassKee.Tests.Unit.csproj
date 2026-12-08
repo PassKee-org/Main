@@ -42,6 +42,7 @@
 
     <ItemGroup>
         <None Update="Fixtures\*.kdbx" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Fixtures\*.csv" CopyToOutputDirectory="PreserveNewest" />
         <None Update="appsettings.Testing.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
