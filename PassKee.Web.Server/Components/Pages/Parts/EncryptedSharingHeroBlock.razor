@@ -1,0 +1,117 @@
+<section aria-labelledby="encrypted-sharing-hero-heading" class="border-b border-stone-200/90 bg-stone-100/80 py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-6 space-y-5">
+                <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                    Encrypted sharing
+                </p>
+
+                <h1 id="encrypted-sharing-hero-heading" class="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl leading-[1.12]">
+                    Share a password without leaving it in chat history
+                </h1>
+
+                <p class="text-base sm:text-lg leading-relaxed text-stone-600">
+                    Send any login or private note from your PassKee vault as a private link. Pick when it expires, turn on one-time view if you want it to vanish after a single open, and send it anywhere. The person opening it does not need a PassKee account.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                    <a href="/registration" class="inline-flex items-center justify-center gap-2 rounded-md bg-stone-900 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-xs hover:bg-stone-800 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
+                        <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i>
+                        <span>Create a free vault</span>
+                    </a>
+                    <a href="/security" class="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">
+                        <span>Read how encryption works</span>
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="rounded-lg border border-stone-200/90 bg-white shadow-xs overflow-hidden" data-share-preview>
+                    <div class="border-b border-stone-200/80 px-5 py-4 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-stone-200 bg-stone-50 text-stone-600">
+                                <i class="fa-solid fa-link text-xs" aria-hidden="true"></i>
+                            </span>
+                            <span class="text-sm font-bold text-stone-900 truncate">Share a link to this item</span>
+                        </div>
+                        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400 shrink-0">Preview</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div class="flex items-center gap-3.5 rounded-lg border border-stone-200/90 bg-stone-50 p-3.5">
+                            <div class="h-11 w-11 rounded-md border border-stone-200 bg-white text-stone-600 flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-semibold text-sm sm:text-base text-stone-900 truncate">Home Wi-Fi</p>
+                                <p class="text-xs text-stone-500 truncate mt-0.5">Guest network login</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="share-preview-expiry" class="block text-xs font-semibold text-stone-700 mb-1.5">
+                                    Link expires after
+                                </label>
+                                <select id="share-preview-expiry"
+                                        data-share-expiry
+                                        class="w-full rounded-md border border-stone-200/90 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
+                                    <option value="3600">1 hour</option>
+                                    <option value="86400">1 day</option>
+                                    <option value="604800" selected>7 days</option>
+                                    <option value="2592000">30 days</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="share-preview-audience" class="block text-xs font-semibold text-stone-700 mb-1.5">
+                                    Available to
+                                </label>
+                                <select id="share-preview-audience"
+                                        class="w-full rounded-md border border-stone-200/90 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15">
+                                    <option value="anyone" selected>Anyone with the link</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="share-preview-once" class="inline-flex items-center gap-2.5 text-sm text-stone-700 cursor-pointer select-none">
+                                <input id="share-preview-once"
+                                       type="checkbox"
+                                       data-share-once
+                                       class="h-4 w-4 rounded border-stone-300 text-indigo-600 focus:ring-indigo-500/15" />
+                                <span>Can be viewed only once</span>
+                            </label>
+                        </div>
+
+                        <div class="rounded-md border border-stone-200/90 bg-stone-50 px-3.5 py-2.5 text-xs text-stone-600 flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-info text-stone-400 text-sm mt-0.5 shrink-0" aria-hidden="true"></i>
+                            <span class="leading-relaxed">Files attached to this item will not be shared.</span>
+                        </div>
+
+                        <div class="hidden space-y-1.5" data-share-output>
+                            <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                                Sample link preview
+                            </p>
+                            <div class="rounded-md border border-stone-200/90 bg-stone-50 px-3 py-2 font-mono text-xs text-stone-700 truncate select-all">
+                                https://passkee.org/share/sample-item-preview#example-unlock-key
+                            </div>
+                            <p class="text-xs text-stone-500" data-share-summary aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-stone-200/80 bg-stone-50/70 px-5 py-3.5 flex items-center justify-between gap-3">
+                        <span class="font-mono text-[11px] text-stone-400">Interactive preview</span>
+                        <button type="button"
+                                data-share-copy
+                                class="inline-flex items-center gap-2 rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-stone-800 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/15 cursor-pointer">
+                            <i class="fa-solid fa-link text-xs" data-share-copy-icon aria-hidden="true"></i>
+                            <span data-share-copy-label>Copy link</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

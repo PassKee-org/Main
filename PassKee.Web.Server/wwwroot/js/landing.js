@@ -177,13 +177,149 @@
         });
     }
 
+    function initNavDropdowns() {
+        var dropdowns = document.querySelectorAll("[data-nav-dropdown]");
+        if (!dropdowns.length) return;
+
+        var supportsHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
+        dropdowns.forEach(function (container) {
+            var trigger = container.querySelector("[data-nav-dropdown-trigger]");
+            var panel = container.querySelector("[data-nav-dropdown-panel]");
+            var chevron = container.querySelector("[data-nav-dropdown-chevron]");
+            if (!trigger || !panel) return;
+
+            var isOpen = false;
+            var openedByHover = false;
+
+            function setOpen(nextOpen, byHover) {
+                isOpen = nextOpen;
+                openedByHover = nextOpen && Boolean(byHover);
+                trigger.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+                if (nextOpen) {
+                    panel.classList.remove("hidden");
+                    if (chevron) chevron.classList.add("rotate-180");
+                } else {
+                    panel.classList.add("hidden");
+                    if (chevron) chevron.classList.remove("rotate-180");
+                }
+            }
+
+            trigger.addEventListener("click", function () {
+                if (isOpen && openedByHover) {
+                    openedByHover = false;
+                    return;
+                }
+                setOpen(!isOpen, false);
+            });
+
+            if (supportsHover) {
+                container.addEventListener("pointerenter", function (e) {
+                    if (e.pointerType === "touch") return;
+                    if (!isOpen) {
+                        setOpen(true, true);
+                    }
+                });
+
+                container.addEventListener("pointerleave", function (e) {
+                    if (e.pointerType === "touch") return;
+                    if (isOpen && openedByHover) {
+                        setOpen(false, false);
+                    }
+                });
+            }
+
+            container.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && isOpen) {
+                    e.preventDefault();
+                    setOpen(false, false);
+                    trigger.focus();
+                }
+            });
+
+            container.addEventListener("focusout", function (e) {
+                if (isOpen && e.relatedTarget && !container.contains(e.relatedTarget)) {
+                    setOpen(false, false);
+                }
+            });
+
+            document.addEventListener("click", function (e) {
+                if (isOpen && !container.contains(e.target)) {
+                    setOpen(false, false);
+                }
+            });
+        });
+    }
+
+    function initSharePreview() {
+        var root = document.querySelector("[data-share-preview]");
+        if (!root) return;
+
+        var expirySelect = root.querySelector("[data-share-expiry]");
+        var onceCheckbox = root.querySelector("[data-share-once]");
+        var copyBtn = root.querySelector("[data-share-copy]");
+        var copyLabel = root.querySelector("[data-share-copy-label]");
+        var copyIcon = root.querySelector("[data-share-copy-icon]");
+        var outputBox = root.querySelector("[data-share-output]");
+        var summaryEl = root.querySelector("[data-share-summary]");
+        if (!expirySelect || !onceCheckbox || !copyBtn) return;
+
+        var sampleUrl = "https://passkee.org/share/sample-item-preview#example-unlock-key";
+        var resetTimer = null;
+
+        function getSummaryText() {
+            var selectedOption = expirySelect.options[expirySelect.selectedIndex];
+            var expiryText = selectedOption ? selectedOption.text : "7 days";
+            var viewText = onceCheckbox.checked ? ", single view enabled" : "";
+            return "Preview only: expires after " + expiryText + viewText + ". Create a free vault to generate real links.";
+        }
+
+        function resetCopyButton() {
+            if (resetTimer) {
+                clearTimeout(resetTimer);
+                resetTimer = null;
+            }
+            if (copyLabel) copyLabel.textContent = "Copy link";
+            if (copyIcon) copyIcon.className = "fa-solid fa-link text-xs";
+        }
+
+        function refreshSummaryIfVisible() {
+            if (outputBox && !outputBox.classList.contains("hidden") && summaryEl) {
+                summaryEl.textContent = getSummaryText();
+            }
+            resetCopyButton();
+        }
+
+        expirySelect.addEventListener("change", refreshSummaryIfVisible);
+        onceCheckbox.addEventListener("change", refreshSummaryIfVisible);
+
+        copyBtn.addEventListener("click", function () {
+            if (outputBox) outputBox.classList.remove("hidden");
+            if (summaryEl) summaryEl.textContent = getSummaryText();
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(sampleUrl).catch(function () {});
+            }
+
+            if (copyLabel) copyLabel.textContent = "Sample link copied";
+            if (copyIcon) copyIcon.className = "fa-solid fa-check text-xs";
+
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(resetCopyButton, 2000);
+        });
+    }
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", function () {
+            initNavDropdowns();
+            initSharePreview();
             initVaultPreview();
             initHelpSearch();
             initSecretKeyCopyDemo();
         });
     } else {
+        initNavDropdowns();
+        initSharePreview();
         initVaultPreview();
         initHelpSearch();
         initSecretKeyCopyDemo();

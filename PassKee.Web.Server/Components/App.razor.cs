@@ -14,6 +14,7 @@ public partial class App
         "/help",
         "/faq",
         "/password-generator",
+        "/features/encrypted-sharing",
         "/not-found",
         "/Error"
     };

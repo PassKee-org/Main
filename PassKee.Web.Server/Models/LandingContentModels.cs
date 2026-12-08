@@ -29,6 +29,11 @@ public sealed record PasswordGeneratorFaqItemModel(
     string? LinkHref = null,
     string? LinkText = null);
 
+public sealed record EncryptedSharingFaqItemModel(
+    string Id,
+    string Question,
+    string Answer);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -172,6 +177,34 @@ public static class LandingContentData
             Answer: "Yes. PassKee costs $0 with no paid tiers, no subscriptions, and no ads. Optional community donations help cover ongoing hosting costs.",
             LinkHref: "/pricing",
             LinkText: "View the Pricing page")
+    ];
+
+    public static readonly IReadOnlyList<EncryptedSharingFaqItemModel> EncryptedSharingFaqItems =
+    [
+        new(
+            Id: "recipient-account-needed",
+            Question: "Does the other person need a PassKee account?",
+            Answer: "No. Anyone with the link can open it in a regular browser on a phone or computer."),
+
+        new(
+            Id: "one-time-view-behavior",
+            Question: "What happens when one-time view is turned on?",
+            Answer: "The link works once. As soon as the recipient opens it and sees the password, the link stops working and the stored copy is deleted."),
+
+        new(
+            Id: "cancel-link-after-sending",
+            Question: "Can I cancel a link after I send it?",
+            Answer: "Not right now. Once a link is created, it stays active until the timer runs out or until someone opens it when one-time view is turned on. If you send the wrong login by mistake, change that password on the site itself. For sensitive logins, pick a 1-hour timer and turn on one-time view."),
+
+        new(
+            Id: "attached-files-shared",
+            Question: "Are attached files included when I share an item?",
+            Answer: "No. Private links share the text fields of an item, like the username, password, and notes. Any files attached to the item stay in your vault and are not shared."),
+
+        new(
+            Id: "encrypted-sharing-pricing",
+            Question: "Do I have to pay for encrypted sharing?",
+            Answer: "No. Private link sharing is included for free with every PassKee account, with no limits on how many links you create.")
     ];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -430,6 +463,48 @@ public static class LandingContentData
                 {
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Password Generator", ["item"] = $"{baseUrl}/password-generator" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildEncryptedSharingJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebPage",
+                ["name"] = "Share passwords safely with expiring links | PassKee",
+                ["url"] = $"{baseUrl}/features/encrypted-sharing",
+                ["description"] = "Send a login or private note with a self-destructing link. Set an expiration time or one-time view. Encrypted on your device, free to use, no account needed for the recipient."
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "FAQPage",
+                ["mainEntity"] = EncryptedSharingFaqItems.Select(f => new Dictionary<string, object>
+                {
+                    ["@type"] = "Question",
+                    ["name"] = f.Question,
+                    ["acceptedAnswer"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Answer",
+                        ["text"] = f.Answer
+                    }
+                }).ToArray()
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Encrypted sharing", ["item"] = $"{baseUrl}/features/encrypted-sharing" }
                 }
             }
         };
