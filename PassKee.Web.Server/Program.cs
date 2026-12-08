@@ -89,6 +89,7 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Allow: /help
         Allow: /password-generator
         Allow: /features/encrypted-sharing
+        Allow: /features/import-from-keepass
         Disallow: /app
         Disallow: /share/
         Disallow: /Error
@@ -141,6 +142,11 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
           </url>
           <url>
             <loc>{baseUrl}/features/encrypted-sharing</loc>
+            <changefreq>monthly</changefreq>
+            <priority>0.9</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/features/import-from-keepass</loc>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>

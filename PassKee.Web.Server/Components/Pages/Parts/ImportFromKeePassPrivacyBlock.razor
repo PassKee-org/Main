@@ -1,0 +1,28 @@
+<section aria-labelledby="keepass-privacy-heading" class="border-b border-stone-200/90 bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-10 shadow-xs">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Privacy
+            </p>
+            <h2 id="keepass-privacy-heading" class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+                Your file stays private during import
+            </h2>
+
+            <div class="mt-5 space-y-4 text-base leading-relaxed text-stone-600">
+                <p>
+                    PassKee opens and decrypts your <span class="font-mono text-[0.95em] text-stone-800">.kdbx</span> file inside browser memory on your device. Your KeePass database password and unencrypted logins never leave your browser and are never sent to our servers.
+                </p>
+                <p>
+                    As each folder, entry, tag, and attachment is processed, your browser encrypts it with your personal PassKee vault key before uploading it. When the import finishes or is stopped, PassKee clears the temporary file bytes, password, and attachment buffers from memory.
+                </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-stone-200/80">
+                <a href="/security" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">
+                    <span>Read the technical breakdown on our security page</span>
+                    <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

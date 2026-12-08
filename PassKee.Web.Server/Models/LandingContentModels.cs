@@ -34,6 +34,11 @@ public sealed record EncryptedSharingFaqItemModel(
     string Question,
     string Answer);
 
+public sealed record ImportFromKeePassFaqItemModel(
+    string Id,
+    string Question,
+    string Answer);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -154,29 +159,29 @@ public static class LandingContentData
         new(
             Id: "does-passkee-store-passwords",
             Question: "Does PassKee see or store the passwords I generate here?",
-            Answer: "No. Every password and passphrase is created locally inside your browser tab. Nothing is sent to PassKee servers, and closing or refreshing the page clears what you generated."),
+            Answer: "No. Every password and passphrase is generated inside your browser tab. Nothing goes to PassKee servers, and refreshing or closing the tab clears the output."),
 
         new(
             Id: "how-long-strong-password",
             Question: "How long should a strong password be?",
-            Answer: "Aim for at least 16 characters for important accounts like email, banking, and cloud storage, and 20 characters when a site allows it. If you choose a passphrase, pick 4 or 5 random words."),
+            Answer: "Aim for at least 16 characters for important accounts like email, banking, and cloud storage, and 20 characters where a site allows it. For a passphrase, pick 4 or 5 random words."),
 
         new(
             Id: "when-use-passphrase",
             Question: "When should I use a passphrase instead of a random password?",
-            Answer: "Use a passphrase for passwords you have to type by hand, such as your device login, Wi-Fi password, or your PassKee Master Password. For everyday websites saved in a password manager, a 20-character random password works best."),
+            Answer: "Use a passphrase when you have to type the password by hand, such as a device login, Wi-Fi network, or your PassKee Master Password. For websites saved in a password manager, a 20-character random password works better."),
 
         new(
             Id: "where-save-passwords",
             Question: "Where should I save my new passwords?",
-            Answer: "Store them in an encrypted password manager. Notes apps, spreadsheets, and plain browser lists leave your logins exposed. PassKee is free with unlimited passwords and vaults, and no credit card is required."),
+            Answer: "Save them in an encrypted password manager. Notes apps and spreadsheets leave logins readable if someone gets into your device or cloud drive. PassKee stores unlimited vaults and entries for free."),
 
         new(
             Id: "is-passkee-really-free",
             Question: "Is PassKee really free?",
-            Answer: "Yes. PassKee costs $0 with no paid tiers, no subscriptions, and no ads. Optional community donations help cover ongoing hosting costs.",
+            Answer: "Yes. PassKee costs $0, with no paid tiers, subscriptions, or ads. Optional community donations help cover hosting costs.",
             LinkHref: "/pricing",
-            LinkText: "View the Pricing page")
+            LinkText: "View the pricing page")
     ];
 
     public static readonly IReadOnlyList<EncryptedSharingFaqItemModel> EncryptedSharingFaqItems =
@@ -184,27 +189,60 @@ public static class LandingContentData
         new(
             Id: "recipient-account-needed",
             Question: "Does the other person need a PassKee account?",
-            Answer: "No. Anyone with the link can open it in a regular browser on a phone or computer."),
+            Answer: "No. Anyone with the link can open it in a browser on a phone or computer."),
 
         new(
             Id: "one-time-view-behavior",
             Question: "What happens when one-time view is turned on?",
-            Answer: "The link works once. As soon as the recipient opens it and sees the password, the link stops working and the stored copy is deleted."),
+            Answer: "The link works once. As soon as the recipient opens it to read the item, the link expires and our server deletes the stored copy."),
 
         new(
             Id: "cancel-link-after-sending",
             Question: "Can I cancel a link after I send it?",
-            Answer: "Not right now. Once a link is created, it stays active until the timer runs out or until someone opens it when one-time view is turned on. If you send the wrong login by mistake, change that password on the site itself. For sensitive logins, pick a 1-hour timer and turn on one-time view."),
+            Answer: "You cannot revoke a link manually once it is created. It stays active until the timer runs out, or until the first open if one-time view is on. If you sent the wrong login, change that password on the site itself. For sensitive logins, pick a 1-hour timer and turn on one-time view."),
 
         new(
             Id: "attached-files-shared",
             Question: "Are attached files included when I share an item?",
-            Answer: "No. Private links share the text fields of an item, like the username, password, and notes. Any files attached to the item stay in your vault and are not shared."),
+            Answer: "Attached files are excluded. Private links share only the text fields of an item, such as username, password, custom fields, and notes."),
 
         new(
             Id: "encrypted-sharing-pricing",
             Question: "Do I have to pay for encrypted sharing?",
-            Answer: "No. Private link sharing is included for free with every PassKee account, with no limits on how many links you create.")
+            Answer: "Private link sharing is free with every PassKee account, with no cap on how many links you create.")
+    ];
+
+    public static readonly IReadOnlyList<ImportFromKeePassFaqItemModel> ImportFromKeePassFaqItems =
+    [
+        new(
+            Id: "supported-keepass-apps",
+            Question: "Which KeePass apps and file versions work with PassKee?",
+            Answer: "PassKee imports KDBX 3 and KDBX 4 files created by KeePass 2.x, KeePassXC, KeePassDX, Strongbox, KeePassium, and other apps that write standard .kdbx databases. Files can be up to 100 MB. CSV and XML exports are not supported."),
+
+        new(
+            Id: "key-files-and-yubikey",
+            Question: "Does PassKee support KeePass key files or YubiKey unlock?",
+            Answer: "Master password authentication is required during import. Key files, YubiKey challenge-response, and Windows user account protection are not supported yet. If your database uses a key file, export a temporary password-protected KDBX copy in KeePass or KeePassXC, import it into PassKee, and delete the temporary file."),
+
+        new(
+            Id: "what-transfers-over",
+            Question: "Will my folders, tags, custom fields, and attachments be kept?",
+            Answer: "Yes. PassKee keeps your nested folder tree (skipping the KeePass Recycle Bin), login fields, notes, custom fields with their protected status, tags, and file attachments up to 20 MB per file. You can import into Vault root or pick an existing directory as the destination."),
+
+        new(
+            Id: "import-privacy",
+            Question: "Does PassKee see my KeePass password or unencrypted logins?",
+            Answer: "Your browser unlocks the .kdbx file in local memory, then encrypts every folder, entry, and attachment with your PassKee vault key before uploading it. PassKee servers never receive your KeePass database password or plaintext logins."),
+
+        new(
+            Id: "export-back-to-kdbx",
+            Question: "Can I export my vault back to a .kdbx file later?",
+            Answer: "Yes. Open the Vault actions menu next to Current Vault and choose Backup. Your browser builds an encrypted KDBX 4 database containing your directories, entries, tags, and attachments, placing archived items in an Archive folder. The downloaded file opens offline in KeePass, KeePassXC, or KeePassDX."),
+
+        new(
+            Id: "import-pricing",
+            Question: "Is importing from KeePass free?",
+            Answer: "Importing and exporting .kdbx files is free for every PassKee account, with no caps on entries, folders, vaults, or synced devices.")
     ];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -428,11 +466,11 @@ public static class LandingContentData
             {
                 ["@context"] = "https://schema.org",
                 ["@type"] = "WebApplication",
-                ["name"] = "PassKee Password Generator",
+                ["name"] = "PassKee password generator",
                 ["url"] = $"{baseUrl}/password-generator",
                 ["applicationCategory"] = "SecurityApplication",
                 ["operatingSystem"] = "Any",
-                ["description"] = "Generate strong, random passwords and passphrases directly in your browser. Nothing is sent to our servers, and no account is required.",
+                ["description"] = "Generate random passwords and passphrases directly in your browser. Everything runs on your device with nothing sent to our servers and no account required.",
                 ["offers"] = new Dictionary<string, object>
                 {
                     ["@type"] = "Offer",
@@ -462,7 +500,7 @@ public static class LandingContentData
                 ["itemListElement"] = new[]
                 {
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
-                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Password Generator", ["item"] = $"{baseUrl}/password-generator" }
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Password generator", ["item"] = $"{baseUrl}/password-generator" }
                 }
             }
         };
@@ -480,7 +518,7 @@ public static class LandingContentData
                 ["@type"] = "WebPage",
                 ["name"] = "Share passwords safely with expiring links | PassKee",
                 ["url"] = $"{baseUrl}/features/encrypted-sharing",
-                ["description"] = "Send a login or private note with a self-destructing link. Set an expiration time or one-time view. Encrypted on your device, free to use, no account needed for the recipient."
+                ["description"] = "Send a login or note with an expiring or one-time link. Encrypted in your browser, free to use, and recipients do not need a PassKee account."
             },
             new Dictionary<string, object>
             {
@@ -505,6 +543,79 @@ public static class LandingContentData
                 {
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Encrypted sharing", ["item"] = $"{baseUrl}/features/encrypted-sharing" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildImportFromKeePassJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebPage",
+                ["name"] = "Import from KeePass (.kdbx) to a cloud vault | PassKee",
+                ["url"] = $"{baseUrl}/features/import-from-keepass",
+                ["description"] = "Move your KeePass or KeePassXC .kdbx database to PassKee in a few clicks. Decrypted locally in your browser, synced across devices, and exportable back to .kdbx anytime. Free to use."
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "HowTo",
+                ["name"] = "How to import your KeePass (.kdbx) file into PassKee",
+                ["description"] = "Import a KeePass, KeePassXC, or KeePassDX .kdbx database into an encrypted PassKee cloud vault in three steps inside your browser.",
+                ["step"] = new[]
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 1,
+                        ["name"] = "Locate your .kdbx file",
+                        ["text"] = "Find the .kdbx database used by KeePass, KeePassXC, KeePassDX, Strongbox, or KeePassium. If your database uses an older format, open KeePass and choose File > Export > KeePass KDBX (2.x) to save a KDBX 3 or 4 file."
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 2,
+                        ["name"] = "Open the import menu in your vault",
+                        ["text"] = "Create a free PassKee account and save your Emergency Secret Key. Open your vault, click the three-dot Vault actions menu next to Current Vault in the sidebar, and choose Import (From KeePass .kdbx). On mobile, open the gear menu and tap Import (.kdbx)."
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 3,
+                        ["name"] = "Unlock the file in your browser",
+                        ["text"] = "Select KeePass as the provider, choose an optional destination directory (or leave Vault root), pick your .kdbx file, enter your Database password, and click Import. Your browser unlocks the database locally and saves an encrypted copy to your vault."
+                    }
+                }
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "FAQPage",
+                ["mainEntity"] = ImportFromKeePassFaqItems.Select(f => new Dictionary<string, object>
+                {
+                    ["@type"] = "Question",
+                    ["name"] = f.Question,
+                    ["acceptedAnswer"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Answer",
+                        ["text"] = f.Answer
+                    }
+                }).ToArray()
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Import from KeePass", ["item"] = $"{baseUrl}/features/import-from-keepass" }
                 }
             }
         };
