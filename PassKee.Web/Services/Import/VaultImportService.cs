@@ -5,7 +5,7 @@ using PassKee.Web.Services.Vaults;
 
 namespace PassKee.Web.Services.Import;
 
-public sealed class VaultImportService(IVaultClientService vaultClient, IKdbxImportReader reader) : IVaultImportService
+public sealed class VaultImportService(IVaultClientService vaultClient, IEnumerable<IVaultImportProvider> providers) : IVaultImportService
 {
     private bool _running;
 
@@ -13,15 +13,18 @@ public sealed class VaultImportService(IVaultClientService vaultClient, IKdbxImp
     {
         if (_running) throw new InvalidOperationException("An import is already running.");
         if (request.VaultKey.Length != 32) throw new InvalidOperationException("Vault is locked.");
+        var provider = providers.FirstOrDefault(p => p.Type == request.ProviderType)
+            ?? throw new NotSupportedException($"Import provider '{request.ProviderType}' is not supported.");
         _running = true;
         var key = request.VaultKey.ToArray();
         ImportGroup? root = null;
         var result = new Run(vaultClient, request with { VaultKey = key }, progress, cancellationToken);
         try
         {
-            progress?.Invoke(new ImportProgress(0, 0, "Opening database"));
-            root = await reader.ReadAsync(request.DatabaseStream, request.Password, cancellationToken);
-            await result.ExecuteAsync(root);
+            progress?.Invoke(new ImportProgress(0, 0, provider.OpeningPhaseLabel));
+            var readResult = await provider.ReadAsync(request.SourceStream, request.Password, cancellationToken);
+            root = readResult.Root;
+            await result.ExecuteAsync(readResult);
         }
         catch (OperationCanceledException)
         {
@@ -51,6 +54,7 @@ public sealed class VaultImportService(IVaultClientService vaultClient, IKdbxImp
         private int _directories;
         private int _entries;
         private int _partialEntries;
+        private int _preSkippedEntries;
         private int _skippedEntries;
         private int _files;
         private int _createdTags;
@@ -68,13 +72,17 @@ public sealed class VaultImportService(IVaultClientService vaultClient, IKdbxImp
         public void Stop(ImportGroup? root)
         {
             Cancelled = true;
-            if (root != null) _skippedEntries = root.AllEntries.Count() - _entries - _partialEntries;
+            if (root != null) _skippedEntries = _preSkippedEntries + root.AllEntries.Count() - _entries - _partialEntries;
             foreach (var fileId in _unlinkedFiles)
                 Issues.Add(new ImportIssue("Import", $"File {fileId} may not be linked to an entry. Check storage before retrying."));
         }
 
-        public async Task ExecuteAsync(ImportGroup root)
+        public async Task ExecuteAsync(ImportReadResult readResult)
         {
+            var root = readResult.Root;
+            Issues.AddRange(readResult.Issues);
+            _preSkippedEntries = readResult.SkippedEntries;
+            _skippedEntries = readResult.SkippedEntries;
             foreach (var tag in request.ExistingTags.Where(tag => tag.VaultId == request.VaultId))
                 _tags.TryAdd(tag.Name.Trim(), tag.Id);
             var missingTags = root.AllEntries.SelectMany(entry => entry.Tags)

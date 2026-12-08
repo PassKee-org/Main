@@ -3,9 +3,18 @@ using PassKee.Web.Models.Vaults;
 
 namespace PassKee.Web.Services.Import;
 
+public enum ImportProviderType
+{
+    KeePass,
+    Chrome
+}
+
+public sealed class VaultImportFormatException(string message) : Exception(message);
+
 public sealed record VaultImportRequest(
-    Stream DatabaseStream,
-    string Password,
+    ImportProviderType ProviderType,
+    Stream SourceStream,
+    string? Password,
     Guid VaultId,
     Guid? ParentDirectoryId,
     byte[] VaultKey,
@@ -26,6 +35,14 @@ public sealed record ImportProgress(int Completed, int Total, string Phase)
 
 public sealed record ImportIssue(string Item, string Message);
 
+public sealed record ImportReadResult(
+    ImportGroup Root,
+    IReadOnlyList<ImportIssue>? Issues = null,
+    int SkippedEntries = 0)
+{
+    public IReadOnlyList<ImportIssue> Issues { get; init; } = Issues ?? [];
+}
+
 public sealed record VaultImportResult
 {
     public int Directories { get; init; }
@@ -37,6 +54,23 @@ public sealed record VaultImportResult
     public bool Cancelled { get; init; }
     public bool HasWrites { get; init; }
     public IReadOnlyList<ImportIssue> Issues { get; init; } = [];
+}
+
+public interface IVaultImportProvider
+{
+    ImportProviderType Type { get; }
+    string DisplayName { get; }
+    string AcceptedExtensions { get; }
+    long MaxFileSizeBytes { get; }
+    bool RequiresPassword { get; }
+    bool SupportsDirectories { get; }
+    bool SupportsAttachments { get; }
+    bool SupportsTags { get; }
+    string DropzoneTitle { get; }
+    string DropzoneSubtitle { get; }
+    string OpeningPhaseLabel { get; }
+    string ReadErrorMessage { get; }
+    Task<ImportReadResult> ReadAsync(Stream stream, string? password, CancellationToken cancellationToken = default);
 }
 
 public interface IKdbxImportReader

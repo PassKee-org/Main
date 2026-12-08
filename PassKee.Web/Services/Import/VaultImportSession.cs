@@ -28,7 +28,7 @@ public sealed class VaultImportSession : IDisposable
         if (id != _id) return;
         if (_request != null)
         {
-            _request.DatabaseStream.Dispose();
+            _request.SourceStream.Dispose();
             Array.Clear(_request.VaultKey);
         }
         _request = null;

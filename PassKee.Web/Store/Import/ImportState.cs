@@ -8,7 +8,7 @@ public sealed record ImportState
 {
     public Guid SessionId { get; init; }
     public bool IsRunning { get; init; }
-    public ImportProgress Progress { get; init; } = new(0, 0, "Opening database");
+    public ImportProgress Progress { get; init; } = new(0, 0, "Preparing import");
     public VaultImportResult? Result { get; init; }
     public string? Error { get; init; }
 }

@@ -55,6 +55,8 @@ builder.Services.AddScoped<PassKee.Web.Core.Services.Vaults.IVaultCryptoService,
 builder.Services.AddScoped<PassKee.Web.Core.Services.Vaults.IVaultSearchService, PassKee.Web.Core.Services.Vaults.VaultSearchService>();
 builder.Services.AddScoped<PassKee.Web.Services.Vaults.IVaultClientService, PassKee.Web.Services.Vaults.VaultClientService>();
 builder.Services.AddScoped<PassKee.Web.Services.Import.IKdbxImportReader, PassKee.Web.Services.Import.KeePassImportReader>();
+builder.Services.AddScoped<PassKee.Web.Services.Import.IVaultImportProvider, PassKee.Web.Services.Import.KeePassImportProvider>();
+builder.Services.AddScoped<PassKee.Web.Services.Import.IVaultImportProvider, PassKee.Web.Services.Import.ChromeCsvImportProvider>();
 builder.Services.AddScoped<PassKee.Web.Services.Import.IVaultImportService, PassKee.Web.Services.Import.VaultImportService>();
 builder.Services.AddScoped<PassKee.Web.Services.Import.VaultImportSession>();
 builder.Services.AddScoped<PassKee.Web.Services.Export.IKdbxExportWriter, PassKee.Web.Services.Export.KeePassExportWriter>();

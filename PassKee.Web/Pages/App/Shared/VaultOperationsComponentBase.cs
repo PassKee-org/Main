@@ -148,7 +148,7 @@ public abstract class VaultOperationsComponentBase : BaseReactiveComponent
     protected async Task OpenImportModalAsync()
     {
         if (!CanImportOrExport) return;
-        await ModalService.ShowAsync<KdbxImportModal>(options: new AppModalOptions
+        await ModalService.ShowAsync<VaultImportModal>(options: new AppModalOptions
         {
             Size = AppModalSize.Medium,
             IsScrollable = true,
