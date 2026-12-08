@@ -50,6 +50,17 @@
                                     <span class="block text-xs text-stone-500">Move a .kdbx database in your browser</span>
                                 </span>
                             </a>
+                            <a href="/features/import-from-chrome"
+                               class="@GetDropdownItemClass("/features/import-from-chrome")"
+                               aria-current="@GetAriaCurrent("/features/import-from-chrome")">
+                                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-stone-200 bg-stone-50 text-stone-500">
+                                    <i class="fa-brands fa-chrome text-xs" aria-hidden="true"></i>
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-semibold">Import from Chrome</span>
+                                    <span class="block text-xs text-stone-500">Move a .csv export in your browser</span>
+                                </span>
+                            </a>
                             <a href="/password-generator"
                                class="@GetDropdownItemClass("/password-generator")"
                                aria-current="@GetAriaCurrent("/password-generator")">
@@ -109,6 +120,10 @@
                             <a href="/features/import-from-keepass" class="@GetMobileNavLinkClass("/features/import-from-keepass")" aria-current="@GetAriaCurrent("/features/import-from-keepass")">
                                 <i class="fa-solid fa-file-import text-xs text-stone-400 w-4 text-center" aria-hidden="true"></i>
                                 <span>Import from KeePass</span>
+                            </a>
+                            <a href="/features/import-from-chrome" class="@GetMobileNavLinkClass("/features/import-from-chrome")" aria-current="@GetAriaCurrent("/features/import-from-chrome")">
+                                <i class="fa-brands fa-chrome text-xs text-stone-400 w-4 text-center" aria-hidden="true"></i>
+                                <span>Import from Chrome</span>
                             </a>
                             <a href="/password-generator" class="@GetMobileNavLinkClass("/password-generator")" aria-current="@GetAriaCurrent("/password-generator")">
                                 <i class="fa-solid fa-key text-xs text-stone-400 w-4 text-center" aria-hidden="true"></i>
@@ -173,6 +188,7 @@
                         <li><a href="/#comparison" class="text-stone-400 hover:text-white transition-colors">PassKee vs. Alternatives</a></li>
                         <li><a href="/pricing" class="text-stone-400 hover:text-white transition-colors">Pricing (<span class="font-mono">$0</span>)</a></li>
                         <li><a href="/features/import-from-keepass" class="text-stone-400 hover:text-white transition-colors">Import from KeePass</a></li>
+                        <li><a href="/features/import-from-chrome" class="text-stone-400 hover:text-white transition-colors">Import from Chrome</a></li>
                     </ul>
                 </div>
 

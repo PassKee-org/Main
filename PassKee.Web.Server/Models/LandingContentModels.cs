@@ -39,6 +39,11 @@ public sealed record ImportFromKeePassFaqItemModel(
     string Question,
     string Answer);
 
+public sealed record ImportFromChromeFaqItemModel(
+    string Id,
+    string Question,
+    string Answer);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -243,6 +248,34 @@ public static class LandingContentData
             Id: "import-pricing",
             Question: "Is importing from KeePass free?",
             Answer: "Importing and exporting .kdbx files is free for every PassKee account, with no caps on entries, folders, vaults, or synced devices.")
+    ];
+
+    public static readonly IReadOnlyList<ImportFromChromeFaqItemModel> ImportFromChromeFaqItems =
+    [
+        new(
+            Id: "chrome-export-deletes-passwords",
+            Question: "Does exporting delete my passwords from Chrome?",
+            Answer: "No. Exporting makes a copy in a .csv file and leaves your saved logins in Chrome as they are. After you check that your logins are in PassKee, you can turn off password saving in Chrome and delete the old entries there."),
+
+        new(
+            Id: "chrome-imported-fields",
+            Question: "Which fields get imported from Chrome?",
+            Answer: "PassKee imports the title (name), website address (url), username, password, and optional note from UTF-8 Chrome .csv files up to 10 MB. When an entry has no title, PassKee uses the website domain or Android app package name instead. Chrome's password export does not include payment methods, addresses, or passkeys."),
+
+        new(
+            Id: "chrome-export-mobile",
+            Question: "Can I export passwords from Chrome on Android or iOS?",
+            Answer: "Yes. In Chrome on Android or iOS, open Settings > Google Password Manager (or Password Manager on iOS) > Settings > Export passwords, confirm with your screen lock, and save the .csv file. Import it in your mobile browser by tapping Import under Active Vault, or move it to a computer and delete the file from both devices once you finish."),
+
+        new(
+            Id: "chrome-chromium-browsers",
+            Question: "What about Edge, Brave, or Opera?",
+            Answer: "Microsoft Edge, Brave, Opera, and Vivaldi all use Chromium and export passwords in the same .csv column layout. Export your passwords from the browser's password settings, then pick Google Chrome as the provider in PassKee."),
+
+        new(
+            Id: "chrome-import-cost",
+            Question: "How much does PassKee cost after I import?",
+            Answer: "PassKee costs $0, with no paid tiers and no limits on entries, vaults, or devices. Every account includes encrypted link sharing and .kdbx backup export. See our pricing page for details.")
     ];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -616,6 +649,79 @@ public static class LandingContentData
                 {
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Import from KeePass", ["item"] = $"{baseUrl}/features/import-from-keepass" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildImportFromChromeJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebPage",
+                ["name"] = "Export and import passwords from Google Chrome | PassKee",
+                ["url"] = $"{baseUrl}/features/import-from-chrome",
+                ["description"] = "Move your saved passwords out of Google Chrome into a free, encrypted PassKee vault. Export your Chrome CSV, import it locally in your browser, and keep your logins synced across devices."
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "HowTo",
+                ["name"] = "How to import your Chrome passwords into PassKee",
+                ["description"] = "Export your saved logins from Google Chrome as a .csv file and import them locally in your browser into an encrypted PassKee vault in three steps.",
+                ["step"] = new[]
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 1,
+                        ["name"] = "Export your passwords from Chrome",
+                        ["text"] = "Open Chrome and go to Settings > Autofill and passwords > Google Password Manager > Settings > Export passwords, or enter chrome://password-manager/settings in the address bar. Confirm with your system password and save the .csv file to your computer."
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 2,
+                        ["name"] = "Open the import menu in your vault",
+                        ["text"] = "Create a free PassKee account, save your Emergency Secret Key, and open your vault. Click the three-dot Vault actions menu next to Current Vault in the sidebar and choose Import. On mobile, tap Import under Active Vault."
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["@type"] = "HowToStep",
+                        ["position"] = 3,
+                        ["name"] = "Select Google Chrome and pick the file",
+                        ["text"] = "Choose Google Chrome from the provider list and click Next. Leave Vault root selected or pick a destination directory, choose your exported .csv file (up to 10 MB), and click Import. PassKee reads the entries in your browser and saves an encrypted copy to your vault."
+                    }
+                }
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "FAQPage",
+                ["mainEntity"] = ImportFromChromeFaqItems.Select(f => new Dictionary<string, object>
+                {
+                    ["@type"] = "Question",
+                    ["name"] = f.Question,
+                    ["acceptedAnswer"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Answer",
+                        ["text"] = f.Answer
+                    }
+                }).ToArray()
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Import from Chrome", ["item"] = $"{baseUrl}/features/import-from-chrome" }
                 }
             }
         };

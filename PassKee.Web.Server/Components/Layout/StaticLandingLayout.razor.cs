@@ -32,6 +32,7 @@ public partial class StaticLandingLayout : LayoutComponentBase
     private bool IsFeaturesSectionActive
         => IsActive("/features/encrypted-sharing")
            || IsActive("/features/import-from-keepass")
+           || IsActive("/features/import-from-chrome")
            || IsActive("/password-generator");
 
     private string GetNavLinkClass(string targetPath)
