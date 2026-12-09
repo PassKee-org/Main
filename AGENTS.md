@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-**PassKee** is a zero-knowledge password and secrets management platform built on ASP.NET Core (.NET 10, C# 13).
+**PassKee** is a zero-knowledge password and secrets management platform built on ASP.NET Core (.NET 11, C# 15).
 
 ### Key Projects & Roles
 

@@ -13,7 +13,7 @@ ENV TZ=Etc/UTC
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN apt-get install -y tzdata lsb-release
 
-# Install .Net Core 7.0
+# Install .NET 11.0
 RUN add-apt-repository ppa:dotnet/backports
 
 # Install packages
@@ -21,7 +21,7 @@ RUN apt update
 RUN apt-get install -y net-tools netcat-traditional sudo
 #RUN apt-get default-jre
 RUN apt-get install -y postgresql postgresql-contrib
-RUN apt-get install -y dotnet-sdk-10.0 
+RUN apt-get install -y dotnet-sdk-11.0
 
 # Install Node.js
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - && apt-get install -y nodejs 

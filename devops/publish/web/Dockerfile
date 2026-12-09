@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 
 ARG ENVIRONMENT=Production
 ENV ASPNETCORE_ENVIRONMENT=${ENVIRONMENT}
@@ -26,7 +26,7 @@ WORKDIR /app
 
 RUN dotnet publish PassKee.Web.Server/PassKee.Web.Server.csproj --configuration=${ASPNETCORE_ENVIRONMENT} -o /app/publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 
 ARG ENVIRONMENT=Production
 ENV ASPNETCORE_ENVIRONMENT=${ENVIRONMENT}
