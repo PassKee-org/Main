@@ -91,6 +91,8 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Allow: /features/encrypted-sharing
         Allow: /features/import-from-keepass
         Allow: /features/import-from-chrome
+        Allow: /privacy
+        Allow: /terms
         Disallow: /app
         Disallow: /share/
         Disallow: /Error
@@ -155,6 +157,16 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
             <loc>{baseUrl}/features/import-from-chrome</loc>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/privacy</loc>
+            <changefreq>yearly</changefreq>
+            <priority>0.5</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/terms</loc>
+            <changefreq>yearly</changefreq>
+            <priority>0.5</priority>
           </url>
         </urlset>
         """;
