@@ -151,11 +151,16 @@ public class StringExtensionsTest
         Assert.Equal("cdef", str.MySubstring(2, 10));
     }
 
+    public static TheoryData<string, decimal> ToDecimalTestCases => new()
+    {
+        { "123.45", 123.45m },
+        { "123,45", 123.45m },
+        { "1 234.56", 1234.56m },
+        { "invalid", 0m }
+    };
+
     [Theory]
-    [InlineData("123.45", 123.45)]
-    [InlineData("123,45", 123.45)]
-    [InlineData("1 234.56", 1234.56)]
-    [InlineData("invalid", 0)]
+    [MemberData(nameof(ToDecimalTestCases))]
     public void ToDecimal_ShouldParseVariousFormats(string input, decimal expected)
     {
         Assert.Equal(expected, input.ToDecimal());

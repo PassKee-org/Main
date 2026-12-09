@@ -2,10 +2,10 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <LangVersion>14</LangVersion>
+        <LangVersion>15</LangVersion>
         <WarningsAsErrors>CS0168,CS8602,CS0169,CS1998</WarningsAsErrors>
     </PropertyGroup>
 
@@ -14,9 +14,9 @@
       <PackageReference Include="FluentMigrator.Extensions.Postgres" Version="8.0.1" />
       <PackageReference Include="FluentMigrator.Runner" Version="8.0.1" />
       <PackageReference Include="FluentMigrator.Runner.Postgres" Version="8.0.1" />
-      <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.5" />
-      <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
-      <PackageReference Include="Npgsql" Version="10.0.2" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+      <PackageReference Include="Npgsql" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
