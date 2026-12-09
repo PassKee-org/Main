@@ -1,0 +1,148 @@
+@page "/privacy"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+
+<PageTitle>Privacy policy | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="How PassKee handles your data: zero-knowledge encryption in your browser, minimal account metadata, Google Analytics disclosure, Nginx server logs, and permanent account deletion." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Privacy policy | PassKee" />
+    <meta property="og:description" content="How PassKee handles your data: zero-knowledge encryption in your browser, minimal account metadata, Google Analytics disclosure, Nginx server logs, and permanent account deletion." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Privacy policy | PassKee" />
+    <meta name="twitter:description" content="How PassKee handles your data: zero-knowledge encryption in your browser, minimal account metadata, Google Analytics disclosure, Nginx server logs, and permanent account deletion." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<section class="bg-stone-100/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-8 sm:mb-10">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Privacy policy
+            </p>
+            <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+                Privacy policy
+            </h1>
+            <p class="mt-3 font-mono text-xs text-stone-500">
+                Last updated: December 9, 2026
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-stone-600">
+                PassKee is a zero-knowledge password manager built and operated by an independent developer. Your browser encrypts your vault before it leaves your device, so PassKee cannot read your passwords, notes, or attached files.
+            </p>
+        </header>
+
+        <article class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-10 shadow-xs">
+            <div class="divide-y divide-stone-200/80">
+                <section aria-labelledby="privacy-operator" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-operator" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">01</span>Who operates PassKee
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee is operated by an independent developer at passkee.org. For privacy questions or account deletion requests, email
+                        <a href="mailto:support@@passkee.org" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">support@@passkee.org</a>.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-zero-knowledge" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-zero-knowledge" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">02</span>What PassKee cannot see
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        Your browser encrypts your passwords, secure notes, payment cards, folder names, tags, and attached files on your device before sending them to PassKee servers. Your Master Password and Emergency Secret Key never leave your device, so PassKee cannot open your vault, read your saved entries, or reset your password.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        For technical details on how local encryption and two-key protection work, read the
+                        <a href="/security" class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">Security page</a>.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-stored-data" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-stored-data" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">03</span>Data PassKee stores to run your account
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        To run your account and sync your vault across devices, PassKee stores your email address, encrypted account keys, encrypted vault records, and encrypted file attachments.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        Some structural metadata is stored unencrypted so the service can load your account and enforce limits:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base leading-relaxed text-stone-600">
+                        <li>Your email address, account creation date, and sign-in verification data.</li>
+                        <li>Active session tokens and their expiration times.</li>
+                        <li>Vault names (such as "Personal"), item types (such as Login, Card, or Secure Note), archive status, display order, and timestamps.</li>
+                        <li>Encrypted attachment sizes in bytes, without file names or contents.</li>
+                        <li>Private share link expiration settings, one-time view limits, and view counts.</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="privacy-analytics" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-analytics" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">04</span>Website analytics
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee uses Google Analytics on passkee.org to measure aggregate site traffic, such as page views and general visitor counts. Google Analytics never has access to your vault contents, Master Password, or Emergency Secret Key.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee does not show ads or sell your data. You can block analytics cookies with your browser settings or an ad blocker, and PassKee will continue to work normally.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-server-logs" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-server-logs" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">05</span>Server logs and IP addresses
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        The PassKee application does not store IP addresses in user accounts or link them to your vault records.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        Standard Nginx web server logs temporarily record IP addresses and basic request metadata (such as timestamp, requested path, status code, and browser user agent) for stability and security. Regular log rotation overwrites these logs automatically.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-link-sharing" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-link-sharing" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">06</span>Private link sharing
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        When you create a private link to share an item, PassKee removes any attached files and encrypts the item in your browser before uploading it. The decryption key stays in the link you share and is never sent to PassKee servers.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee stores the encrypted copy only until the link's expiration timer runs out, or until the first view if you turned on one-time view. Once expired or viewed, the server deletes the stored copy.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-export-delete" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-export-delete" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">07</span>Exporting your data and deleting your account
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You can export your entire vault at any time from inside PassKee. Open Vault Actions next to your vault name and choose Backup to download an encrypted KeePass backup file on your device.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        To permanently delete your account and all stored vault data, email
+                        <a href="mailto:support@@passkee.org" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">support@@passkee.org</a>
+                        from the email address registered to your account. Deleting your account removes your email address, encrypted vault records, encrypted attachments, and active sessions from PassKee servers.
+                    </p>
+                </section>
+
+                <section aria-labelledby="privacy-changes" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="privacy-changes" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">08</span>Changes to this policy
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee may update this policy as the service changes. When that happens, the date at the top of this page changes to match the latest version. If you have questions about how PassKee handles your data, email
+                        <a href="mailto:support@@passkee.org" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">support@@passkee.org</a>.
+                    </p>
+                </section>
+            </div>
+        </article>
+    </div>
+</section>

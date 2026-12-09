@@ -17,6 +17,8 @@ public partial class App
         "/features/encrypted-sharing",
         "/features/import-from-keepass",
         "/features/import-from-chrome",
+        "/privacy",
+        "/terms",
         "/not-found",
         "/Error"
     };

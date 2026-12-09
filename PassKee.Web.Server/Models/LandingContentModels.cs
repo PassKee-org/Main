@@ -151,7 +151,7 @@ public static class LandingContentData
         new(
             Id: "how-passkee-is-funded",
             Question: "How does PassKee make money if there are no ads?",
-            Answer: "PassKee does not run ads, use ad trackers, or sell user data. Because encryption happens directly on your device and our servers only store small encrypted records, hosting costs stay low, and optional community donations help support ongoing maintenance."),
+            Answer: "PassKee has no ads and no data selling. Because encryption happens directly on your device and our servers only store small encrypted records, hosting costs stay low, and optional community donations help support ongoing maintenance."),
 
         new(
             Id: "export-and-leave",
@@ -722,6 +722,74 @@ public static class LandingContentData
                 {
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                     new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Import from Chrome", ["item"] = $"{baseUrl}/features/import-from-chrome" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildPrivacyJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebPage",
+                ["name"] = "Privacy policy | PassKee",
+                ["url"] = $"{baseUrl}/privacy",
+                ["description"] = "How PassKee handles your data: zero-knowledge encryption in your browser, minimal account metadata, Google Analytics disclosure, Nginx server logs, and permanent account deletion.",
+                ["dateModified"] = "2026-12-09",
+                ["publisher"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/"
+                }
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Privacy Policy", ["item"] = $"{baseUrl}/privacy" }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(graph, JsonOptions);
+    }
+
+    public static string BuildTermsJsonLd(string baseUrl)
+    {
+        var graph = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebPage",
+                ["name"] = "Terms of service | PassKee",
+                ["url"] = $"{baseUrl}/terms",
+                ["description"] = "Terms of service for PassKee: free password manager with strict No Remote Reset, backup responsibility, private link sharing rules, acceptable use, and as-is disclaimer.",
+                ["dateModified"] = "2026-12-09",
+                ["publisher"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/"
+                }
+            },
+            new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "BreadcrumbList",
+                ["itemListElement"] = new[]
+                {
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                    new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Terms of Service", ["item"] = $"{baseUrl}/terms" }
                 }
             }
         };

@@ -1,0 +1,150 @@
+@page "/terms"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+
+<PageTitle>Terms of service | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Terms of service for PassKee: free password manager with strict No Remote Reset, backup responsibility, private link sharing rules, acceptable use, and as-is disclaimer." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Terms of service | PassKee" />
+    <meta property="og:description" content="Terms of service for PassKee: free password manager with strict No Remote Reset, backup responsibility, private link sharing rules, acceptable use, and as-is disclaimer." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Terms of service | PassKee" />
+    <meta name="twitter:description" content="Terms of service for PassKee: free password manager with strict No Remote Reset, backup responsibility, private link sharing rules, acceptable use, and as-is disclaimer." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<section class="bg-stone-100/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-8 sm:mb-10">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                Terms of service
+            </p>
+            <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+                Terms of service
+            </h1>
+            <p class="mt-3 font-mono text-xs text-stone-500">
+                Last updated: December 9, 2026
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-stone-600">
+                These terms cover your use of PassKee at passkee.org, operated by an independent developer. By creating an account or using the site, you agree to these terms.
+            </p>
+        </header>
+
+        <article class="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-10 shadow-xs">
+            <div class="divide-y divide-stone-200/80">
+                <section aria-labelledby="terms-free-service" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-free-service" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">01</span>Free service and optional donations
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee is free to use, with no paid subscriptions and no required payment details. Optional community donations help cover hosting and maintenance costs, and they do not create a service level agreement, priority support guarantee, or special contractual rights.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-no-reset" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-no-reset" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">02</span>Your account keys and no remote reset
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee encrypts your vault in your browser using your Master Password and Emergency Secret Key. PassKee never receives or stores those keys, so PassKee enforces strict No Remote Reset.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You are solely responsible for remembering your Master Password and keeping a safe copy of your Emergency Secret Key. If you lose either one and have no active signed-in session, nobody can unlock your vault or recover your saved data.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-backups" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-backups" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">03</span>Your responsibility for backups
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You are responsible for keeping your own backups of important credentials and files. You can download an encrypted KeePass backup of your vault at any time by opening Vault Actions and selecting Backup. Keeping a periodic offline backup protects you against lost keys, device failure, or service interruptions.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-link-sharing" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-link-sharing" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">04</span>Private link sharing
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee lets you share an encrypted copy of an item through a temporary private link. Once you create a link, you cannot cancel or revoke it manually. The link remains active until its expiration time passes, or until the first open if one-time view is enabled.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You are responsible for who receives a link you create and for choosing appropriate expiration settings. If you send a login to the wrong person, change that password directly on the website or service it belongs to.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-acceptable-use" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-acceptable-use" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">05</span>Acceptable use
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You agree to use PassKee lawfully and responsibly. You must not use the service to:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base leading-relaxed text-stone-600">
+                        <li>Store, distribute, or share illegal content or stolen credentials.</li>
+                        <li>Attempt to disrupt, overload, probe, or gain unauthorized access to PassKee servers or other users' accounts.</li>
+                        <li>Abuse storage, bandwidth, or private link sharing in a way that degrades the service for others.</li>
+                    </ul>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee may suspend or remove accounts that violate these rules or threaten the stability of the service.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-export-delete" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-export-delete" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">06</span>Exporting data and deleting your account
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        You can leave PassKee at any time. Export your vault first using Vault Actions and Backup if you want an offline KeePass copy of your data.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        To permanently delete your account, email
+                        <a href="mailto:support@@passkee.org" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">support@@passkee.org</a>
+                        from your registered email address. Once processed, deletion permanently removes your account and stored encrypted vault data.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-as-is" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-as-is" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">07</span>Service provided "as is"
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee is provided "as is" and "as available", without warranties of any kind, express or implied. Because an independent developer operates PassKee, PassKee does not guarantee uninterrupted access, specific uptime, or error-free operation. Features may change, and the service may be paused or discontinued in the future.
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-liability" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-liability" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">08</span>Limitation of liability
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        To the fullest extent permitted by applicable law, the developer of PassKee is not liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, access, passwords, or profits arising from your use of or inability to use the service.
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        Because PassKee is a free service, any direct liability that cannot be excluded under applicable law is limited to the amount you paid to use PassKee during the twelve months before the claim, which is zero dollars ($0).
+                    </p>
+                </section>
+
+                <section aria-labelledby="terms-changes" class="py-7 first:pt-0 last:pb-0 space-y-3">
+                    <h2 id="terms-changes" class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                        <span class="font-mono text-xs font-medium text-stone-400 mr-2">09</span>Changes to these terms and contact
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        PassKee may update these terms over time and will change the "Last updated" date at the top of this page when revisions take effect. Continuing to use PassKee after an update means you accept the revised terms. For questions about these terms, email
+                        <a href="mailto:support@@passkee.org" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 rounded-xs">support@@passkee.org</a>.
+                    </p>
+                </section>
+            </div>
+        </article>
+    </div>
+</section>
