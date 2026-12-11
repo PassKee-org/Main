@@ -9,6 +9,7 @@ public partial class App
     private static readonly HashSet<string> StaticServerPaths = new(StringComparer.OrdinalIgnoreCase)
     {
         "/",
+        "/about",
         "/security",
         "/pricing",
         "/help",

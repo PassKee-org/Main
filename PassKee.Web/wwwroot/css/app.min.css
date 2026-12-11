@@ -1301,6 +1301,9 @@
       }
     }
   }
+  .self-start {
+    align-self: flex-start;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3632,6 +3635,11 @@
   .focus-visible\:outline-stone-500 {
     &:focus-visible {
       outline-color: var(--color-stone-500);
+    }
+  }
+  .focus-visible\:outline-stone-900 {
+    &:focus-visible {
+      outline-color: var(--color-stone-900);
     }
   }
   .focus-visible\:outline-none {
