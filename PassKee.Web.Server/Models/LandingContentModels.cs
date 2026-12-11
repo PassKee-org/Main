@@ -816,16 +816,15 @@ public static class LandingContentData
                 },
                 new Dictionary<string, object>
                 {
-                    ["@type"] = "Person",
-                    ["@id"] = $"{baseUrl}/about#creator",
-                    ["name"] = "Yuriy",
-                    ["alternateName"] = "lampego",
-                    ["jobTitle"] = "Software Engineer & Creator of PassKee",
-                    ["url"] = $"{baseUrl}/about",
+                    ["@type"] = "Organization",
+                    ["@id"] = $"{baseUrl}/#organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
                     ["email"] = "mailto:support@passkee.org",
                     ["sameAs"] = new[]
                     {
-                        "https://github.com/lampego"
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
                     }
                 },
                 new Dictionary<string, object>
@@ -843,9 +842,9 @@ public static class LandingContentData
                         "https://github.com/PassKee-org",
                         "https://discord.gg/xxJD3f9yA"
                     },
-                    ["author"] = new Dictionary<string, object>
+                    ["publisher"] = new Dictionary<string, object>
                     {
-                        ["@id"] = $"{baseUrl}/about#creator"
+                        ["@id"] = $"{baseUrl}/#organization"
                     },
                     ["offers"] = new Dictionary<string, object>
                     {
