@@ -93,6 +93,7 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Allow: /features/import-from-chrome
         Allow: /privacy
         Allow: /terms
+        Allow: /about
         Disallow: /app
         Disallow: /share/
         Disallow: /Error
@@ -167,6 +168,11 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
             <loc>{baseUrl}/terms</loc>
             <changefreq>yearly</changefreq>
             <priority>0.5</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/about</loc>
+            <changefreq>monthly</changefreq>
+            <priority>0.7</priority>
           </url>
         </urlset>
         """;

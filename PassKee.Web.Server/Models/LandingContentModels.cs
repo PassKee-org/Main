@@ -796,4 +796,76 @@ public static class LandingContentData
 
         return JsonSerializer.Serialize(graph, JsonOptions);
     }
+
+    public static string BuildAboutJsonLd(string baseUrl)
+    {
+        var document = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "AboutPage",
+                    ["name"] = "About PassKee",
+                    ["url"] = $"{baseUrl}/about",
+                    ["mainEntity"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#software"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "Person",
+                    ["@id"] = $"{baseUrl}/about#creator",
+                    ["name"] = "Yuriy",
+                    ["alternateName"] = "lampego",
+                    ["jobTitle"] = "Software Engineer & Creator of PassKee",
+                    ["url"] = $"{baseUrl}/about",
+                    ["email"] = "mailto:support@passkee.org",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/lampego"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "SoftwareApplication",
+                    ["@id"] = $"{baseUrl}/#software",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["applicationCategory"] = "SecurityApplication",
+                    ["operatingSystem"] = "Web",
+                    ["license"] = "https://www.apache.org/licenses/LICENSE-2.0",
+                    ["codeRepository"] = "https://github.com/PassKee-org/Main",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    },
+                    ["author"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/about#creator"
+                    },
+                    ["offers"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Offer",
+                        ["price"] = "0",
+                        ["priceCurrency"] = "USD"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "BreadcrumbList",
+                    ["itemListElement"] = new[]
+                    {
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "About PassKee", ["item"] = $"{baseUrl}/about" }
+                    }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(document, JsonOptions);
+    }
 }
