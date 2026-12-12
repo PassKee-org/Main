@@ -18,6 +18,7 @@ public partial class App
         "/features/encrypted-sharing",
         "/features/import-from-keepass",
         "/features/import-from-chrome",
+        "/compare/passkee-vs-1password",
         "/privacy",
         "/terms",
         "/changelog",
