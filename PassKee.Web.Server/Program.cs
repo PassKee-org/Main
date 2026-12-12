@@ -82,8 +82,15 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
     }
 
     var content = $"""
+        User-agent: Googlebot
+        User-agent: Bingbot
+        User-agent: OAI-SearchBot
+        User-agent: GPTBot
+        User-agent: PerplexityBot
+        User-agent: ClaudeBot
         User-agent: *
         Allow: /
+        Allow: /llms.txt
         Allow: /security
         Allow: /pricing
         Allow: /help
@@ -119,82 +126,98 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
     }
 
     const string baseUrl = SearchIndexingPolicy.CanonicalBaseUrl;
+    const string lastMod = "2026-12-12";
 
     var xml = $"""
         <?xml version="1.0" encoding="UTF-8"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
           <url>
             <loc>{baseUrl}/</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>weekly</changefreq>
             <priority>1.0</priority>
           </url>
           <url>
             <loc>{baseUrl}/security</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/pricing</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/help</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>weekly</changefreq>
             <priority>0.8</priority>
           </url>
           <url>
             <loc>{baseUrl}/password-generator</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/features/encrypted-sharing</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/features/import-from-keepass</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/features/import-from-chrome</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.9</priority>
           </url>
           <url>
             <loc>{baseUrl}/compare/passkee-vs-1password</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.8</priority>
           </url>
           <url>
             <loc>{baseUrl}/compare/passkee-vs-keepassxc</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.8</priority>
           </url>
           <url>
             <loc>{baseUrl}/compare/passkee-vs-bitwarden</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.8</priority>
           </url>
           <url>
             <loc>{baseUrl}/privacy</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>yearly</changefreq>
             <priority>0.5</priority>
           </url>
           <url>
             <loc>{baseUrl}/terms</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>yearly</changefreq>
             <priority>0.5</priority>
           </url>
           <url>
             <loc>{baseUrl}/about</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.7</priority>
           </url>
           <url>
             <loc>{baseUrl}/changelog</loc>
+            <lastmod>{lastMod}</lastmod>
             <changefreq>weekly</changefreq>
             <priority>0.7</priority>
           </url>
