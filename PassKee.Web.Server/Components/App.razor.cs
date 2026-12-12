@@ -20,6 +20,7 @@ public partial class App
         "/features/import-from-chrome",
         "/privacy",
         "/terms",
+        "/changelog",
         "/not-found",
         "/Error"
     };

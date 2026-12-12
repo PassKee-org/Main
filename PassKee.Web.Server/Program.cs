@@ -94,6 +94,7 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Allow: /privacy
         Allow: /terms
         Allow: /about
+        Allow: /changelog
         Disallow: /app
         Disallow: /share/
         Disallow: /Error
@@ -172,6 +173,11 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
           <url>
             <loc>{baseUrl}/about</loc>
             <changefreq>monthly</changefreq>
+            <priority>0.7</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/changelog</loc>
+            <changefreq>weekly</changefreq>
             <priority>0.7</priority>
           </url>
         </urlset>
