@@ -44,6 +44,26 @@ public sealed record ImportFromChromeFaqItemModel(
     string Question,
     string Answer);
 
+public sealed record ChangelogTextSegment(
+    string Text,
+    string? Href = null,
+    bool IsExternal = false,
+    bool IsCode = false);
+
+public sealed record ChangelogItemModel(
+    string Category,
+    IReadOnlyList<ChangelogTextSegment> Segments);
+
+public sealed record ChangelogReleaseModel(
+    string Id,
+    string IsoDate,
+    string DisplayDate,
+    string Title,
+    string Summary,
+    IReadOnlyList<ChangelogItemModel> Highlights,
+    IReadOnlyList<ChangelogItemModel> MaintenanceItems,
+    bool IsLatest = false);
+
 public static class LandingContentData
 {
     public static readonly IReadOnlyList<FaqCategoryModel> FaqCategories =
@@ -860,6 +880,273 @@ public static class LandingContentData
                     {
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "About PassKee", ["item"] = $"{baseUrl}/about" }
+                    }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(document, JsonOptions);
+    }
+
+    public static readonly IReadOnlyList<ChangelogReleaseModel> ChangelogReleases =
+    [
+        new(
+            Id: "release-2026-12-11",
+            IsoDate: "2026-12-11",
+            DisplayDate: "December 11, 2026",
+            Title: "Open-source release and public trust pages",
+            Summary: "PassKee's source code is now public on GitHub under the Apache 2.0 license. We also opened a Discord server for community support and published our legal and project pages.",
+            Highlights:
+            [
+                new("Added",
+                [
+                    new("Published the full source code on "),
+                    new("GitHub", "https://github.com/PassKee-org/Main", IsExternal: true),
+                    new(" under the Apache 2.0 license so anyone can inspect the code or open issues.")
+                ]),
+                new("Added",
+                [
+                    new("Opened the PassKee "),
+                    new("Discord", "https://discord.gg/xxJD3f9yA", IsExternal: true),
+                    new(" community for support questions and feature feedback.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("About", "/about"),
+                    new(" page explaining how PassKee stays free with no ads and no data selling.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("Privacy Policy", "/privacy"),
+                    new(" and "),
+                    new("Terms of Service", "/terms"),
+                    new(" with clear details on analytics, temporary server logs, and permanent account deletion.")
+                ])
+            ],
+            MaintenanceItems:
+            [
+                new("Improved",
+                [
+                    new("Set up "),
+                    new("support@passkee.org", "mailto:support@passkee.org", IsCode: true),
+                    new(" for private security reports and account deletion requests.")
+                ])
+            ],
+            IsLatest: true),
+
+        new(
+            Id: "release-2026-12-08",
+            IsoDate: "2026-12-08",
+            DisplayDate: "December 8, 2026",
+            Title: "Google Chrome CSV import and feature guides",
+            Summary: "You can now move saved logins out of Google Chrome and other Chromium browsers directly inside your browser. We also added step-by-step guides for importing vaults and sharing private links.",
+            Highlights:
+            [
+                new("Added",
+                [
+                    new("Added client-side CSV import for Google Chrome, Edge, Brave, Opera, and Vivaldi, with an option to import into the vault root or a specific folder.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("Import from Chrome", "/features/import-from-chrome"),
+                    new(" guide with export steps for desktop and mobile browsers, plus a reminder to delete the plain-text CSV file afterward.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("Import from KeePass", "/features/import-from-keepass"),
+                    new(" and "),
+                    new("Encrypted Sharing", "/features/encrypted-sharing"),
+                    new(" guides explaining what transfers over and how expiring links work.")
+                ])
+            ],
+            MaintenanceItems:
+            [
+                new("Fixed",
+                [
+                    new("Handled special characters, quoted values, commas, and multi-line notes cleanly during CSV imports, and fell back to the website domain when an entry has no title.")
+                ])
+            ]),
+
+        new(
+            Id: "release-2026-12-07",
+            IsoDate: "2026-12-07",
+            DisplayDate: "December 7, 2026",
+            Title: "Swiss Safe interface refresh and standalone password generator",
+            Summary: "PassKee moved to a calmer, high-contrast interface across both the vault and public website. The password generator now has its own public page with passphrase support.",
+            Highlights:
+            [
+                new("Improved",
+                [
+                    new("Refreshed the vault and public site with the Swiss Safe visual style, higher contrast, and cleaner credential rows, along with plainer security copy.")
+                ]),
+                new("Added",
+                [
+                    new("Launched the standalone "),
+                    new("Password Generator", "/password-generator"),
+                    new(" with Random Password and Passphrase modes, an option to exclude look-alike characters, and crack-time estimates.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("Pricing", "/pricing"),
+                    new(" page explaining PassKee's $0 model and how to export your vault at any time.")
+                ])
+            ],
+            MaintenanceItems:
+            [
+                new("Improved",
+                [
+                    new("Updated mobile controls with clearer accessibility labels, visible keyboard focus, and a retry screen if a vault fails to load.")
+                ])
+            ]),
+
+        new(
+            Id: "release-2026-11-15",
+            IsoDate: "2026-11-15",
+            DisplayDate: "November 15, 2026",
+            Title: "Mobile vault navigation and archive restore",
+            Summary: "Browsing folders and entries on phones now uses a dedicated mobile layout that can be installed to your home screen. Archived entries can also be restored without recreating them.",
+            Highlights:
+            [
+                new("Added",
+                [
+                    new("Built a dedicated mobile folder explorer with drill-down navigation and cleaner empty states for smaller screens.")
+                ]),
+                new("Added",
+                [
+                    new("Added installable web app (PWA) support with home-screen icons and updated app branding.")
+                ]),
+                new("Added",
+                [
+                    new("Added single and bulk restore for archived entries across desktop and mobile views.")
+                ])
+            ],
+            MaintenanceItems:
+            [
+                new("Fixed",
+                [
+                    new("Fixed vault search so filtering works reliably while a specific folder is selected.")
+                ])
+            ]),
+
+        new(
+            Id: "release-2026-10-26",
+            IsoDate: "2026-10-26",
+            DisplayDate: "October 26, 2026",
+            Title: "Initial web vault with KeePass backup and expiring links",
+            Summary: "PassKee launched as a browser-encrypted password vault protected by a Master Password and a personal Emergency Secret Key. Every login, folder name, and attached file is encrypted on your device before syncing.",
+            Highlights:
+            [
+                new("Added",
+                [
+                    new("Built encrypted vaults supporting 8 item types (Login, Secure Note, Card, Password, File, Database, SSH Key, and Server), custom fields, tags, emoji icons, drag-and-drop ordering, and encrypted file attachments up to 20 MB.")
+                ]),
+                new("Added",
+                [
+                    new("Separated credential View and Edit modes with one-click copy, built-in password and ID generators, folder moves, item duplication, and safe archiving when deleting folders.")
+                ]),
+                new("Added",
+                [
+                    new("Added in-browser KeePass (.kdbx) import and full encrypted .kdbx vault backup export so you can move your data offline at any time.")
+                ]),
+                new("Added",
+                [
+                    new("Added expiring private share links with 1 hour, 1 day, 7 days, or 30 days timers and an optional one-time view limit.")
+                ]),
+                new("Added",
+                [
+                    new("Published the "),
+                    new("Security", "/security"),
+                    new(" page explaining two-key protection, local encryption, and why PassKee cannot reset lost account keys.")
+                ])
+            ],
+            MaintenanceItems:
+            [
+                new("Improved",
+                [
+                    new("Added 15-minute automatic inactivity lock (which closes open modals and clears memory), optional quick unlock while the current browser tab stays open, automatic clipboard clearing, and stricter session cookie protection.")
+                ]),
+                new("Fixed",
+                [
+                    new("Corrected KeePass backup format compatibility for exported vaults and ensured bulk-deleting archived items cleans up unused attachments.")
+                ])
+            ])
+    ];
+
+    public static string BuildChangelogJsonLd(string baseUrl)
+    {
+        var document = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "WebPage",
+                    ["@id"] = $"{baseUrl}/changelog#webpage",
+                    ["name"] = "Changelog | PassKee",
+                    ["url"] = $"{baseUrl}/changelog",
+                    ["description"] = "Product updates, new features, and fixes for PassKee, the free open-source web password manager.",
+                    ["dateModified"] = "2026-12-11",
+                    ["about"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#software"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["@id"] = $"{baseUrl}/#organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["email"] = "mailto:support@passkee.org",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "SoftwareApplication",
+                    ["@id"] = $"{baseUrl}/#software",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["applicationCategory"] = "SecurityApplication",
+                    ["operatingSystem"] = "Web",
+                    ["license"] = "https://www.apache.org/licenses/LICENSE-2.0",
+                    ["codeRepository"] = "https://github.com/PassKee-org/Main",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    },
+                    ["offers"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Offer",
+                        ["price"] = "0",
+                        ["priceCurrency"] = "USD"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "BreadcrumbList",
+                    ["itemListElement"] = new[]
+                    {
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Changelog", ["item"] = $"{baseUrl}/changelog" }
                     }
                 }
             }

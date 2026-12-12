@@ -5,6 +5,7 @@ PassKee is a free, open-source web password manager. Your browser encrypts your 
 - Web application: [https://passkee.org/](https://passkee.org/)
 - Security architecture: [https://passkee.org/security](https://passkee.org/security)
 - About PassKee: [https://passkee.org/about](https://passkee.org/about)
+- Changelog: [https://passkee.org/changelog](https://passkee.org/changelog)
 - Discord community and support: [https://discord.gg/xxJD3f9yA](https://discord.gg/xxJD3f9yA)
 - Issue tracker: [https://github.com/PassKee-org/Main/issues](https://github.com/PassKee-org/Main/issues)
 - Email support and security reports: [support@passkee.org](mailto:support@passkee.org)

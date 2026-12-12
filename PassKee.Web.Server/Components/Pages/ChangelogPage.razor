@@ -1,0 +1,88 @@
+@page "/changelog"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+@using PassKee.Web.Server.Components.Pages.Parts.Changelog
+
+<PageTitle>Changelog | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Product updates, new features, and fixes for PassKee, the free open-source web password manager." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="Changelog | PassKee" />
+    <meta property="og:description" content="Product updates, new features, and fixes for PassKee, the free open-source web password manager." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{BaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Changelog | PassKee" />
+    <meta name="twitter:description" content="Product updates, new features, and fixes for PassKee, the free open-source web password manager." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<section class="bg-stone-100/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-8 sm:mb-10">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-indigo-600">
+                CHANGELOG
+            </p>
+            <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+                Product updates
+            </h1>
+            <p class="mt-4 text-base leading-relaxed text-stone-600">
+                Recent features, improvements, and fixes shipped to PassKee. For full commit history, view the source code on
+                <a href="https://github.com/PassKee-org/Main"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded-xs">GitHub</a>,
+                or share feedback on
+                <a href="https://discord.gg/xxJD3f9yA"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded-xs">Discord</a>.
+            </p>
+        </header>
+
+        <div class="relative space-y-6 sm:border-l sm:border-stone-200/90">
+            @foreach (var release in Releases)
+            {
+                <div class="relative sm:pl-8">
+                    <span class="hidden sm:block absolute -left-[5px] top-8 h-2.5 w-2.5 rounded-full ring-4 ring-stone-100 @(release.IsLatest ? "bg-stone-900" : "bg-stone-400")" aria-hidden="true"></span>
+                    <ChangelogEntryBlock Release="@release" />
+                </div>
+            }
+        </div>
+
+        <div class="mt-8 rounded-lg border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs flex flex-col gap-5">
+            <div class="space-y-2">
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">
+                    Try PassKee or suggest what comes next
+                </h2>
+                <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                    Create a free vault in your browser, share feedback on Discord, or suggest a feature on GitHub Issues.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="/registration"
+                   class="inline-flex items-center justify-center rounded-md bg-stone-900 hover:bg-stone-800 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900">
+                    Create a free vault
+                </a>
+                <a href="https://discord.gg/xxJD3f9yA"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center rounded-md border border-stone-300 bg-white hover:bg-stone-50 px-5 py-2.5 text-sm font-medium text-stone-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    Join Discord
+                </a>
+                <a href="https://github.com/PassKee-org/Main/issues"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center rounded-md border border-stone-300 bg-white hover:bg-stone-50 px-5 py-2.5 text-sm font-medium text-stone-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    GitHub Issues
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
