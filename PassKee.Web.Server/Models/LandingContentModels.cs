@@ -44,6 +44,11 @@ public sealed record ImportFromChromeFaqItemModel(
     string Question,
     string Answer);
 
+public sealed record CompareFaqItemModel(
+    string Id,
+    string Question,
+    string Answer);
+
 public sealed record ChangelogTextSegment(
     string Text,
     string? Href = null,
@@ -1147,6 +1152,127 @@ public static class LandingContentData
                     {
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "Changelog", ["item"] = $"{baseUrl}/changelog" }
+                    }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(document, JsonOptions);
+    }
+
+    public static readonly IReadOnlyList<CompareFaqItemModel> CompareOnePasswordFaqItems =
+    [
+        new(
+            Id: "is-passkee-free-alternative",
+            Question: "Is PassKee really a free alternative to 1Password?",
+            Answer: "Yes. PassKee costs $0 with no paid tiers, no trial limits, no ads, and no data selling. Both managers use a Master Password and a personal Secret Key with encryption on your device, though PassKee is a web vault without native apps, browser autofill extensions, or team administration."),
+
+        new(
+            Id: "secret-key-comparison",
+            Question: "How does PassKee's Emergency Secret Key compare to 1Password's Secret Key?",
+            Answer: "Both work the same way: your device generates a long personal key that pairs with your password, so a leaked password alone cannot open your vault on a new device. PassKee never receives or stores your Emergency Secret Key, so save it during registration because we cannot reset or recover it."),
+
+        new(
+            Id: "browser-extension-or-mobile-app",
+            Question: "Does PassKee have a browser extension or mobile app?",
+            Answer: "No. PassKee currently runs as a web app in desktop and mobile browsers, and you can install it to a phone home screen as a web app, though you copy credentials manually from your vault. If automatic browser autofill or native desktop and mobile apps are essential for your daily routine, 1Password is the better choice today."),
+
+        new(
+            Id: "export-passwords-later",
+            Question: "Can I export my passwords out of PassKee later?",
+            Answer: "Yes. Open Vault actions and choose Backup at any time to export your entire vault, including folders, tags, and file attachments, into an encrypted KeePass (.kdbx) file. You can open that backup offline in KeePass, KeePassXC, or KeePassDX, or import it into another password manager."),
+
+        new(
+            Id: "how-passkee-is-funded",
+            Question: "How is PassKee funded if there are no paid plans?",
+            Answer: "Because encryption runs in your browser and our servers only store small encrypted records, hosting costs remain low. PassKee is maintained as an independent open-source project supported by optional community donations, with no ads and no data selling.")
+    ];
+
+    public static string BuildCompareOnePasswordJsonLd(string baseUrl)
+    {
+        var document = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "WebPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-1password#webpage",
+                    ["name"] = "PassKee vs 1Password: Free Two-Key Alternative | PassKee",
+                    ["url"] = $"{baseUrl}/compare/passkee-vs-1password",
+                    ["description"] = "Compare PassKee (passkee.org) and 1Password. Both use a Master Password and Secret Key model. See where free, open-source PassKee fits and when 1Password is the better choice.",
+                    ["about"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#software"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["@id"] = $"{baseUrl}/#organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["email"] = "mailto:support@passkee.org",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "SoftwareApplication",
+                    ["@id"] = $"{baseUrl}/#software",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["applicationCategory"] = "SecurityApplication",
+                    ["applicationSubCategory"] = "Password Manager",
+                    ["operatingSystem"] = "Web",
+                    ["license"] = "https://www.apache.org/licenses/LICENSE-2.0",
+                    ["codeRepository"] = "https://github.com/PassKee-org/Main",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    },
+                    ["offers"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Offer",
+                        ["price"] = "0",
+                        ["priceCurrency"] = "USD"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "FAQPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-1password#faq",
+                    ["mainEntity"] = CompareOnePasswordFaqItems.Select(f => new Dictionary<string, object>
+                    {
+                        ["@type"] = "Question",
+                        ["name"] = f.Question,
+                        ["acceptedAnswer"] = new Dictionary<string, object>
+                        {
+                            ["@type"] = "Answer",
+                            ["text"] = f.Answer
+                        }
+                    }).ToArray()
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "BreadcrumbList",
+                    ["itemListElement"] = new[]
+                    {
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "PassKee vs 1Password", ["item"] = $"{baseUrl}/compare/passkee-vs-1password" }
                     }
                 }
             }
