@@ -47,7 +47,9 @@ public sealed record ImportFromChromeFaqItemModel(
 public sealed record CompareFaqItemModel(
     string Id,
     string Question,
-    string Answer);
+    string Answer,
+    string? LinkText = null,
+    string? LinkHref = null);
 
 public sealed record ChangelogTextSegment(
     string Text,
@@ -1273,6 +1275,129 @@ public static class LandingContentData
                     {
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
                         new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "PassKee vs 1Password", ["item"] = $"{baseUrl}/compare/passkee-vs-1password" }
+                    }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(document, JsonOptions);
+    }
+
+    public static readonly IReadOnlyList<CompareFaqItemModel> CompareKeePassXcFaqItems =
+    [
+        new(
+            Id: "import-keepassxc-directly",
+            Question: "Can I import my KeePassXC database directly into PassKee?",
+            Answer: "Yes. Open Vault actions and choose Import to load a password-protected .kdbx database (KDBX 3 or KDBX 4, up to 100 MB) directly in your browser. Your device unlocks the file locally, preserves nested folders, tags, and file attachments, and encrypts everything with your vault key before syncing."),
+
+        new(
+            Id: "return-to-keepassxc-later",
+            Question: "If I switch to PassKee, can I go back to KeePassXC later?",
+            Answer: "Yes. Open Vault actions and choose Backup at any time to download an encrypted .kdbx file containing your folders, entries, tags, and file attachments. That backup opens offline in KeePassXC, KeePass, or KeePassDX without extra conversion."),
+
+        new(
+            Id: "cloud-vault-vs-local-privacy",
+            Question: "Is a cloud vault as private as a local KeePassXC file?",
+            Answer: "PassKee encrypts your logins, folders, and attachments on your device before syncing, so our servers only store encrypted records and cannot read your vault. Even so, a local KeePassXC file stays entirely offline with no server storing encrypted copies at all. You can read the full technical details on our Security page.",
+            LinkText: "Security page",
+            LinkHref: "/security"),
+
+        new(
+            Id: "key-files-or-yubikey",
+            Question: "Does PassKee support KeePassXC key files or YubiKey?",
+            Answer: "No. PassKee currently imports .kdbx databases protected by a master password only, and does not support key files or YubiKey challenge-response yet. If your KeePassXC database uses a key file or hardware key, export a temporary password-protected .kdbx copy first if you want to import it."),
+
+        new(
+            Id: "desktop-app-or-browser-extension",
+            Question: "Does PassKee have a desktop app or browser extension like KeePassXC?",
+            Answer: "No. PassKee runs as a web app in desktop and mobile browsers, and you copy credentials from your vault manually. If you need a native desktop program with an official browser autofill extension, KeePassXC is the better option today.")
+    ];
+
+    public static string BuildCompareKeePassXcJsonLd(string baseUrl)
+    {
+        var document = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "WebPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-keepassxc#webpage",
+                    ["name"] = "PassKee vs KeePassXC: Cloud Vault vs Local File | PassKee",
+                    ["url"] = $"{baseUrl}/compare/passkee-vs-keepassxc",
+                    ["description"] = "Compare PassKee (passkee.org) and KeePassXC. Both are free, open-source, and support .kdbx files. See when built-in cloud sync fits better than a local offline database.",
+                    ["about"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#software"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["@id"] = $"{baseUrl}/#organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["email"] = "mailto:support@passkee.org",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "SoftwareApplication",
+                    ["@id"] = $"{baseUrl}/#software",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["applicationCategory"] = "SecurityApplication",
+                    ["applicationSubCategory"] = "Password Manager",
+                    ["operatingSystem"] = "Web",
+                    ["license"] = "https://www.apache.org/licenses/LICENSE-2.0",
+                    ["codeRepository"] = "https://github.com/PassKee-org/Main",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    },
+                    ["offers"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Offer",
+                        ["price"] = "0",
+                        ["priceCurrency"] = "USD"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "FAQPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-keepassxc#faq",
+                    ["mainEntity"] = CompareKeePassXcFaqItems.Select(f => new Dictionary<string, object>
+                    {
+                        ["@type"] = "Question",
+                        ["name"] = f.Question,
+                        ["acceptedAnswer"] = new Dictionary<string, object>
+                        {
+                            ["@type"] = "Answer",
+                            ["text"] = f.Answer
+                        }
+                    }).ToArray()
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "BreadcrumbList",
+                    ["itemListElement"] = new[]
+                    {
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "PassKee vs KeePassXC", ["item"] = $"{baseUrl}/compare/passkee-vs-keepassxc" }
                     }
                 }
             }

@@ -19,6 +19,7 @@ public partial class App
         "/features/import-from-keepass",
         "/features/import-from-chrome",
         "/compare/passkee-vs-1password",
+        "/compare/passkee-vs-keepassxc",
         "/privacy",
         "/terms",
         "/changelog",

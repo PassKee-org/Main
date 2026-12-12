@@ -1,0 +1,32 @@
+@page "/compare/passkee-vs-keepassxc"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+@using PassKee.Web.Server.Components.Pages.Parts.CompareKeePassXc
+
+<PageTitle>PassKee vs KeePassXC: Cloud Vault vs Local File | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Compare PassKee (passkee.org) and KeePassXC. Both are free, open-source, and support .kdbx files. See when built-in cloud sync fits better than a local offline database." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="PassKee vs KeePassXC: Cloud Vault vs Local File | PassKee" />
+    <meta property="og:description" content="Compare PassKee (passkee.org) and KeePassXC. Both are free, open-source, and support .kdbx files. See when built-in cloud sync fits better than a local offline database." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{CanonicalBaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PassKee vs KeePassXC: Cloud Vault vs Local File | PassKee" />
+    <meta name="twitter:description" content="Compare PassKee (passkee.org) and KeePassXC. Both are free, open-source, and support .kdbx files. See when built-in cloud sync fits better than a local offline database." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<CompareKeePassXcHeroBlock />
+<CompareKeePassXcTableBlock />
+<CompareKeePassXcFitBlock />
+<CompareKeePassXcLimitsBlock />
+<CompareKeePassXcSwitchBlock />
+<CompareKeePassXcFaqBlock />
+<CompareKeePassXcCtaBlock />
