@@ -1,0 +1,27 @@
+<section id="faq" aria-labelledby="compare-bitwarden-faq-heading" class="border-b border-stone-200/90 bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div>
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-stone-400">
+                FAQ
+            </p>
+            <h2 id="compare-bitwarden-faq-heading" class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+                Common questions
+            </h2>
+        </div>
+
+        <div class="mt-8 bg-white rounded-lg border border-stone-200 divide-y divide-stone-200 shadow-xs">
+            @foreach (var item in FaqItems)
+            {
+                var parts = SplitAnswer(item);
+                <article id="@item.Id" class="p-5 sm:p-6 space-y-2">
+                    <h3 class="text-base font-semibold text-stone-900">
+                        @item.Question
+                    </h3>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-600">
+                        @parts.Before@if (!string.IsNullOrEmpty(parts.LinkText) && !string.IsNullOrEmpty(parts.LinkHref)){<a href="@parts.LinkHref" class="font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">@parts.LinkText</a>}@parts.After
+                    </p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

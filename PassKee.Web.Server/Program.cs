@@ -92,6 +92,8 @@ app.MapGet("/robots.txt", (HttpContext httpContext) =>
         Allow: /features/import-from-keepass
         Allow: /features/import-from-chrome
         Allow: /compare/passkee-vs-1password
+        Allow: /compare/passkee-vs-keepassxc
+        Allow: /compare/passkee-vs-bitwarden
         Allow: /privacy
         Allow: /terms
         Allow: /about
@@ -163,6 +165,16 @@ app.MapGet("/sitemap.xml", (HttpContext httpContext) =>
           </url>
           <url>
             <loc>{baseUrl}/compare/passkee-vs-1password</loc>
+            <changefreq>monthly</changefreq>
+            <priority>0.8</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/compare/passkee-vs-keepassxc</loc>
+            <changefreq>monthly</changefreq>
+            <priority>0.8</priority>
+          </url>
+          <url>
+            <loc>{baseUrl}/compare/passkee-vs-bitwarden</loc>
             <changefreq>monthly</changefreq>
             <priority>0.8</priority>
           </url>
