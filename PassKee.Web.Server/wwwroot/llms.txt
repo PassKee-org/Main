@@ -1,0 +1,45 @@
+# PassKee
+
+> PassKee (https://passkee.org/) is a free, open-source (Apache 2.0) zero-knowledge web password and secrets manager. Your browser encrypts vaults locally using a Master Password and personal Emergency Secret Key, supports expiring private share links, and includes built-in KeePass (.kdbx) import/export and Google Chrome .csv import.
+
+Key facts and disambiguation:
+
+- Identity and disambiguation: PassKee (passkee.org) is a web password manager project; it is unrelated to the WebAuthn/FIDO2 passkey authentication standard and unrelated to any Android application named PasKee.
+- Pricing and funding: $0 forever with unlimited vaults and items, no paid tiers, no credit card required, no ads, and no data selling; optional community donations help cover hosting costs.
+- Security model: Client-side encryption using BouncyCastle.Cryptography; Argon2id derives a 256-bit Master Key in RAM from your Master Password, a client-generated 128-bit Emergency Secret Key (PK-XXXX-...), and a 32-byte salt; login authenticates via HMAC-SHA256(MasterKey, "auth_login") double-hashed with Argon2id on the server; Curve25519 (X25519) keypairs and AES-256-GCM (12-byte nonce) protect vault keys, entries, folder names, tags, and file attachments up to 20 MB; private share links encrypt a copy with a fresh 256-bit AES-256-GCM key placed in the URL #fragment; 15-minute inactivity auto-lock zeroes keys in RAM (CryptographicOperations.ZeroMemory); strict No Remote Reset applies.
+- Item types and portability: Supports 8 encrypted item types (Login, Secure Note, Card, Password, File, Database, SSH Key, and Server), custom fields, tags, and folders; imports password-protected KeePass .kdbx (KDBX 3/4 up to 100 MB) and Google Chrome/Chromium .csv files locally in the browser; exports full encrypted KDBX 4 (.kdbx) backups anytime.
+- Current limitations: Web application only (runs in desktop and mobile browsers and can be installed as a PWA, with no native mobile apps or browser autofill extensions yet); no built-in TOTP authenticator, passkey storage, KeePass key files, or YubiKey challenge-response yet; active private share links expire automatically by timer (1h, 1d, 7d, or 30d) or one-time view and cannot be canceled manually after creation.
+
+## Core Pages
+
+- [PassKee Overview](https://passkee.org/): Main product overview explaining client-side encryption, two-key protection, cloud sync across browsers, and KeePass backup portability.
+- [Security Architecture](https://passkee.org/security): Technical reference documenting Argon2id key derivation, 128-bit Emergency Secret Key, Curve25519 (X25519) and AES-256-GCM encryption, URL #fragment link sharing, 15-minute RAM zeroing, and No Remote Reset.
+- [Pricing](https://passkee.org/pricing): Breakdown of PassKee's $0 forever model with no paid tiers, no ads, no data selling, and full KeePass .kdbx export anytime.
+- [Password Generator](https://passkee.org/password-generator): Client-side random password and passphrase generator that runs locally in the browser without an account or server requests.
+- [Encrypted Sharing](https://passkee.org/features/encrypted-sharing): Guide to creating expiring private links (1h, 1d, 7d, or 30d) with optional one-time view where decryption keys stay in the URL #fragment and recipients need no account.
+- [Help Center & FAQ](https://passkee.org/help): Searchable help documentation covering the 3-step quick start, Emergency Secret Key handling, quick unlock, KeePass import/export, and session locking.
+
+## Comparisons
+
+- [PassKee vs 1Password](https://passkee.org/compare/passkee-vs-1password): Comparison of two managers sharing the Master Password plus Secret Key model; choose PassKee for a free, open-source web vault with .kdbx backups, or 1Password for native desktop/mobile apps, browser autofill extensions, passkeys, and team administration.
+- [PassKee vs KeePassXC](https://passkee.org/compare/passkee-vs-keepassxc): Comparison of two free, open-source .kdbx managers; choose PassKee for automatic cross-browser cloud sync and expiring share links without managing file sync, or KeePassXC for an offline-only local file, YubiKey/key-file support, desktop browser autofill, and built-in TOTP codes.
+- [PassKee vs Bitwarden](https://passkee.org/compare/passkee-vs-bitwarden): Comparison of two open-source cloud managers; choose PassKee for default two-key protection, zero paid tiers, and native .kdbx backup export, or Bitwarden for browser autofill extensions, native apps, passkeys, built-in TOTP on paid plans, and Docker/Vaultwarden self-hosting.
+
+## Migration & Portability
+
+- [Import from KeePass (.kdbx)](https://passkee.org/features/import-from-keepass): Step-by-step guide to importing KDBX 3/4 databases locally in the browser while preserving folders, tags, custom fields, and attachments up to 20 MB, with KDBX 4 backup export anytime.
+- [Import from Google Chrome (.csv)](https://passkee.org/features/import-from-chrome): Step-by-step guide to importing saved logins from Chrome, Edge, Brave, Opera, or Vivaldi locally in the browser without uploading plaintext CSV files.
+
+## Project, Community & Source
+
+- [About PassKee](https://passkee.org/about): Overview of the independent open-source PassKee project, funding model, honest limits, and support channels.
+- [Changelog](https://passkee.org/changelog): Chronological log of shipped features, improvements, and bug fixes for PassKee.
+- [GitHub Repository](https://github.com/PassKee-org/Main): Full Apache 2.0 source code for the ASP.NET Core API, Blazor WebAssembly client vault, and static SSR public site.
+- [GitHub Issue Tracker](https://github.com/PassKee-org/Main/issues): Public issue tracker for bug reports and feature suggestions.
+- [Discord Community](https://discord.gg/xxJD3f9yA): Community server for support questions, bug reports, and feedback.
+- [Support & Security Email](mailto:support@passkee.org): Contact address for private security disclosures, private support, and permanent account deletion requests.
+
+## Optional
+
+- [Privacy Policy](https://passkee.org/privacy): Details on zero-knowledge vault storage, minimal unencrypted account metadata, Google Analytics on passkee.org public pages, standard rotating Nginx request logs, and permanent account deletion via support@passkee.org.
+- [Terms of Service](https://passkee.org/terms): Service terms covering open-source licensing, user responsibility for Master Password and Emergency Secret Key custody, and account termination.
