@@ -1,0 +1,32 @@
+@page "/compare/passkee-vs-bitwarden"
+@attribute [Microsoft.AspNetCore.Components.ExcludeFromInteractiveRouting]
+@using PassKee.Web.Server.Components.Pages.Parts.CompareBitwarden
+
+<PageTitle>PassKee vs Bitwarden: Two-Key Vault vs Freemium Suite | PassKee</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Compare PassKee (passkee.org) and Bitwarden. Both are open-source password managers with free tiers. See how PassKee's two-key model and .kdbx backups compare to Bitwarden's apps and autofill." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PassKee" />
+    <meta property="og:title" content="PassKee vs Bitwarden: Two-Key Vault vs Freemium Suite | PassKee" />
+    <meta property="og:description" content="Compare PassKee (passkee.org) and Bitwarden. Both are open-source password managers with free tiers. See how PassKee's two-key model and .kdbx backups compare to Bitwarden's apps and autofill." />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@($"{CanonicalBaseUrl}/icon-192.png")" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PassKee vs Bitwarden: Two-Key Vault vs Freemium Suite | PassKee" />
+    <meta name="twitter:description" content="Compare PassKee (passkee.org) and Bitwarden. Both are open-source password managers with free tiers. See how PassKee's two-key model and .kdbx backups compare to Bitwarden's apps and autofill." />
+
+    <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+</HeadContent>
+
+<CompareBitwardenHeroBlock />
+<CompareBitwardenTableBlock />
+<CompareBitwardenFitBlock />
+<CompareBitwardenLimitsBlock />
+<CompareBitwardenSwitchBlock />
+<CompareBitwardenFaqBlock />
+<CompareBitwardenCtaBlock />

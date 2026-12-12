@@ -1405,4 +1405,131 @@ public static class LandingContentData
 
         return JsonSerializer.Serialize(document, JsonOptions);
     }
+
+    public static readonly IReadOnlyList<CompareFaqItemModel> CompareBitwardenFaqItems =
+    [
+        new(
+            Id: "security-difference-two-key",
+            Question: "What is the main security difference between PassKee and Bitwarden?",
+            Answer: "PassKee requires two keys by default: your Master Password plus a personal Emergency Secret Key generated on your device, so an offline attack against stolen vault data needs both keys. Bitwarden encrypts vaults with a single Master Password and protects account sign-in with optional 2FA. Read more on our Security page.",
+            LinkText: "Security page",
+            LinkHref: "/security"),
+
+        new(
+            Id: "completely-free-vs-freemium",
+            Question: "Is PassKee completely free compared to Bitwarden's freemium model?",
+            Answer: "Yes. PassKee costs $0 with no paid tiers, no trial timers, and no features locked behind an upgrade. Bitwarden includes a free personal plan and charges for Premium features such as built-in TOTP codes, encrypted file attachments, and Family or Business plans. See our Pricing page for full details.",
+            LinkText: "Pricing page",
+            LinkHref: "/pricing"),
+
+        new(
+            Id: "browser-extensions-and-mobile-apps",
+            Question: "Does PassKee have browser extensions and mobile apps like Bitwarden?",
+            Answer: "No. PassKee currently runs as a web app in desktop and mobile browsers, and you copy credentials manually from your vault. If automatic browser autofill and native desktop or mobile apps are essential for your daily routine, Bitwarden is the better choice today."),
+
+        new(
+            Id: "export-standard-format",
+            Question: "Can I export my passwords from PassKee in a standard format?",
+            Answer: "Yes. Open Vault actions and choose Backup at any time to download your entire vault, including folders, tags, and file attachments, as an encrypted KeePass (.kdbx) file. That backup opens offline in KeePass, KeePassXC, or KeePassDX."),
+
+        new(
+            Id: "open-source-like-bitwarden",
+            Question: "Is PassKee open source like Bitwarden?",
+            Answer: "Yes. PassKee's full source code is published on GitHub under the Apache 2.0 license, while Bitwarden is published under GPLv3 and AGPLv3. You can inspect the repository, open issues, or read more about the project on our About page.",
+            LinkText: "About page",
+            LinkHref: "/about")
+    ];
+
+    public static string BuildCompareBitwardenJsonLd(string baseUrl)
+    {
+        var document = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "WebPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-bitwarden#webpage",
+                    ["name"] = "PassKee vs Bitwarden: Two-Key Vault vs Freemium Suite | PassKee",
+                    ["url"] = $"{baseUrl}/compare/passkee-vs-bitwarden",
+                    ["description"] = "Compare PassKee (passkee.org) and Bitwarden. Both are open-source password managers with free tiers. See how PassKee's two-key model and .kdbx backups compare to Bitwarden's apps and autofill.",
+                    ["about"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#software"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "Organization",
+                    ["@id"] = $"{baseUrl}/#organization",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["email"] = "mailto:support@passkee.org",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "SoftwareApplication",
+                    ["@id"] = $"{baseUrl}/#software",
+                    ["name"] = "PassKee",
+                    ["url"] = $"{baseUrl}/",
+                    ["applicationCategory"] = "SecurityApplication",
+                    ["applicationSubCategory"] = "Password Manager",
+                    ["operatingSystem"] = "Web",
+                    ["license"] = "https://www.apache.org/licenses/LICENSE-2.0",
+                    ["codeRepository"] = "https://github.com/PassKee-org/Main",
+                    ["sameAs"] = new[]
+                    {
+                        "https://github.com/PassKee-org",
+                        "https://discord.gg/xxJD3f9yA"
+                    },
+                    ["publisher"] = new Dictionary<string, object>
+                    {
+                        ["@id"] = $"{baseUrl}/#organization"
+                    },
+                    ["offers"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "Offer",
+                        ["price"] = "0",
+                        ["priceCurrency"] = "USD"
+                    }
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "FAQPage",
+                    ["@id"] = $"{baseUrl}/compare/passkee-vs-bitwarden#faq",
+                    ["mainEntity"] = CompareBitwardenFaqItems.Select(f => new Dictionary<string, object>
+                    {
+                        ["@type"] = "Question",
+                        ["name"] = f.Question,
+                        ["acceptedAnswer"] = new Dictionary<string, object>
+                        {
+                            ["@type"] = "Answer",
+                            ["text"] = f.Answer
+                        }
+                    }).ToArray()
+                },
+                new Dictionary<string, object>
+                {
+                    ["@type"] = "BreadcrumbList",
+                    ["itemListElement"] = new[]
+                    {
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "PassKee", ["item"] = $"{baseUrl}/" },
+                        new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "PassKee vs Bitwarden", ["item"] = $"{baseUrl}/compare/passkee-vs-bitwarden" }
+                    }
+                }
+            }
+        };
+
+        return JsonSerializer.Serialize(document, JsonOptions);
+    }
 }

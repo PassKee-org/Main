@@ -20,6 +20,7 @@ public partial class App
         "/features/import-from-chrome",
         "/compare/passkee-vs-1password",
         "/compare/passkee-vs-keepassxc",
+        "/compare/passkee-vs-bitwarden",
         "/privacy",
         "/terms",
         "/changelog",
